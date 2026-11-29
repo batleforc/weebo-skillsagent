@@ -72,12 +72,14 @@ provides = ["ponytail", "ponytail-audit", "ponytail-debt", "ponytail-gain", "pon
 # the synced subpath, like the three sources above.
 #
 # Upstream ships these skills inside a Claude plugin whose hooks arm ponytail
-# mode at session start. Vendoring carries the skills only: ponytail is then
-# invoked as a skill, not armed by a hook, and ponytail-gain's benchmark
-# numbers (read from the plugin's benchmarks/) are not there to show.
+# mode at session start. The linked skills alone are invoked as skills, not
+# armed by a hook; `copies` vendors the plugin as well (plugins/ponytail-plugin,
+# item ponytail-plugin): the repo root is the plugin upstream, so only the
+# directories Claude Code reads are taken, benchmarks/ for ponytail-gain.
+copies   = { "plugins/ponytail-plugin/.claude-plugin" = ".claude-plugin", "plugins/ponytail-plugin/hooks" = "hooks", "plugins/ponytail-plugin/skills" = "skills", "plugins/ponytail-plugin/benchmarks" = "benchmarks" }
 licence  = "MIT"
-commit = "96608e0"
-hashes = { ponytail = "sha256:c0bd4968ae5f789f6e208df40a57ea3d0abbb66c642677d4d02fb9a62f0ea9ad", ponytail-audit = "sha256:990428458f4dce2bfc6f2fba0124522795b71d0410958154db22a8b6884495ae", ponytail-debt = "sha256:69fd443d41a89d105f4796bba4bad7e04200d4000cc024b8f952dd38c32f885e", ponytail-gain = "sha256:b128a0b9329504626839bcf082f367ebc26518ac9c5afba1dc79df146ca0ba9b", ponytail-help = "sha256:84592d842f52e9fe17a200472293a044ecb5d2a8447bc01f246507891b710683", ponytail-review = "sha256:0fcee427e152792c559f7c45a9f55b68e8c2bba731adaac1ac303d9bc08da98c" }
+commit = "ebd8654"
+hashes = { "plugins/ponytail-plugin/.claude-plugin" = "sha256:de290c3f9f97baeaa90dbf78622dd1b0d39f8656ed9ed113a2bfa2ff789d3471", "plugins/ponytail-plugin/benchmarks" = "sha256:4f93cb08fc529f562c240485fff7daee142aab6359db86e6bb4a260f48fe20f1", "plugins/ponytail-plugin/hooks" = "sha256:0c18e3f7861fb5ca860f674f443dec2ee02d80f3ad1fb7c1d1a89ab38133b4f8", "plugins/ponytail-plugin/skills" = "sha256:003860a01526b55b348e9e83bf932df254a942441df336c2b0f9b9e3598e11f9", ponytail = "sha256:c0bd4968ae5f789f6e208df40a57ea3d0abbb66c642677d4d02fb9a62f0ea9ad", ponytail-audit = "sha256:990428458f4dce2bfc6f2fba0124522795b71d0410958154db22a8b6884495ae", ponytail-debt = "sha256:69fd443d41a89d105f4796bba4bad7e04200d4000cc024b8f952dd38c32f885e", ponytail-gain = "sha256:b128a0b9329504626839bcf082f367ebc26518ac9c5afba1dc79df146ca0ba9b", ponytail-help = "sha256:84592d842f52e9fe17a200472293a044ecb5d2a8447bc01f246507891b710683", ponytail-review = "sha256:0fcee427e152792c559f7c45a9f55b68e8c2bba731adaac1ac303d9bc08da98c" }
 
 [sources.mattpocock-skills]
 upstream = "https://github.com/mattpocock/skills"
@@ -100,11 +102,39 @@ ref      = "main"
 # lifts the eco-design rules and their criteria into weebo-good-practice, and
 # the Claude Code agents (eco-check, accessibilite-check) into one agent item.
 # Never edit the copies (share-alike, and sync would see them as patched).
-copies = { "skills/weebo-good-practice/references/nr/rules" = ".continue/rules", "skills/weebo-good-practice/references/nr/referentiels" = "referentiels", "agents/nr-check" = "versions/claude-code/.claude/agents" }
+copies = { "skills/weebo/good-practice/references/nr/rules" = ".continue/rules", "skills/weebo/good-practice/references/nr/referentiels" = "referentiels", "agents/nr-check" = "versions/claude-code/.claude/agents" }
 # Full text in LICENSES/skill-nr.txt: LICENSE sits at the repo root.
 licence  = "CC-BY-SA-4.0"
 commit = "01ff0f3"
-hashes = { "agents/nr-check" = "sha256:0d91ac89ce7ca19dc5768fb3b62f516e16808bcd4ce65cd6b9e5b02c444fec82", "skills/weebo-good-practice/references/nr/referentiels" = "sha256:bddcd052ee8bb6a24426cafab3c696bba01b58adb594baf140f0ef88d6884114", "skills/weebo-good-practice/references/nr/rules" = "sha256:771b967b89fa539d0a79553780a902e72696b76aa9850d88ebc21d6791b573fa" }
+hashes = { "agents/nr-check" = "sha256:0d91ac89ce7ca19dc5768fb3b62f516e16808bcd4ce65cd6b9e5b02c444fec82", "skills/weebo/good-practice/references/nr/referentiels" = "sha256:bddcd052ee8bb6a24426cafab3c696bba01b58adb594baf140f0ef88d6884114", "skills/weebo/good-practice/references/nr/rules" = "sha256:771b967b89fa539d0a79553780a902e72696b76aa9850d88ebc21d6791b573fa" }
+
+# pstack ("potato stack", Lauren Tan's agent workflows) is vendored whole, as
+# the Claude Code plugin upstream generates. A directory under plugins/ is an
+# item by itself: wska installs it from this clone, with no network (skills
+# are /pstack:<name>, start with /pstack:poteto-mode; Claude Code only). It is
+# not linked skill by skill: Its skills find each
+# other and the Claude Code adapter by relative path (../<name>/SKILL.md,
+# ../../docs/harness/claude-code.md), and an agent resolves those against the
+# installed path: loose links under .claude/skills/ would break every one.
+# LICENSE travels inside the tree.
+[sources.pstack]
+upstream = "https://github.com/cursor/plugins"
+ref      = "main"
+copies   = { "plugins/pstack" = "harness/pstack/claude-code" }
+licence  = "MIT"
+commit = "4d5593e"
+hashes = { "plugins/pstack" = "sha256:31e5aa8afac4f7dcdcc60494ea83b2c6f7714ebd88f71b03912514f1062c0ee5" }
+
+# Claude Code mods (plugins) by Nicolas Demay. diff-review is the /diff-review
+# pane: uncommitted, PR and per-commit diffs, ask Claude per line. LICENSE
+# travels inside the tree.
+[sources.codemate-mods]
+upstream = "https://github.com/nicolas-codemate/claude-code-mods"
+ref      = "main"
+copies   = { "plugins/diff-review" = "plugins/diff-review" }
+licence  = "MIT"
+commit = "50cb891"
+hashes = { "plugins/diff-review" = "sha256:60855d31cefa99db811fc7ba1bfb28bdb732679e65421908b43f65c71965a320" }
 
 # skills/batlehub-design is a hand-made snapshot, not a [sources] entry:
 # upstream (https://github.com/batlehub/batlehub, Apache-2.0, commit 2336695)
@@ -114,11 +144,11 @@ hashes = { "agents/nr-check" = "sha256:0d91ac89ce7ca19dc5768fb3b62f516e16808bcd4
 # Refresh by re-copying those paths and bumping the commit here and in
 # SKILL.md. Licence text in LICENSES/batlehub.txt.
 #
-# skills/weebo-* are ours; their templates/ are trimmed copies of batlehub
+# skills/weebo/* are ours; their templates/ are trimmed copies of batlehub
 # files at commit 20879e5, each naming its source in a header. Refresh by
 # re-reading those files upstream and bumping the commit in the headers.
 #
-# references/rust.md in skills/weebo-good-practice is ours, derived from
+# references/rust.md in skills/weebo/good-practice is ours, derived from
 # ANSSI-FR/rust-guide at commit 3f9e2e2.
 #
 # skills/batlehub-rfc is ours, derived (not copied) from the same commit's
@@ -160,6 +190,7 @@ mlab            = ["claude"]
 # gh only for the pull-request views; uncommitted/commits work with git alone.
 diff-review     = ["claude", "git", "gh"]
 weebo-hud       = ["claude", "wska", "df"]
+pstack          = ["claude"]
 judge           = ["uv"]
 weebo-techdoc   = ["python3", "git"]
 # cargo-fuzz and k6 serve conditional layers, but are listed so a red row
@@ -201,6 +232,7 @@ antigravity = { scope = "project", command = '''ides=$(sed -n '/^ides:/,/^[^ ]/s
 # the grep keeps a re-install from adding the line twice.
 command = 'graphify install --project --platform claude && (grep -qxF "graphify-out/cache/" .gitignore 2>/dev/null || printf "\n%s\n" "graphify-out/cache/" >> .gitignore)'
 scope   = "project"
+offline = true
 gemini      = { scope = "project", command = 'graphify install --project --platform gemini && (grep -qxF "graphify-out/cache/" .gitignore 2>/dev/null || printf "\n%s\n" "graphify-out/cache/" >> .gitignore)' }
 antigravity = { scope = "project", command = 'graphify install --project --platform antigravity && (grep -qxF "graphify-out/cache/" .gitignore 2>/dev/null || printf "\n%s\n" "graphify-out/cache/" >> .gitignore)' }
 
@@ -224,6 +256,7 @@ antigravity = { scope = "project", command = '''ides=$(sed -n '/^ides:/,/^[^ ]/s
 [installers.rtk]
 command = "rtk init --auto-patch"
 scope   = "project"
+offline = true
 gemini      = { scope = "user", command = "rtk init -g --gemini --auto-patch" }
 antigravity = { scope = "project", command = "rtk init --agent antigravity --auto-patch" }
 
@@ -236,21 +269,29 @@ antigravity = { scope = "project", command = "rtk init --agent antigravity --aut
 # Re-installing a plugin does not move it: update refreshes the marketplace
 # catalog, then the plugin.
 [installers.ponytail-plugin]
-command = "claude plugin marketplace add DietrichGebert/ponytail --scope project; claude plugin install ponytail@ponytail --scope project"
-update  = "claude plugin marketplace update ponytail; claude plugin update ponytail@ponytail --scope project"
+# Claude Code reads the vendored plugins/ponytail-plugin from this clone (no
+# network). Hand-written, not generated, for the Gemini/Antigravity setups and
+# to drop the install made from upstream's own marketplace, whose hooks would
+# otherwise run twice.
+command = 'claude plugin uninstall ponytail@ponytail --scope project >/dev/null 2>&1; claude plugin marketplace add "$WSKA_REPO" --scope local; claude plugin install ponytail@weebo --scope local'
+update  = 'claude plugin marketplace update weebo; claude plugin update ponytail@weebo --scope local'
 scope   = "project"
+offline = true
 gemini      = { scope = "user", command = "gemini extensions uninstall ponytail 2>/dev/null; gemini extensions install https://github.com/DietrichGebert/ponytail --consent", update = "gemini extensions update ponytail" }
 antigravity = { scope = "user", command = "agy plugin install https://github.com/DietrichGebert/ponytail" }
 
-# A Claude Code mod (nicolas-codemate/claude-code-mods, MIT): mods ship as
-# plugins, so a mod is an installer like ponytail-plugin. diff-review is the
-# /diff-review pane: uncommitted, PR and per-commit diffs, ask Claude per line.
+# Vendored in plugins/diff-review ([sources.codemate-mods]) and read from
+# this clone. Hand-written only to drop the install made from upstream's own
+# marketplace, which would otherwise open the pane twice.
 [installers.diff-review]
-command = "claude plugin marketplace add nicolas-codemate/claude-code-mods --scope project; claude plugin install diff-review@codemate-mods --scope project"
-update  = "claude plugin marketplace update codemate-mods; claude plugin update diff-review@codemate-mods --scope project"
+command = 'claude plugin uninstall diff-review@codemate-mods --scope project >/dev/null 2>&1; claude plugin marketplace add "$WSKA_REPO" --scope local; claude plugin install diff-review@weebo --scope local'
+update  = 'claude plugin marketplace update weebo; claude plugin update diff-review@weebo --scope local'
 scope   = "project"
+offline = true
 
-# Ours (mods/weebo-hud, served by this repo's .claude-plugin/marketplace.json):
+# Ours (mods/weebo-hud, served by this repo's .claude-plugin/marketplace.json,
+# read from this clone like the vendored plugins: one marketplace name has one
+# source per machine, so every `weebo` plugin must agree on it):
 # a resume pane, plus `wska hud install` for the status line under the prompt
 # (a plugin cannot set statusLine). The status line needs the `wska` binary on
 # PATH, as the mise install provides it, and one new enough to have `hud`: the
@@ -258,9 +299,10 @@ scope   = "project"
 # wska is older (a mise machine needs a wska release, `task release`, first). User scope on purpose: it replaces the
 # user-wide status line, so a per-project install would fight it.
 [installers.weebo-hud]
-command = "wska hud --help >/dev/null 2>&1 || { echo \"weebo-hud: the wska on PATH has no 'hud' subcommand; upgrade it (mise upgrade) or release wska first\" >&2; exit 1; }; wska hud install && { claude plugin marketplace add batleforc/weebo-skillsagent --scope user; claude plugin install weebo-hud@weebo --scope user; }"
+command = "wska hud --help >/dev/null 2>&1 || { echo \"weebo-hud: the wska on PATH has no 'hud' subcommand; upgrade it (mise upgrade) or release wska first\" >&2; exit 1; }; wska hud install && { claude plugin marketplace add \"$WSKA_REPO\" --scope user; claude plugin install weebo-hud@weebo --scope user; }"
 update  = "claude plugin marketplace update weebo; claude plugin update weebo-hud@weebo --scope user"
 scope   = "user"
+offline = true
 
 # mlab.sh's remote MCP server (https://github.com/mlab-sh/mcp, MIT listing,
 # closed server), written into the target's .mcp.json (.gemini/settings.json

@@ -1,17 +1,18 @@
-# Graph Report - weebo-skillsagent  (2026-11-14)
+# Graph Report - weebo-skillsagent  (2026-11-29)
 
 ## Corpus Check
-- 1184 files · ~1,028,874 words
+- 1567 files · ~1,311,620 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 58 file(s) not represented in the graph (top: .toml 20, (none) 15, .csv 5)
+- Unclassified: 425 file(s) not represented in the graph (top: .out 134, .mmd 55, .exit 54)
+- WARNING: 425 of 2026 files seen (21%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
 
 ## Summary
-- 4896 nodes · 9590 edges · 345 communities (272 shown, 73 thin omitted)
-- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 401 edges (avg confidence: 0.91)
+- 9595 nodes · 18031 edges · 628 communities (507 shown, 121 thin omitted)
+- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 547 edges (avg confidence: 0.87)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `d1d3efa4`
+- Built from commit: `308f2c8a`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -19,14 +20,14 @@
 - live-browser.js
 - test_techdoc.py
 - connectSSE
-- Outcome
+- diff-review/hooks/register.tsx
 - handleGo
 - sync.rs
 - evaluation.py
 - modern-screenshot.umd.js
 - seeded
 - initPageChat
-- /impeccable hooks
+- Operate mode depth (and Read notes)
 - re
 - setLiveState
 - query_aliases
@@ -37,18 +38,18 @@
 - part
 - build_template.py
 - pytest
-- design-context.py
+- scripts/ir.ts
 - docs/package.json
 - RFC NNNN — <Title>
-- ownership.rs
+- lean-render.test.ts
 - host-probe.py
-- AppError
+- pstack/README.md
 - mountSvelteComponentVariant
 - capture.py
 - Components
-- new-work.md
-- wska/src/main.rs
-- status.rs
+- impeccable/SKILL.md
+- with
+- ownership.rs
 - Changelog
 - target.rs
 - rfc_ready.py
@@ -58,11 +59,11 @@
 - collider
 - bake_maps.py
 - profile.rs
-- apply.rs
+- AppError
 - path
 - compose_review.py
 - live.md
-- review_render.py
+- with
 - updatePendingCounter
 - config.rs
 - export-hero-tier.py
@@ -71,13 +72,13 @@
 - memlog.py
 - _harness/main.js
 - plan.rs
-- subprocess
+- tasks
 - The Toolkit
 - Doc / Gen / Guideline
-- Json
+- api/src/main.rs
 - scaffold-vite-threejs/main.js
 - actOnAgentTarget
-- Review Focus
+- add
 - optimize.md
 - 🚀 High-Level Workflow
 - Command
@@ -90,12 +91,12 @@
 - capture_view_quality.py
 - compose_review.py
 - 2026-10-16-agents-b1-judge-design.md
-- pane.test.tsx
+- tasks
 - MCP Server Best Practices
 - compilerOptions
 - 3dviz-pro-max/SKILL.md
 - iron-lantern.js
-- export-village-assets.py
+- labels.ts
 - super
 - animate.md
 - Handle `generate`
@@ -107,22 +108,22 @@
 - source.ts
 - Amendments made during implementation
 - @weebo/operator-docs
-- export_delivery.py
+- tasks
 - three
 - kit-surface.js
 - install.rs
 - kit-surface-draw.js
-- subprocess
-- hash.rs
+- band/register.tsx
+- with
 - kit-surface-ao.js
 - catalog-index.md
-- bmesh
+- accessibilite-check.md
 - village-layout.js
 - judge.md
 - batlehub-rfc/SKILL.md
 - wska.md
-- `vendor.toml`
-- render.rs
+- with
+- types.ts
 - Review Focus
 - 2026-10-15-skills-spine-design.md
 - Weebo API contract
@@ -132,7 +133,7 @@
 - mcp-builder/SKILL.md
 - Maintenance checks
 - Scan mode (approach C: auto-extract, then confirm descriptive language)
-- backend.py
+- catalog.rs
 - CVE triage and the exception policy
 - New visual work
 - Concern checklists
@@ -160,13 +161,13 @@
 - Rigging, sockets, animation and secondary motion
 - Android platform
 - Persona-Based Design Testing
-- FakeBackend
+- render.rs
 - scaffold-vite-threejs/package.json
 - Theme Factory Skill
 - Web Application Testing
-- barrel.js
-- Git hooks and .gitignore
-- argparse
+- with
+- Weebo project skeleton
+- sys
 - Blender and Three.js: design the handoff
 - Reason from the object to the scene
 - <Scene name>: validation report
@@ -181,12 +182,12 @@
 - postmortem-report-[10.16.2026-20.24].json
 - Lighting direction, scale and ownership
 - Visual review prompts
-- devDependencies
+- steps
 - BatleHub design system (baseline)
-- Weebo testing practice
-- Quick Reference
-- metrics/tests.rs
-- Advanced FastMCP Features
+- audit
+- workflows/deps.yaml
+- steps
+- evaluation.py
 - Diagrams
 - wska/SKILL.md
 - AGENTS.md
@@ -196,7 +197,6 @@
 - Frame and interaction inspection
 - Blender 5.x notes
 - select
-- desc
 - dependencies
 - ponytail-audit/SKILL.md
 - Ponytail Gain
@@ -216,16 +216,16 @@
 - web/package.json
 - Weebo cloud development environment
 - Catalog index
-- 3D design synthesis
-- Conditional reasoning and domain checks
-- Templates
+- 08-principles.md
+- scripts/run.ts
+- templates/README.md
 - actix/crates/web/tests/openapi_contract.rs
-- test_cli.py
+- explorerActions
 - Heuristics Scoring Guide
 - Weebo Helm chart practice
 - Working on skills
 - ponytail-debt/SKILL.md
-- client.ts
+- with
 - end-of-line.sh
 - whitespace-fixer.sh
 - bmm/v6-shims/README.md
@@ -271,115 +271,384 @@
 - sample/readme.md
 - judge
 - wska
-- build
+- questions
 - vex.py
 - CLI surface
 - Weebo release practice
-- serve
+- container
 - 01_warm_read.js
-- v
+- permissions
 - tasks
-- k
+- steps
 - Opquast : règles taguées « écoconception », phases conception / développement / éditorial
 - RGESN : Référentiel général d'écoconception de services numériques (2024)
-- Eclipse che - Cloud Development Environment
-- qt
+- steps
+- tasks
 - GR491 : Guide de référence de conception responsable de services numériques (INR)
 - scripts
 - Options
-- Designing Tools
+- diff.tsx
 - Commands
 - Security Policy
 - weebo-techdoc/SKILL.md
 - app/layout.tsx
 - Règles d'écoconception : SQL et PL/SQL
 - Usage sobre de l'assistant IA
-- Extract Flow
-- Diagnostic Scan
-- InstallerScope
-- Provides
+- with
+- spec
+- securityContext
+- lean/ir.ts
+- steps
 - Cargo: keep `target/` small
 - Règles d'écoconception : Backend, API et données
 - Règles d'écoconception : C# / .NET
 - Règles d'écoconception : Java
 - Règles d'écoconception : JavaScript / TypeScript
-- Règles d'écoconception : Python
+- includes
 - Principes de numérique responsable (transverses)
 - Qualité web : règles Opquast × écoconception
 - Rust: resilient and secure
-- Git hooks and .gitignore
+- steps
 - axum/crates/web/src/openapi.rs
 - scalar.rs
-- route.tsx
+- tasks
 - pytest
-- Load testing (k6)
+- steps
 - Règles d'écoconception : C++
-- Règles d'écoconception : PHP
+- rules
 - actix/server/src/main.rs
-- actix/crates/web/src/openapi.rs
+- config_utils.py
 - Weebo good practice
 - Generate Report
-- unwrap
+- good-practice/SKILL.md
 - templates/.hooks/end-of-line.sh
 - templates/.hooks/whitespace-fixer.sh
 - register.tsx
-- my-crate-fuzz
+- vars
 - axum/server/src/main.rs
-- questions.py
-- Responsive Design
+- pane.tsx
+- chart.test.ts
 - postcss.config.mjs
 - { generateStaticParams, generateMetadata }
 - axum/crates/web/tests/openapi_contract.rs
 - docs/AGENTS.md
-- doctor.md
-- Unit and integration tests
-- Vérification écoconception (RGESN / GR491)
+- Descriptions
+- Weebo testing practice
+- steps
 - Impeccable Documenter
 - Règles d'écoconception : Ruby / Rails
-- impeccable/SKILL.md
+- Extract Flow
 - hasTextRows
 - weebo-dum-e/SKILL.md
 - Règles d'écoconception : Frontend
-- Fuzzing (cargo-fuzz + libFuzzer)
-- Heavy end-to-end tests (real clients)
-- Security Best Practices
+- steps
+- steps
+- excerpt
 - Visualize: Direction Comps & Asset Production
-- Serving
+- postgres
 - Règles d'écoconception : Rust
+- tasks
 - my-crate
+- tasks
+- jobs
+- templates/Taskfile.yml
+- deps
+- tasks
+- tasks
+- wska/src/main.rs
+- steps
+- modules
+- lean/pipeline.ts
+- github.ts
+- cli
+- tasks
+- version:set
+- tasks
+- Chart.yaml
+- tasks
+- tasks
+- tasks
+- tasks
+- image-release.yaml
+- values.yaml
+- steps
+- workflows/release.yaml
+- permissions
+- actix/crates/web/src/handlers/example.rs
+- permissions
+- updates
+- tasks
+- tasks
+- Quality Checklist
+- requests
+- Weebo mission
+- [v0.1.0](https://github.com/batleforc/weebo-skillsagent/compare/0c03f06cec0554d2bc9fd20c219b1e7e42ffd0d2..v0.1.0) - 2026-10-16
+- proof-chart.ts
+- finding-filter.yaml
+- Impeccable Finish Reviewer
+- git-parsing.ts
+- podSecurityContext
+- devfile.yaml
+- interface
+- Advanced MCP Features
+- Weebo health
+- server
+- facts.ts
+- interface
+- Region map
+- meta
+- policy.ts
+- [v0.15.0](https://github.com/batleforc/weebo-skillsagent/compare/68a4693f381ff07d11a07afeaf1a826ec89e51b9..v0.15.0) - 2026-10-24
+- lean-steps.test.ts
+- interface
+- 05-build-and-clean.md
+- pipeline.test.ts
+- differential.test.ts
+- chart
+- [v0.18.0](https://github.com/batleforc/weebo-skillsagent/compare/4eedbee6e3904c06371be31c0ab5565cef7f5429..v0.18.0) - 2026-11-16
+- [v0.6.0](https://github.com/batleforc/weebo-skillsagent/compare/9fb0e3d631faf542066b7710a00e37b98cb89488..v0.6.0) - 2026-10-17
+- [v0.12.0](https://github.com/batleforc/weebo-skillsagent/compare/7676e0e35d96f7848d3a677566a19ce7d0c98beb..v0.12.0) - 2026-10-18
+- axum/crates/web/src/openapi.rs
+- test/cli.test.ts
+- policy.test.ts
+- [v0.19.0](https://github.com/batleforc/weebo-skillsagent/compare/1184a6e7659ab993061f96fb050fe46635259e9a..v0.19.0) - 2026-11-23
+- [v0.7.0](https://github.com/batleforc/weebo-skillsagent/compare/06642f3176dabff19f1fc4df0ed94aa5944e502c..v0.7.0) - 2026-10-17
+- [v0.5.0](https://github.com/batleforc/weebo-skillsagent/compare/5299107449db82035f70ffe7a22726146f62267f..v0.5.0) - 2026-10-16
+- [v0.18.1](https://github.com/batleforc/weebo-skillsagent/compare/8ed8e0c73c1ea54a0b65096170a34b1a96d01b37..v0.18.1) - 2026-11-16
+- [v0.3.0](https://github.com/batleforc/weebo-skillsagent/compare/d7ad37b3d3273eaae00b608f46a04dcee4e1612f..v0.3.0) - 2026-10-16
+- [v0.2.0](https://github.com/batleforc/weebo-skillsagent/compare/bd26166dabbd8e1522e2b2b5c50fd1d9fbb8dfae..v0.2.0) - 2026-10-16
+- [v0.17.0](https://github.com/batleforc/weebo-skillsagent/compare/52f6b3aa251ef67487699aa8a6009b582b4636f4..v0.17.0) - 2026-10-24
+- [v0.16.0](https://github.com/batleforc/weebo-skillsagent/compare/11c2abd78168beec0b660584b87004a85210f97f..v0.16.0) - 2026-10-24
+- [v0.14.0](https://github.com/batleforc/weebo-skillsagent/compare/200012eb81d14c0ae6f00f521af34877c8c10430..v0.14.0) - 2026-10-20
+- [v0.11.0](https://github.com/batleforc/weebo-skillsagent/compare/12c5f0e39730887175c74f6155bd3244a66e6b2d..v0.11.0) - 2026-10-17
+- [v0.9.0](https://github.com/batleforc/weebo-skillsagent/compare/9d055fecae1c5e967a0bff16df59dd84e76cd14a..v0.9.0) - 2026-10-17
+- .trivyignore.yaml
+- watch-pr/cli.test.ts
+- lean/run.ts
+- config-fuzz.test.ts
+- subprocess
+- Recipes and pitfalls
+- Notes verification map
+- tasks.py
+- Review Focus
+- Recurring skip candidates
+- ConfigOracle.java
+- lean/backends/report.ts
+- TypeScript patterns
+- Running Evaluations
+- poteto-mode/scripts/package.json
+- pstack
+- github-review.ts
+- Flow
+- .claude-plugin/plugin.json
+- pstack/plugin.json
+- compilerOptions
+- pane.test.tsx
+- Verify the result and open a PR
+- Steps
+- Statechart
+- Design before you write code
+- Word the prompt
+- Poteto help
+- Show me your work
+- test-support.ts
+- compilerOptions
+- Weebo dependency hygiene
+- Route work through `/poteto-mode`
+- Run work while you sleep
+- Make it yours
+- Arena
+- Understand the code before changing it
+- pstack in Claude Code
+- Create a formal verification skill
+- Figure it out
+- How to make a bot UI
+- Prompts worth copying
+- blueprint-views.js
+- Poteto mode
+- pathlib
+- ErrorTactic.main
+- WithSorry.main
+- Technical writing
+- Set up pstack
+- Create a verification skill
+- CounterRules
+- CounterTie
+- CounterView
+- FirstRule
+- CustomAxiom.main
+- NativeDecide.main
+- Swarm
+- test_cli.py
+- ponytail-band-import.js
+- test_doc_review.py
+- `vendor.toml`
+- Blast radius
+- Correct
+- Interrogate
+- Maintain a formal verification skill
+- CounterAction
+- MediaPlayerProps
+- BranchFold.main
+- Clean.main
+- EquationArms.main
+- InlineSubproof.main
+- Mutual.main
+- model.ts
+- Quality Checklist
+- Règles d'écoconception : PHP
+- Getting started
+- Ketchup
+- FakeBackend
+- Maintain a verification skill
+- CounterDeadlock
+- CounterFan
+- CounterGuard
+- CounterInitPast
+- CounterInstance
+- CounterJump
+- CounterLoop
+- CounterOrder
+- CounterStart
+- CounterTieInGraph
+- DieHard
+- LoginParallel
+- MediaPlayer
+- SpacedNames
+- TwoPhase
+- TypeGuard
+- UserNoDeadlock
+- TermMode.main
+- ponytail-activate.js
+- questions.py
+- How
+- No comments
+- worktree-audit.sh
+- log.sh
+- Render a chart
+- Counter
+- CounterInitPastHolds
+- CounterStop
+- HiddenClock
+- Login
+- LoginGuarded
+- MediaPlayerFixed
+- PickWorker
+- Shadow
+- TwoPhaseFixed
+- ref_types
+- poteto-agent.md
+- The pstack guide
+- Recall
+- serviceAccount
+- test_questions.py
+- barrel.js
+- annotate.ts
+- tasks
+- header.tsx
+- Conditional reasoning and domain checks
+- lighting-night-lantern.js
+- remove
+- update
+- vars
+- ponytail-runtime.js
+- build
+- catalog
+- doctor
+- list
+- marketplace
+- status
+- sync
+- test
+- diff-review/types/index.d.ts
+- marks.ts
+- behavior.yaml
+- promptfooconfig.gpt-newest.yaml
+- promptfooconfig.yaml
+- promptfooconfig.gemini.yaml
+- curve_tube
+- ponytail-instructions.js
+- complete.py
+- 1. Construction techniques
+- diff-review
+- judge.py
+- report.py
+- ponytail-config.js
+- new_mesh_object
+- hud/mod.rs
+- correctness.js
+- Correctness under Ponytail: gate fixes + GPT-mini reproduction (2026-06-16)
+- Agentic benchmark: does ponytail cut code without cutting safety?
+- ponytail-map.js
+- export_delivery.py
+- theme.ts
+- Agentic benchmark
+- Benchmark
+- Ponytail v4 hardening — A–F benchmark vs Caveman (2026-06-12)
+- Robustness audit: does ponytail degrade weak models? (2026-06-16)
+- Agentic safety benchmark (2026-06-17): SUPERSEDED
+- Cost verification: reproducing the "47-77% cheaper" claim (2026-06-17)
+- Comprehension & reuse: fixing #245 and #217
+- Ponytail Help
+- GitHubReader
+- syntax-language.ts
+- Agentic benchmark: Ponytail 5 vs Ponytail vs no skill
+- marketplace.json
+- Caveman vs Ponytail — 2026-06-12
+- explorer-header.test.tsx
+- caveman-SKILL.md
+- Local model benchmark: llama3.2 via Ollama — 2026-06-15
+- types.d.ts
+- Diagnostic Scan
+- Diagnostic Scan
+- bolder.md
+- ponytail-plugin/skills/ponytail-audit/SKILL.md
+- Ponytail Gain
+- ponytail-plugin/skills/ponytail-review/SKILL.md
+- Ponytail
+- Adaptation Strategies
+- divider.tsx
+- ponytail-plugin/skills/ponytail-debt/SKILL.md
+- Ketchup video
+- mirror_origin
+- Operate
+- Persuade and Experience
+- Read
+- behavior.js
+- ponytail-statusline.sh script
 
 ## God Nodes (most connected - your core abstractions)
-1. `materialFor()` - 103 edges
-2. `part()` - 99 edges
+1. `materialFor()` - 104 edges
+2. `part()` - 100 edges
 3. `bevelledBox()` - 96 edges
 4. `seeded()` - 74 edges
 5. `socket()` - 67 edges
 6. `collider()` - 53 edges
 7. `scatterInstances()` - 52 edges
-8. `AppError` - 38 edges
-9. `connectSSE()` - 34 edges
-10. `setLiveState()` - 33 edges
+8. `explorerActions()` - 47 edges
+9. `Descriptions` - 45 edges
+10. `with` - 44 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Task 3: Question files` --references--> `JudgeError`  [INFERRED]
-  docs/content/docs/superpowers/plans/2026-10-16-agents-b1-judge.md → judge/src/judge/backend.py
 - `Testing` --references--> `FakeBackend`  [INFERRED]
   docs/content/docs/superpowers/specs/2026-10-16-agents-b1-judge-design.md → judge/src/judge/backend.py
-- `Task 12: Task wiring` --references--> `init()`  [INFERRED]
-  docs/content/docs/superpowers/plans/2026-10-15-wska-skills-spine.md → skills/impeccable/scripts/live-browser.js
-- `Taskfile` --references--> `desc()`  [INFERRED]
-  CLAUDE.md → skills/impeccable/scripts/live-browser-dom.js
-- `Page contents` --references--> `desc()`  [INFERRED]
-  docs/content/docs/superpowers/specs/2026-10-16-weebo-techdoc-design.md → skills/impeccable/scripts/live-browser-dom.js
+- `Scope` --references--> `Judge`  [INFERRED]
+  docs/content/docs/superpowers/specs/2026-10-16-agents-b1-judge-design.md → judge/src/judge/backend.py
+- `Accès aux données (Doctrine / Eloquent / PDO)` --references--> `save()`  [INFERRED]
+  skills/weebo/good-practice/references/nr/rules/ecoconception-php.md → mods/weebo-hud/hooks/register.tsx
+- ``judge rfc-ready [FILE...] [--root DIR]`` --references--> `f()`  [INFERRED]
+  docs/content/docs/judge.md → judge/tests/test_filter.py
+- `File map` --references--> `JudgeError`  [INFERRED]
+  docs/content/docs/superpowers/plans/2026-10-16-agents-b1-judge.md → judge/src/judge/backend.py
 
 ## Import Cycles
 - 1-file cycle: `crates/wska/src/app.rs -> crates/wska/src/app.rs`
-- 1-file cycle: `skills/weebo-api-contract/templates/crates/web/src/scalar.rs -> skills/weebo-api-contract/templates/crates/web/src/scalar.rs`
+- 1-file cycle: `skills/weebo/api-contract/templates/crates/web/src/scalar.rs -> skills/weebo/api-contract/templates/crates/web/src/scalar.rs`
 - 2-file cycle: `skills/3dviz-pro-max/templates/kits/kit-core.js -> skills/3dviz-pro-max/templates/kits/kit-surface.js -> skills/3dviz-pro-max/templates/kits/kit-core.js`
 - 2-file cycle: `skills/3dviz-pro-max/templates/kits/kit-core.js -> skills/3dviz-pro-max/templates/kits/kit-lod.js -> skills/3dviz-pro-max/templates/kits/kit-core.js`
 - 3-file cycle: `skills/3dviz-pro-max/templates/kits/kit-core.js -> skills/3dviz-pro-max/templates/kits/kit-surface.js -> skills/3dviz-pro-max/templates/kits/kit-surface-ao.js -> skills/3dviz-pro-max/templates/kits/kit-core.js`
 
-## Communities (345 total, 73 thin omitted)
+## Communities (628 total, 121 thin omitted)
 
 ### Community 0 - "live-browser.js"
 Cohesion: 0.03
@@ -387,47 +656,47 @@ Nodes (158): addManualContextText(), applyLiveBarPreference(), applyPlaceholderS
 
 ### Community 1 - "test_techdoc.py"
 Cohesion: 0.06
-Nodes (67): File map, Review Focus, Task 1: `techdoc.py check`, Task 2: `techdoc.py merge`, Task 3: reference files, Task 4: SKILL.md, profile, readme, Task 5: fixture and end-to-end eval, _check_page() (+59 more)
+Nodes (68): File map, Global Constraints, Review Focus, Task 1: `techdoc.py check`, Task 2: `techdoc.py merge`, Task 3: reference files, Task 4: SKILL.md, profile, readme, Task 5: fixture and end-to-end eval (+60 more)
 
 ### Community 2 - "connectSSE"
 Cohesion: 0.05
 Nodes (93): applyParamDefaults(), applyParamValue(), applySavedParamValues(), applySavedSessionMeta(), buildParamsPanel(), checkpointPayload(), clampVariantIndex(), clearHandled() (+85 more)
 
-### Community 3 - "Outcome"
-Cohesion: 0.16
-Nodes (13): a_fast_forward_is_drift_naming_the_skill(), a_missing_licence_outranks_drift(), check_verdict(), CheckVerdict, Clean, Drift, LicenceMissing, Outcome (+5 more)
+### Community 3 - "diff-review/hooks/register.tsx"
+Cohesion: 0.02
+Nodes (116): ADDRESS_GITHUB_THREAD_KEY_PREFIX, ANSWER_PULSE_MS, ASK_BUTTON_KEY_PREFIX, ASK_ON_LINE_KEY, BASE_REF_CANDIDATES, BROWSER_OPENERS, COMMIT_THREAD_ANCHOR_KEY, CONTEXT_RADIUS_ROWS (+108 more)
 
 ### Community 4 - "handleGo"
 Cohesion: 0.15
 Nodes (20): applyEditing(), buildInsertPlaceholderSnapshotFromDom(), buildLocatorForLeaf(), buildPickedAnchorSnapshot(), captureAndEmit(), copyEditContainerContext(), copyEditLeafContext(), documentRefForElement() (+12 more)
 
 ### Community 5 - "sync.rs"
-Cohesion: 0.14
-Nodes (29): External, an_escaping_upstream_symlink_is_refused(), an_internal_upstream_symlink_is_copied(), check_only_reports_a_missing_licence_and_writes_nothing(), copies_a_non_skill_directory_and_records_its_hash(), copy_dir(), copy_into(), external() (+21 more)
+Cohesion: 0.07
+Nodes (58): External, Provides, Named, Star, Source, collect(), content_change_changes_hash(), hash_dir() (+50 more)
 
 ### Community 6 - "evaluation.py"
-Cohesion: 0.05
-Nodes (13): create_connection(), MCPConnection, MCPConnectionHTTP, MCPConnectionSSE, MCPConnectionStdio, agent_loop(), evaluate_single_task(), extract_xml_content() (+5 more)
+Cohesion: 0.07
+Nodes (5): create_connection(), MCPConnection, MCPConnectionHTTP, MCPConnectionSSE, MCPConnectionStdio
 
 ### Community 7 - "modern-screenshot.umd.js"
-Cohesion: 0.13
-Nodes (32): be(), bt(), Ce(), s(), Ct(), _e(), Ee(), Et() (+24 more)
+Cohesion: 0.09
+Nodes (53): ae(), be(), bt(), Ce(), Ct(), de(), dt(), _e() (+45 more)
 
 ### Community 8 - "seeded"
-Cohesion: 0.15
-Nodes (40): bays(), create(), DOOR, gable(), longWall(), PALETTE, porch(), WIN (+32 more)
+Cohesion: 0.17
+Nodes (38): bays(), create(), DOOR, gable(), longWall(), PALETTE, porch(), WIN (+30 more)
 
 ### Community 9 - "initPageChat"
 Cohesion: 0.06
 Nodes (61): agentHasWorkInFlight(), applyGlobalBarLabelState(), armPageChatForTyping(), attachSteerFocusDebug(), attachSteerFocusGuard(), buildSteerProcessingDots(), buildSteerQueueHint(), clearSteerAwaitTimer() (+53 more)
 
-### Community 10 - "/impeccable hooks"
-Cohesion: 0.17
-Nodes (11): text(), Constraints, Failure modes, Flow, /impeccable hooks, Routing, Triage findings, Containment (+3 more)
+### Community 10 - "Operate mode depth (and Read notes)"
+Cohesion: 0.10
+Nodes (18): Craft floor, Refuse, Verify, Constraints, Failure modes, Flow, /impeccable hooks, Routing (+10 more)
 
 ### Community 11 - "re"
-Cohesion: 0.11
-Nodes (17): catalog_hashes(), field_text(), fingerprint(), load_catalog(), record_content_hash(), validate_manifest(), validate_query_aliases(), record_file() (+9 more)
+Cohesion: 0.07
+Nodes (30): catalog_hashes(), field_text(), fingerprint(), load_catalog(), record_content_hash(), blueprints_for(), check_looks(), gather() (+22 more)
 
 ### Community 12 - "setLiveState"
 Cohesion: 0.07
@@ -442,52 +711,52 @@ Cohesion: 0.07
 Nodes (55): actionLabel(), applyConfigureBarChrome(), bindConfigureCountPillTooltip(), bindConfigureInlineControlHover(), bindConfigureModifierPillHover(), buildConfigureActionControl(), buildConfigureCountControl(), buildConfigureRow() (+47 more)
 
 ### Community 15 - "doctor.rs"
-Cohesion: 0.10
-Nodes (35): a_broken_skill_md_is_invalid_even_when_its_tools_are_present(), a_leading_bom_or_blank_line_still_parses(), a_missing_skill_md_is_invalid(), a_skill_md_without_description_is_invalid(), a_skill_md_without_frontmatter_is_invalid(), a_skill_md_without_name_is_invalid(), a_skill_with_a_missing_tool_reports_it(), a_skill_with_every_tool_present_is_ok() (+27 more)
+Cohesion: 0.12
+Nodes (41): a_broken_skill_md_is_invalid_even_when_its_tools_are_present(), a_leading_bom_or_blank_line_still_parses(), a_missing_skill_md_is_invalid(), a_py_requirement_is_a_module_not_a_path_lookup(), a_single_tool_is_satisfied_when_present(), a_single_tool_is_unsatisfied_when_absent(), a_skill_md_without_description_is_invalid(), a_skill_md_without_frontmatter_is_invalid() (+33 more)
 
 ### Community 16 - "MCP Server Evaluation Guide"
-Cohesion: 0.04
-Nodes (44): 1. Local STDIO Server, 2. Server-Sent Events (SSE), 3. HTTP (Streamable HTTP), Answer Guidelines, Command-Line Options, Complete Example Workflow, Complexity and Depth, Connection Errors (+36 more)
+Cohesion: 0.07
+Nodes (29): Answer Guidelines, Complexity and Depth, Core Requirements, Diversity, Evaluation Examples, Evaluation Overview, Evaluation Process, Evaluation Requirements (+21 more)
 
 ### Community 17 - "item.rs"
-Cohesion: 0.27
-Nodes (18): Vendor, accepts_a_requires_key_for_an_installer(), dangling_symlink_is_skipped(), external_dir(), external_is_a_linked_skill_in_the_cache(), finds_skills_and_agents(), ignores_files_and_dotdirs_at_the_kind_level(), includes_installers_from_vendor() (+10 more)
+Cohesion: 0.09
+Nodes (50): Installer, InstallerScope, Any, Project, User, Setup, Vendor, a_plugin_takes_its_name_from_its_manifest_and_yields_to_an_installer() (+42 more)
 
 ### Community 18 - "part"
 Cohesion: 0.14
 Nodes (35): chimney(), create(), frameTimbers(), gableEnd(), longWallOpenings(), PALETTE, roof(), timberPositions() (+27 more)
 
 ### Community 19 - "build_template.py"
-Cohesion: 0.05
-Nodes (41): apply_all_modifiers(), apply_transform(), armature(), array(), bevel(), bind(), boolean(), box() (+33 more)
+Cohesion: 0.08
+Nodes (10): apply_all_modifiers(), apply_transform(), bind(), build(), clear_owned(), log(), mark_seams(), set_origin() (+2 more)
 
 ### Community 20 - "pytest"
 Cohesion: 0.11
-Nodes (25): Review Focus, Task 4: RFC parsing and deterministic checks, ready_text(), repo(), write_rfc(), fake(), one(), test_borderline_noul_passes_with_low_confidence() (+17 more)
+Nodes (26): Review Focus, Task 4: RFC parsing and deterministic checks, ready_text(), repo(), write_rfc(), fake(), one(), test_borderline_noul_passes_with_low_confidence() (+18 more)
 
-### Community 21 - "design-context.py"
-Cohesion: 0.13
-Nodes (13): blueprints_for(), check_looks(), gather(), main(), build_brief(), check_heroes(), declares(), load_host() (+5 more)
+### Community 21 - "scripts/ir.ts"
+Cohesion: 0.07
+Nodes (85): fenced(), forever(), report(), stepsOf(), Answers, append(), Arrow, ascending() (+77 more)
 
 ### Community 22 - "docs/package.json"
-Cohesion: 0.09
-Nodes (21): eslintConfig, name, private, version, docs, eslint, eslint-config-next, fumadocs-core (+13 more)
+Cohesion: 0.11
+Nodes (25): eslintConfig, devDependencies, eslint@^9.39.4, eslint-config-next@16.4.0, postcss@^8.5.17, tailwindcss@^4.3.2, @tailwindcss/postcss@^4.3.2, @types/mdx@^2.0.14 (+17 more)
 
 ### Community 23 - "RFC NNNN — <Title>"
 Cohesion: 0.05
 Nodes (39): 10.1 Observability, 10.2 Failure modes, 10.3 Performance and capacity, 10. Operability, 11. Other concerns, 12. Alternatives considered, 13. Rollout and compatibility, 14. Test plan (+31 more)
 
-### Community 24 - "ownership.rs"
-Cohesion: 0.27
-Nodes (15): absent_when_nothing_is_there(), classify(), Fixture, fixture(), foreign_for_a_link_outside_the_repo(), foreign_for_an_absolute_link_that_escapes_the_repo_via_dotdot(), normalize(), owned_correct_for_a_relative_link_resolved_against_the_link_parent() (+7 more)
+### Community 24 - "lean-render.test.ts"
+Cohesion: 0.03
+Nodes (56): commanderPackagePath, currentInstallKey(), ensureDependenciesInstalled(), installKeyPath, nodeModulesDirectory, [pid, ...dirs], killGroup(), messageOf() (+48 more)
 
 ### Community 25 - "host-probe.py"
-Cohesion: 0.15
-Nodes (18): capture_mode(), ceiling(), chromium_installed(), cpu_info(), first_line(), gpu_darwin(), gpu_info(), gpu_linux() (+10 more)
+Cohesion: 0.16
+Nodes (17): capture_mode(), ceiling(), chromium_installed(), cpu_info(), first_line(), gpu_darwin(), gpu_info(), gpu_linux() (+9 more)
 
-### Community 26 - "AppError"
-Cohesion: 0.12
-Nodes (35): add(), AppError, Apply, Config, Io, Profile, Refused, Scan (+27 more)
+### Community 26 - "pstack/README.md"
+Cohesion: 0.07
+Nodes (20): Architect, Authoring or modifying a skill, Autonomous run, Autopilot-full, Autopilot-stack, Babysit, Eval, Investigation (+12 more)
 
 ### Community 27 - "mountSvelteComponentVariant"
 Cohesion: 0.10
@@ -495,87 +764,87 @@ Nodes (33): acceptedDomAlreadyClean(), applyOriginalAttrsToSvelteAnchor(), clear
 
 ### Community 28 - "capture.py"
 Cohesion: 0.09
-Nodes (15): capture_mode(), launch_chromium(), logged_dir(), main(), motion_check(), now(), parse_args(), playwright_version() (+7 more)
+Nodes (16): capture_mode(), launch_chromium(), logged_dir(), main(), motion_check(), now(), parse_args(), playwright_version() (+8 more)
 
 ### Community 29 - "Components"
 Cohesion: 0.06
 Nodes (31): Buttons, Cards / Containers, Colors, Components, Data table, Design System: BatleHub, Do:, Do's and Don'ts (+23 more)
 
-### Community 30 - "new-work.md"
+### Community 30 - "impeccable/SKILL.md"
 Cohesion: 0.06
-Nodes (29): Recommended Actions, Craft (deprecated alias), Checks, in order, Disposition, Impeccable Finish Reviewer, Input Contract, Verdict Pass, Apply (+21 more)
+Nodes (32): Assess Adaptation Challenge, Implement & Verify, Recommended Actions, Recommended Actions, Craft (deprecated alias), Monorepo notes, Opting out of the boot check, Step 1: Run the pass (+24 more)
 
-### Community 31 - "wska/src/main.rs"
-Cohesion: 0.32
-Nodes (4): default_sigpipe(), main(), print_applied(), REPO_URL
+### Community 31 - "with"
+Cohesion: 0.05
+Nodes (48): concurrency, cancel-in-progress, group, CODE, jobs, rust, ui, name (+40 more)
 
-### Community 32 - "status.rs"
-Cohesion: 0.13
-Nodes (17): appends_then_replaces_in_place_then_removes(), leaves_other_agents_blocks_and_absent_files_alone(), links(), refuses_a_block_without_its_end_marker(), sync(), with_block(), Entry, Absent (+9 more)
+### Community 32 - "ownership.rs"
+Cohesion: 0.09
+Nodes (44): an_installer_sees_the_repo_root_as_wska_repo(), apply(), ApplyError, Installer, Io, creates_the_link_and_its_parent_directory(), dry_run_writes_nothing(), plan_linking() (+36 more)
 
 ### Community 33 - "Changelog"
-Cohesion: 0.04
-Nodes (44): Bug Fixes, Build system, Changelog, Continuous Integration, Documentation, Features, Features, Features (+36 more)
+Cohesion: 0.20
+Nodes (9): Changelog, Features, Features, Features, Miscellaneous Chores, [v0.10.0](https://github.com/batleforc/weebo-skillsagent/compare/be58fb8464fe4fe672583a90a051c89bf7ade4c8..v0.10.0) - 2026-10-17, [v0.13.0](https://github.com/batleforc/weebo-skillsagent/compare/53d885771dea677397b2cbe88ab3a9ffaf58c752..v0.13.0) - 2026-10-20, [v0.4.0](https://github.com/batleforc/weebo-skillsagent/compare/e3ed574a58b5b08afbfe7963589ff0f4015ecbe3..v0.4.0) - 2026-10-16 (+1 more)
 
 ### Community 34 - "target.rs"
-Cohesion: 0.14
-Nodes (35): a_symlinked_target_directory_is_canonicalized(), canonical_or_as_is(), clone(), cloned_items_repo(), data_dir(), env_from(), extra_root(), extra_root_clones_each_url_into_its_own_dir_under_repos() (+27 more)
+Cohesion: 0.13
+Nodes (39): a_symlinked_target_directory_is_canonicalized(), canonical_or_as_is(), clone(), cloned_items_repo(), data_dir(), env_from(), extra_root(), extra_root_clones_each_url_into_its_own_dir_under_repos() (+31 more)
 
 ### Community 35 - "rfc_ready.py"
-Cohesion: 0.11
-Nodes (32): Task 5: rfc-ready pipeline and scoring, Task 6: Excerpts, finding schema and the filter, Unreachable, finding(), report(), worst(), _fence_mask(), html_comments() (+24 more)
+Cohesion: 0.15
+Nodes (24): Task 5: rfc-ready pipeline and scoring, Task 6: Excerpts, finding schema and the filter, Unreachable, finding(), _fence_mask(), html_comments(), looks_like_code(), missing_headings() (+16 more)
 
 ### Community 36 - "quadruped-walker.js"
-Cohesion: 0.18
-Nodes (24): buildArm(), buildHead(), buildLeg(), column(), create(), animate(), pose(), setRoute() (+16 more)
+Cohesion: 0.17
+Nodes (25): buildArm(), buildHead(), buildLeg(), column(), create(), animate(), pose(), setRoute() (+17 more)
 
 ### Community 37 - "materialFor"
-Cohesion: 0.18
-Nodes (23): materialFor(), scatterInstances(), whiteBased(), boughGeometry(), create(), PALETTE, roots(), skirtGeometry() (+15 more)
+Cohesion: 0.19
+Nodes (22): materialFor(), scatterInstances(), boughGeometry(), create(), PALETTE, roots(), skirtGeometry(), branches() (+14 more)
 
 ### Community 38 - "Node/TypeScript MCP Server Implementation Guide"
-Cohesion: 0.05
-Nodes (41): Advanced Features (where applicable), Advanced MCP Features, Async/Await Best Practices, Building and Running, Character Limits and Truncation, Code Best Practices, Code Composability and Reusability, Code Quality (+33 more)
+Cohesion: 0.07
+Nodes (27): Async/Await Best Practices, Building and Running, Character Limits and Truncation, Code Best Practices, Code Composability and Reusability, Complete Example, Error Handling, Key Imports (+19 more)
 
 ### Community 39 - "collider"
 Cohesion: 0.12
 Nodes (22): collider(), blockout(), DEFAULT_DISTANCES, DEFAULT_HYSTERESIS, lodFor(), objectOf(), TIER_ORDER, bladeGeometry() (+14 more)
 
 ### Community 40 - "bake_maps.py"
-Cohesion: 0.13
-Nodes (17): bake(), base_name(), clear_bake_targets(), cycles_output(), ensure_material(), isolate(), main(), walk() (+9 more)
+Cohesion: 0.12
+Nodes (19): bake(), base_name(), clear_bake_targets(), cycles_output(), ensure_material(), isolate(), main(), walk() (+11 more)
 
 ### Community 41 - "profile.rs"
 Cohesion: 0.20
 Nodes (22): Profile, Profiles, all_expands_to_every_item(), include_is_transitive_and_deduplicated(), items(), multiple_profiles_union(), ProfileError, Cycle (+14 more)
 
-### Community 42 - "apply.rs"
-Cohesion: 0.14
-Nodes (21): an_installer_sees_the_repo_root_as_wska_repo(), apply(), ApplyError, Installer, Io, creates_the_link_and_its_parent_directory(), dry_run_writes_nothing(), plan_linking() (+13 more)
+### Community 42 - "AppError"
+Cohesion: 0.04
+Nodes (65): add(), AppError, Apply, Config, Io, Profile, Refused, Scan (+57 more)
 
 ### Community 43 - "path"
-Cohesion: 0.10
-Nodes (10): FILE, round_trips_and_reads_absent_as_none(), SelectionError, Io, Missing, Parse, get_item(), ItemResponse (+2 more)
+Cohesion: 0.09
+Nodes (21): appends_then_replaces_in_place_then_removes(), leaves_other_agents_blocks_and_absent_files_alone(), links(), refuses_a_block_without_its_end_marker(), sync(), with_block(), FILE, collect() (+13 more)
 
 ### Community 44 - "compose_review.py"
 Cohesion: 0.08
-Nodes (22): Assess Adaptation Challenge, Content Adaptation, Desktop Adaptation (Mobile → Desktop), Email Adaptation (Web → Email), Implement Adaptations, Layout Adaptation Techniques, Mobile Adaptation (Desktop → Mobile), Adaptation Strategies (+14 more)
+Nodes (25): Assess Adaptation Challenge, Breakpoints: Content-Driven, Content Adaptation, Desktop Adaptation (Mobile → Desktop), Detect Input Method, Not Just Screen Size, Email Adaptation (Web → Email), Implement Adaptations, Layout Adaptation Patterns (+17 more)
 
 ### Community 45 - "live.md"
 Cohesion: 0.06
 Nodes (33): Apply at system scale, Audit before choosing, Choose a strategy, Contrast and perception, Live-mode signature params, Verify, Visitor mode, Step 1: Parse the request (+25 more)
 
-### Community 46 - "review_render.py"
-Cohesion: 0.18
-Nodes (16): smart_uv(), add_light_rig(), apply_visibility(), walk(), checker_material(), clay_material(), ensure_world(), fit_camera() (+8 more)
+### Community 46 - "with"
+Cohesion: 0.05
+Nodes (46): run, env, ASAN_OPTIONS, COVERAGE_EXCLUDE, name, runs-on, steps, jobs (+38 more)
 
 ### Community 47 - "updatePendingCounter"
 Cohesion: 0.17
 Nodes (27): clearStoredManualApplyState(), dismissToast(), fetchPendingCount(), handleManualEditActivity(), hidePendingApplyDock(), manualApplyLoadingText(), manualApplyStateKey(), manualEditEventForCurrentPage() (+19 more)
 
 ### Community 48 - "config.rs"
-Cohesion: 0.16
-Nodes (21): ConfigError, CopyPath, Io, Parse, Provides, load_profiles(), load_vendor(), parse() (+13 more)
+Cohesion: 0.17
+Nodes (22): ConfigError, CopyPath, Io, Parse, Provides, load_profiles(), load_vendor(), missing_files_load_as_empty() (+14 more)
 
 ### Community 49 - "export-hero-tier.py"
 Cohesion: 0.13
@@ -586,36 +855,36 @@ Cohesion: 0.09
 Nodes (22): Assess Onboarding Needs, Context Over Ceremony, Contextual Help, Design Onboarding Experiences, Documentation & Help, Empty State Design, Feature Discovery & Adoption, Guided Tours & Walkthroughs (+14 more)
 
 ### Community 51 - "Python MCP Server Implementation Guide"
-Cohesion: 0.09
-Nodes (23): Async/Await Best Practices, Code Best Practices, Code Composability and Reusability, Complete Example, Error Handling, Key Imports, MCP Python SDK and FastMCP, Overview (+15 more)
+Cohesion: 0.07
+Nodes (28): Advanced FastMCP Features, Async/Await Best Practices, Code Best Practices, Code Composability and Reusability, Complete Example, Context Parameter Injection, Error Handling, Key Imports (+20 more)
 
 ### Community 52 - "memlog.py"
 Cohesion: 0.20
 Nodes (13): ack(), add_target(), cmd_append(), cmd_init(), cmd_set(), entry_count(), main(), now() (+5 more)
 
 ### Community 53 - "_harness/main.js"
-Cohesion: 0.10
-Nodes (27): buildViews(), DETAIL_SOCKETS, loadBlueprint(), measureUvScale(), orbit(), triangles(), VIEW_SCALE, base64() (+19 more)
+Cohesion: 0.14
+Nodes (15): buildViews(), orbit(), camera, canvas, frame(), ground, hud, last (+7 more)
 
 ### Community 54 - "plan.rs"
-Cohesion: 0.18
-Nodes (25): an_any_scope_installer_runs_at_both_scopes(), an_installer_runs_its_own_command_and_scope_per_agent(), bmad_map(), build(), converges_when_an_item_moves_to_a_different_kind(), Fx, fx(), gemini_links_skills_and_skips_agents_and_installers() (+17 more)
+Cohesion: 0.16
+Nodes (27): an_any_scope_installer_runs_at_both_scopes(), an_installer_runs_its_own_command_and_scope_per_agent(), bmad_map(), build(), codex_links_skills_and_skips_agents_and_installers(), converges_when_an_item_moves_to_a_different_kind(), Fx, fx() (+19 more)
 
-### Community 55 - "subprocess"
-Cohesion: 0.11
-Nodes (13): blender_version(), candidates(), find_blender(), blender_from(), canonical(), check_out_path(), export_t1(), load_record() (+5 more)
+### Community 55 - "tasks"
+Cohesion: 0.05
+Nodes (44): cmds, desc, cmds, desc, requires, cmds, desc, requires (+36 more)
 
 ### Community 56 - "The Toolkit"
 Cohesion: 0.10
 Nodes (20): Animate complex properties, Assess What "Extraordinary" Means Here, For data-heavy interfaces, For functional UI, For performance-critical UI, For visual/marketing surfaces, Implement with Discipline, Interact with the device (+12 more)
 
 ### Community 57 - "Doc / Gen / Guideline"
-Cohesion: 0.18
-Nodes (11): Backend, Doc / Gen / Guideline, Dockerfile / Containerfile, Frontend, Git / Commits, Global Doc, Mise, Skills (+3 more)
+Cohesion: 0.10
+Nodes (19): Backend, Code, Command, Command output, Devfile, Doc / Gen / Guideline, Dockerfile / Containerfile, Eclipse che - Cloud Development Environment (+11 more)
 
-### Community 58 - "Json"
-Cohesion: 0.18
-Nodes (12): State, Dangling, Foreign, InstallerUnmanaged, Linked, MissingFromTarget, RealPath, WrongTarget (+4 more)
+### Community 58 - "api/src/main.rs"
+Cohesion: 0.38
+Nodes (4): create_item(), Item, list_items(), NewItem
 
 ### Community 59 - "scaffold-vite-threejs/main.js"
 Cohesion: 0.09
@@ -625,9 +894,9 @@ Nodes (17): camera, canvas, control, createRenderLoop(), frame(), draw(), LOOK, 
 Cohesion: 0.22
 Nodes (20): actOnAgentTarget(), agentTargetBusyReason(), agentTargetOverlayGone(), agentTargetTaken(), claimAgentTarget(), claimAndActOnAgentTarget(), declineAgentTargetBusy(), declineAgentTargetUnresolvable() (+12 more)
 
-### Community 61 - "Review Focus"
-Cohesion: 0.14
-Nodes (16): Global Constraints, Review Focus, Revision (2026-10-24, after the live test): status line in wska, mod keeps the pane, Task 1: Scaffold, marketplace, spike, Task 2: Metric parsers, Task 3: Segments, levels, reset times, Task 4: Live band, Task 5: Resume pane, tool, /etat (+8 more)
+### Community 61 - "add"
+Cohesion: 0.22
+Nodes (9): cmds, desc, vars, cmds, desc, vars, add, install (+1 more)
 
 ### Community 62 - "optimize.md"
 Cohesion: 0.14
@@ -638,27 +907,27 @@ Cohesion: 0.11
 Nodes (19): 1.1 Understand Modern MCP Design, 1.2 Study MCP Protocol Documentation, 1.3 Study Framework Documentation, 1.4 Plan Your Implementation, 2.1 Set Up Project Structure, 2.2 Implement Core Infrastructure, 2.3 Implement Tools, 3.1 Code Quality (+11 more)
 
 ### Community 64 - "Command"
-Cohesion: 0.09
-Nodes (16): Cli, Command, Add, Completions, Doctor, Hud, Install, List (+8 more)
+Cohesion: 0.07
+Nodes (21): Cli, Command, Add, Catalog, Completions, Doctor, Hud, Install (+13 more)
 
 ### Community 65 - "render_skill.py"
-Cohesion: 0.08
-Nodes (40): ConfigError, _detect_keyed_merge_field(), load_central_config(), load_customization(), load_toml(), _merge_arrays(), merge_layers(), structural_merge() (+32 more)
+Cohesion: 0.21
+Nodes (21): _canonical_json(), _find_config_values(), _format_markdown_list(), _format_review_layers(), _hash_bytes(), _load_sources(), _lookup(), main() (+13 more)
 
 ### Community 66 - "RFC 0001 — Cache eviction"
 Cohesion: 0.11
 Nodes (17): 10.2 Failure modes, 10. Operability, 11. Other concerns, 14. Test plan, 15. Decisions and open questions, 16. Implementation phases, 1. Summary, 4.1 Configuration (+9 more)
 
 ### Community 67 - "Blender image to 3D"
-Cohesion: 0.12
-Nodes (16): decimate(), lod_copy(), Blender image to 3D, Gate protocol (used at the end of every phase), Phase 0: read the reference, write the brief, Phase 10: acceptance and handover, Phase 1: calibration and master file, Phase 2: blockout and silhouette gate (+8 more)
+Cohesion: 0.11
+Nodes (17): decimate(), lod_copy(), Blender image to 3D, Gate protocol (used at the end of every phase), Phase 0: read the reference, write the brief, Phase 10: acceptance and handover, Phase 1: calibration and master file, Phase 2: blockout and silhouette gate (+9 more)
 
 ### Community 68 - "onAnnotDown"
 Cohesion: 0.12
 Nodes (26): applyPlaceholderDimensions(), beginEditPin(), buildAnnotationsForCapture(), buildPinElement(), buildPlaceholderResizeHandles(), cancelEditingPin(), clampPlaceholderSize(), cursorForPlaceholderEdge() (+18 more)
 
 ### Community 69 - "createLiveBrowserDomHelpers"
-Cohesion: 0.18
+Cohesion: 0.16
 Nodes (15): createLiveBrowserDomHelpers(), activeElementDeep(), cloneWithoutChrome(), copyTextViaSelection(), cssId(), liveUiRoot(), makeFrozenAnchor(), raiseHitModal() (+7 more)
 
 ### Community 70 - "createLiveBrowserSessionState"
@@ -674,32 +943,36 @@ Cohesion: 0.21
 Nodes (12): bbox_of(), crop_pad(), fit_height(), iou(), centre(), load(), main(), over_grey() (+4 more)
 
 ### Community 73 - "2026-10-16-agents-b1-judge-design.md"
-Cohesion: 0.10
-Nodes (20): Decisions, Deterministic checks, Headless first, interactive as a side effect, Intent, Jev is a function, not an agent, Jev questions, Layout, LLM only where reasoning is needed (+12 more)
+Cohesion: 0.08
+Nodes (25): Decisions, Deterministic checks, `doc-review`, Headless first, interactive as a side effect, Intent, Jev is a function, not an agent, Jev questions, Layout (+17 more)
 
-### Community 74 - "pane.test.tsx"
-Cohesion: 0.22
-Nodes (4): OPEN, PANE, registered, RUN
+### Community 74 - "tasks"
+Cohesion: 0.05
+Nodes (43): cmd, defer, ignore_error, task, vars, cmds, cmds, desc (+35 more)
 
 ### Community 75 - "MCP Server Best Practices"
-Cohesion: 0.12
-Nodes (17): Documentation Requirements, Error Handling, JSON Format (`response_format="json"`), Markdown Format (`response_format="markdown"`, typically default), MCP Server Best Practices, Pagination, Response Formats, Server Naming Conventions (+9 more)
+Cohesion: 0.07
+Nodes (28): Authentication and Authorization, DNS Rebinding Protection, Documentation Requirements, Error Handling, Error Handling, Input Validation, JSON Format (`response_format="json"`), Markdown Format (`response_format="markdown"`, typically default) (+20 more)
 
 ### Community 76 - "compilerOptions"
 Cohesion: 0.13
 Nodes (14): compilerOptions, jsx, jsxFactory, jsxFragmentFactory, lib, module, moduleResolution, noEmit (+6 more)
 
-### Community 78 - "iron-lantern.js"
-Cohesion: 0.13
-Nodes (12): create(), FALLBACK_SOCKETS, socketsFromExtras(), create(), FALLBACK_SOCKETS, socketsFromExtras(), create(), FALLBACK_SOCKETS (+4 more)
+### Community 77 - "3dviz-pro-max/SKILL.md"
+Cohesion: 0.21
+Nodes (6): 3D design synthesis, Compose a design, not a catalog excerpt, Detail and material direction, Optional context helpers, Motion and state, Research and truth
 
-### Community 79 - "export-village-assets.py"
-Cohesion: 0.10
-Nodes (12): box(), build_iron_lantern(), build_stone_guildhall(), gable(), glazing(), place(), main(), material() (+4 more)
+### Community 78 - "iron-lantern.js"
+Cohesion: 0.12
+Nodes (16): three, create(), FALLBACK_SOCKETS, socketsFromExtras(), create(), FALLBACK_SOCKETS, socketsFromExtras(), create() (+8 more)
+
+### Community 79 - "labels.ts"
+Cohesion: 0.05
+Nodes (65): ASCII, code(), drawnEdges(), Edge, encode(), esc(), firstOf, kindAt() (+57 more)
 
 ### Community 80 - "super"
-Cohesion: 0.09
-Nodes (25): COMMAND, default_settings_path(), install(), load(), run(), save(), settings_path(), already_installed_is_a_no_op() (+17 more)
+Cohesion: 0.17
+Nodes (21): COMMAND, default_settings_path(), install(), load(), run(), save(), settings_path(), already_installed_is_a_no_op() (+13 more)
 
 ### Community 81 - "animate.md"
 Cohesion: 0.12
@@ -714,20 +987,20 @@ Cohesion: 0.10
 Nodes (20): compilerOptions, allowJs, esModuleInterop, forceConsistentCasingInFileNames, incremental, isolatedModules, jsx, lib (+12 more)
 
 ### Community 84 - "render/tests.rs"
-Cohesion: 0.19
-Nodes (14): build_segments(), Segment, bgs(), full_input(), GIB, level_thresholds(), machine_segments(), missing_data_is_a_dash() (+6 more)
+Cohesion: 0.20
+Nodes (19): build_segments(), gib(), render(), Segment, bgs(), disk(), full_input(), GIB (+11 more)
 
 ### Community 85 - "Generate Report"
-Cohesion: 0.13
-Nodes (14): 1. Accessibility (A11y), 2. Performance, 3. Theming, 4. Responsive Design, 5. Implementation Integrity (CRITICAL), Audit Health Score, Detailed Findings by Severity, Diagnostic Scan (+6 more)
+Cohesion: 0.29
+Nodes (7): Audit Health Score, Detailed Findings by Severity, Executive Summary, Generate Report, Implementation Integrity Verdict, Patterns & Systemic Issues, Positive Findings
 
 ### Community 86 - "metrics.rs"
-Cohesion: 0.15
-Nodes (24): CG, cpu_percent(), Disk, format_state(), Mem, Metrics, MIN_BASELINE_AGE_MS, num() (+16 more)
+Cohesion: 0.11
+Nodes (36): CG, cpu_percent(), Disk, format_state(), Mem, Metrics, MIN_BASELINE_AGE_MS, num() (+28 more)
 
 ### Community 87 - "Node/TypeScript MCP Server Implementation Guide (SDK v2)"
-Cohesion: 0.10
-Nodes (21): A Server in One Screen, Calling the Upstream API, Complete Example, Implementation, Install, Migrating a v1 Server, More Features, Node/TypeScript MCP Server Implementation Guide (SDK v2) (+13 more)
+Cohesion: 0.07
+Nodes (28): A Server in One Screen, Annotations, Authentication, Calling the Upstream API, Character Limit, Complete Example, Designing Tools, Errors (+20 more)
 
 ### Community 88 - "source.ts"
 Cohesion: 0.12
@@ -738,36 +1011,36 @@ Cohesion: 0.29
 Nodes (7): Amendments made during implementation, `commit` advances only when nothing was patched, Fast-forward copies before it destroys, `graphify`'s installer command, Missing config files load as empty, The directory hash includes a kind byte, Third-party vendoring is cancelled (supersedes "Third-party skills are vendored" and migration steps 3-4)
 
 ### Community 90 - "@weebo/operator-docs"
-Cohesion: 0.17
-Nodes (8): docsPage, features, getMDXComponents(), MDXProvidedComponents, useMDXComponents, site, fumadocs-ui, @weebo/operator-docs
+Cohesion: 0.13
+Nodes (12): docsPage, features, dynamic, generateStaticParams, GET, revalidate, getMDXComponents(), MDXProvidedComponents (+4 more)
 
-### Community 91 - "export_delivery.py"
-Cohesion: 0.29
-Nodes (9): action_contract(), bounds(), export(), main(), walk(), op_kwargs(), parse(), select_only() (+1 more)
+### Community 91 - "tasks"
+Cohesion: 0.05
+Nodes (43): cmds, desc, cmds, desc, cmds, desc, task, cmds (+35 more)
 
 ### Community 92 - "three"
-Cohesion: 0.18
-Nodes (9): createCameraRig(), setView(), createSunRig(), invalidate(), Copy it out first, Deliberate choices to keep, Views, controls, capture, Vite + Three.js scaffold (+1 more)
+Cohesion: 0.17
+Nodes (9): createCameraRig(), setView(), createSunRig(), DUSK_GOLDEN_HOUR, Copy it out first, Deliberate choices to keep, Views, controls, capture, Vite + Three.js scaffold (+1 more)
 
 ### Community 93 - "kit-surface.js"
-Cohesion: 0.14
-Nodes (20): applySurface(), cache, canvasFrom(), drawHeight(), heightToAlbedo(), heightToNormal(), heightToRoughness(), ORGANIC (+12 more)
+Cohesion: 0.15
+Nodes (19): applySurface(), cache, canvasFrom(), drawHeight(), heightToAlbedo(), heightToNormal(), heightToRoughness(), ORGANIC (+11 more)
 
 ### Community 94 - "install.rs"
-Cohesion: 0.23
-Nodes (15): add_extends_the_recorded_selection_instead_of_replacing_it(), an_extra_repo_merges_its_items_and_profiles_and_is_kept_until_removed(), an_item_defined_by_two_repos_is_refused(), doctor_reports_missing_tools_and_unusable_skills(), git_repo(), ignores_links_in_the_repo_gitignore_when_dot_claude_is_a_symlink(), install_links_a_skill_whose_required_tool_is_missing_and_warns_about_it(), install_warns_about_nothing_when_every_requirement_is_satisfied() (+7 more)
+Cohesion: 0.24
+Nodes (16): add_extends_the_recorded_selection_instead_of_replacing_it(), an_extra_repo_merges_its_items_and_profiles_and_is_kept_until_removed(), an_item_defined_by_two_repos_is_refused(), codex_project_install_links_skills_under_agents(), doctor_reports_missing_tools_and_unusable_skills(), git_repo(), ignores_links_in_the_repo_gitignore_when_dot_claude_is_a_symlink(), install_links_a_skill_whose_required_tool_is_missing_and_warns_about_it() (+8 more)
 
 ### Community 95 - "kit-surface-draw.js"
-Cohesion: 0.41
+Cohesion: 0.38
 Nodes (15): fbm(), field(), GENERATORS, joint(), lattice(), metal(), fabric(), fur() (+7 more)
 
-### Community 96 - "subprocess"
-Cohesion: 0.36
-Nodes (5): excerpt(), test_excerpt_refuses_untracked_and_outside_paths(), test_excerpt_window_is_numbered_and_clamped(), test_line_past_eof_or_missing_file_is_none(), test_no_line_means_the_head_of_the_file()
+### Community 96 - "band/register.tsx"
+Cohesion: 0.06
+Nodes (78): RFC-4180, boardHtml(), day(), duration(), elapsed(), esc(), fmtTokens(), json() (+70 more)
 
-### Community 97 - "hash.rs"
-Cohesion: 0.31
-Nodes (10): collect(), content_change_changes_hash(), hash_dir(), losing_the_execute_bit_changes_the_hash(), mtime_change_does_not_change_hash(), stable_across_reruns(), symlink_cycle_terminates(), symlink_is_hashed_as_target_text_and_never_followed() (+2 more)
+### Community 97 - "with"
+Cohesion: 0.05
+Nodes (40): jobs, scan, name, on, pull_request, push, schedule, workflow_dispatch (+32 more)
 
 ### Community 98 - "kit-surface-ao.js"
 Cohesion: 0.24
@@ -777,16 +1050,12 @@ Nodes (13): applyVertexColors(), bakeVertexAO(), colorAttribute(), edgeDarken(),
 Cohesion: 0.15
 Nodes (6): Calculus Fields, Logic Circuits, Topology Symmetry, Twisty Puzzles, Composition Profile, Material Profile
 
-### Community 100 - "bmesh"
-Cohesion: 0.19
-Nodes (10): Vérification accessibilité (RGAA 4), cylinder(), box_bm(), collection(), image_empty(), label(), main(), mesh_ob() (+2 more)
-
 ### Community 101 - "village-layout.js"
 Cohesion: 0.26
 Nodes (10): KINDS, lanes(), nearestOnSegment(), nearestPathPoint(), pathRibbon(), planVillage(), plotAt(), radiusOf() (+2 more)
 
 ### Community 102 - "judge.md"
-Cohesion: 0.20
+Cohesion: 0.25
 Nodes (7): Data egress, Install, `judge doc-review [--base REF | --all] [--budget USD]`, `judge filter --in findings.json`, `judge rfc-ready [FILE...] [--root DIR]`, Question files, Report
 
 ### Community 103 - "batlehub-rfc/SKILL.md"
@@ -794,24 +1063,24 @@ Cohesion: 0.13
 Nodes (14): §4.5, mocks, §6.P, the proof, §7, security, Before writing a line, Diagrams, Finish, `land` — when the implementation ships, `last-review` — the review panel (+6 more)
 
 ### Community 104 - "wska.md"
-Cohesion: 0.18
-Nodes (9): Larger items the final review raised, Concepts, Extra items repos, Known limits, Ownership model, `profiles.toml`, Releasing, The `wska` skill (+1 more)
+Cohesion: 0.12
+Nodes (15): Items, Profiles, Changing what is installed, Keeping up to date, When something goes wrong, Where it installs, Larger items the final review raised, Concepts (+7 more)
 
-### Community 105 - "`vendor.toml`"
-Cohesion: 0.40
-Nodes (5): `[external.<item>]` — skills fetched from git, not vendored, `[installers.<item>]` — items installed by a command, `[requires]` — external commands per item, `[sources.<name>]` — where a vendored skill came from, `vendor.toml`
+### Community 105 - "with"
+Cohesion: 0.05
+Nodes (39): jobs, scan, name, on, pull_request, push, schedule, workflow_dispatch (+31 more)
 
-### Community 106 - "render.rs"
-Cohesion: 0.10
-Nodes (11): CRIT, DAYS, epoch_secs(), format_at(), format_reset(), free(), OK, render() (+3 more)
+### Community 106 - "types.ts"
+Cohesion: 0.05
+Nodes (55): FakeReaderOptions, BlockerVerdict, Check, CheckDetails, CheckRead, ChecksFastPath, CiBase, CiClean (+47 more)
 
 ### Community 107 - "Review Focus"
-Cohesion: 0.12
-Nodes (15): Global Constraints, Review Focus, Self-Review, Task 10: `status` and `list`, Task 11: Sync, Task 12: Task wiring, Task 1: Workspace and CLI argument parsing, Task 2: Directory hashing (+7 more)
+Cohesion: 0.10
+Nodes (17): Global Constraints, Review Focus, Self-Review, Task 10: `status` and `list`, Task 11: Sync, Task 12: Task wiring, Task 13: Vendoring and migration, Task 1: Workspace and CLI argument parsing (+9 more)
 
 ### Community 108 - "2026-10-15-skills-spine-design.md"
 Cohesion: 0.12
-Nodes (15): A Rust CLI, not a shell script, Decisions, Distribution is symlinks, not a plugin marketplace, Intent, Migration, `profiles.toml`, Rejected alternatives, Repo layout (+7 more)
+Nodes (16): A Rust CLI, not a shell script, Decisions, Distribution is symlinks, not a plugin marketplace, Intent, Migration, `profiles.toml`, Rejected alternatives, Repo layout (+8 more)
 
 ### Community 109 - "Weebo API contract"
 Cohesion: 0.07
@@ -838,16 +1107,16 @@ Cohesion: 0.17
 Nodes (11): Adding a check, API docs generation, Audit, Automated review, CI/CD, Commit hooks, Containerfile, Dependencies (+3 more)
 
 ### Community 115 - "Scan mode (approach C: auto-extract, then confirm descriptive language)"
-Cohesion: 0.09
-Nodes (22): Component translation rules, Narrative mapping, Pitfalls, Scan mode (approach C: auto-extract, then confirm descriptive language), Schema, Seed mode, Step 1: Find the design assets, Step 1: Route through new-work's workshop (+14 more)
-
-### Community 116 - "backend.py"
 Cohesion: 0.08
-Nodes (19): 9. Data — an example heading, not a section, Deviations from the spec's layout, decided while planning, File map, Global Constraints, Task 2: judge skeleton, report contract, backends, Task 3: Question files, Task 8: Wiring — items, profile, tasks, lint, audit, docs, Task 9: First live runs (the author, with a key) (+11 more)
+Nodes (23): Component translation rules, Narrative mapping, Pitfalls, Scan mode (approach C: auto-extract, then confirm descriptive language), Schema, Seed mode, Step 1: Find the design assets, Step 1: Route through new-work's workshop (+15 more)
+
+### Community 116 - "catalog.rs"
+Cohesion: 0.18
+Nodes (11): Catalog, code(), desc(), description(), escape(), escapes_markup_outside_code_spans_only(), kind(), link() (+3 more)
 
 ### Community 117 - "CVE triage and the exception policy"
-Cohesion: 0.06
-Nodes (31): 1. Taskfile contract, 2. The update procedure, 3. CI, 4. knip, 5. Rules, 6. Tooling, Templates, Weebo dependency hygiene (+23 more)
+Cohesion: 0.08
+Nodes (23): SBOM and VEX, SBOMs: match a future CVE against a build already shipped, VEX: what the standing findings mean, Per-scanner notes, Scanners: what runs, where, and how hard it gates, Schedules (UTC), Shapes worth copying, The matrix (+15 more)
 
 ### Community 118 - "New visual work"
 Cohesion: 0.14
@@ -878,8 +1147,8 @@ Cohesion: 0.15
 Nodes (12): Anti-goals (failure even if it "works"), Constraints, Goals, Intent, Left to the builder, maintenance.md, Non-goals, Output layout (in the target project) (+4 more)
 
 ### Community 125 - "Automation"
-Cohesion: 0.15
-Nodes (12): Automation, Changing what is installed, CI gates, Clone a project that already uses wska, Eclipse Che / no root, Equip a new project, Getting started, Keeping up to date (+4 more)
+Cohesion: 0.50
+Nodes (4): Automation, CI gates, Eclipse Che / no root, Windows
 
 ### Community 126 - "2026-10-24-weebo-hud-design.md"
 Cohesion: 0.10
@@ -906,7 +1175,7 @@ Cohesion: 0.22
 Nodes (9): Color & materials, Components & controls, iOS platform, Layout & structure, Motion, The iOS slop test, Touch targets, Typography (+1 more)
 
 ### Community 132 - "Shape"
-Cohesion: 0.22
+Cohesion: 0.25
 Nodes (8): Cadence, Confirm and stop, Phase 1: Discovery interview, Phase 2: Resolve the design direction, Phase 3: Write the brief, Round 1: purpose, people, and outcome, Round 2: material, behavior, and boundaries, Shape
 
 ### Community 133 - "Ponytail Help"
@@ -919,7 +1188,7 @@ Nodes (8): components/\<name\>.md, Every page: the notice, getting-started.md, i
 
 ### Community 135 - "JudgeError"
 Cohesion: 0.13
-Nodes (21): Task 7: doc-review agent, runner and the CLI, JudgeError, select_backend(), entry(), _git_root(), main(), _read_json(), _check_base() (+13 more)
+Nodes (20): Task 3: Question files, Task 7: doc-review agent, runner and the CLI, JudgeError, _budget(), entry(), _git_root(), main(), _parser() (+12 more)
 
 ### Community 136 - "Object craft: form, material and motion"
 Cohesion: 0.25
@@ -934,8 +1203,8 @@ Cohesion: 0.25
 Nodes (8): Behavior and interaction, Intent and visual direction, Materials, composition and scale, Object decisions, Quality targets and available pipelines, Representation and factual grounding, Runtime and inspection, <Scene name>: design system
 
 ### Community 139 - "Weebo container images"
-Cohesion: 0.10
-Nodes (18): 1. What both Containerfiles already do, 2. `Containerfile.hardened`, 3. An image that must carry tools, 4. Keeping bases current, Hardening, 1. Rust: cargo-chef dependency layer, 2. Frontend, 3. Runtime stage (+10 more)
+Cohesion: 0.08
+Nodes (22): 1. Per-PR, main and daily: `image-scan.yaml`, 2. On a tag: the `image` job, 3. Rules, Building images in CI, 1. What both Containerfiles already do, 2. `Containerfile.hardened`, 3. An image that must carry tools, 4. Keeping bases current (+14 more)
 
 ### Community 140 - "Kits — reusable blueprint modules"
 Cohesion: 0.25
@@ -953,13 +1222,13 @@ Nodes (8): Android platform, Color & theming, Components & motion, Layout & stru
 Cohesion: 0.25
 Nodes (8): 1. Impatient Power User: "Alex", 2. Confused First-Timer: "Jordan", 3. Accessibility-Dependent User: "Sam", 4. Deliberate Stress Tester: "Riley", 5. Distracted Mobile User: "Casey", Persona-Based Design Testing, Project-Specific Personas, Selecting Personas
 
-### Community 144 - "FakeBackend"
-Cohesion: 0.22
-Nodes (9): FakeBackend, test_fake_by_state_overrides_when_state_contains_text(), f(), test_filter_never_sends_untracked_content(), test_keeps_actionable_drops_weak_and_fabricated(), test_no_key_reports_survivors_unfiltered(), test_state_holds_real_excerpts_not_agent_quotes(), test_unreachable_is_unjudged() (+1 more)
+### Community 144 - "render.rs"
+Cohesion: 0.11
+Nodes (13): basename(), CRIT, DAYS, epoch_secs(), format_at(), format_reset(), free(), OK (+5 more)
 
 ### Community 145 - "scaffold-vite-threejs/package.json"
-Cohesion: 0.07
-Nodes (20): postprocessing, three, vite, createNightLanternRig(), NIGHT_LANTERN, DARK_STUDIO, DUSK_GOLDEN_HOUR, TONE_MAPPING_MODES (+12 more)
+Cohesion: 0.15
+Nodes (14): postprocessing, vite, dependencies, postprocessing@6.39.4, three@0.180.0, devDependencies, vite@7.1.5, name (+6 more)
 
 ### Community 146 - "Theme Factory Skill"
 Cohesion: 0.25
@@ -969,17 +1238,17 @@ Nodes (7): Application Process, Create your Own Theme, Purpose, Theme Details, T
 Cohesion: 0.25
 Nodes (7): Best Practices, Common Pitfall, Decision Tree: Choosing Your Approach, Example: Using with_server.py, Reconnaissance-Then-Action Pattern, Reference Files, Web Application Testing
 
-### Community 148 - "barrel.js"
-Cohesion: 0.46
-Nodes (7): create(), head(), HOOP_STOPS, hoops(), PALETTE, profile(), staveCourse()
+### Community 148 - "with"
+Cohesion: 0.05
+Nodes (40): with, artifact-name, body, cache-from, cache-to, category, context, draft (+32 more)
 
-### Community 149 - "Git hooks and .gitignore"
-Cohesion: 0.14
-Nodes (10): 1. Adding a tool, 2. Backends, 3. Pinning, 4. mise.lock, 5. Not in mise.toml, mise, 2. Writing a task, 3. `.tasks` vs `.task` (+2 more)
+### Community 149 - "Weebo project skeleton"
+Cohesion: 0.07
+Nodes (24): 1. Install, 2. commit-msg, 3. pre-commit, step by step, 4. `.hooks/ignore`, 5. .gitignore basics, Git hooks and .gitignore, 1. Adding a tool, 2. Backends (+16 more)
 
-### Community 150 - "argparse"
-Cohesion: 0.10
-Nodes (21): _budget(), _parser(), parse(), parse(), main(), parse(), view_direction(), armature_checks() (+13 more)
+### Community 150 - "sys"
+Cohesion: 0.05
+Nodes (56): extract_key(), main(), write_json_stdout(), box(), build_iron_lantern(), build_stone_guildhall(), gable(), glazing() (+48 more)
 
 ### Community 151 - "Blender and Three.js: design the handoff"
 Cohesion: 0.29
@@ -1002,8 +1271,8 @@ Cohesion: 0.29
 Nodes (6): Design principles, Frontend Design, Ground your designs in the subject matter, More on writing in design, Process: plan, review against the brief, build, critique, Restraint and self-critique
 
 ### Community 156 - "Impeccable Asset Producer"
-Cohesion: 0.22
-Nodes (7): Core Rule, Decision Comps, Impeccable Asset Producer, Input Contract, Output Contract, Review handoff, The job
+Cohesion: 0.15
+Nodes (11): Act on the receipt, Assemble and review, Plan and asset review, Plan, capture, serve, Core Rule, Decision Comps, Impeccable Asset Producer, Input Contract (+3 more)
 
 ### Community 157 - "Cognitive Load Assessment"
 Cohesion: 0.29
@@ -1037,29 +1306,29 @@ Nodes (5): Fit shadows to the final world, Lighting direction, scale and ownersh
 Cohesion: 0.33
 Nodes (6): Behavior and truth, Composition and communication, Material and light, Shape and identity, Visual review prompts, When an explanation feels unclear
 
-### Community 165 - "devDependencies"
-Cohesion: 0.18
-Nodes (11): devDependencies, eslint, eslint-config-next, postcss, tailwindcss, @tailwindcss/postcss, @types/mdx, @types/node (+3 more)
+### Community 165 - "steps"
+Cohesion: 0.06
+Nodes (37): permissions, runs-on, steps, concurrency, cancel-in-progress, group, environment, needs (+29 more)
 
 ### Community 166 - "BatleHub design system (baseline)"
 Cohesion: 0.33
 Nodes (5): Applying it, BatleHub design system (baseline), Files, Non-negotiables (summary — `DESIGN.md` has the full text), Provenance
 
-### Community 167 - "Weebo testing practice"
-Cohesion: 0.25
-Nodes (8): 1. Required core (every project), 2. Conditional layers: add one when its trigger is true, 4. Tooling, 5. Rules, 6. CI, 7. Not yet practised, Templates, Weebo testing practice
+### Community 167 - "audit"
+Cohesion: 0.06
+Nodes (33): defaults, name, runs-on, steps, strategy, run, audit-args, workspace (+25 more)
 
-### Community 169 - "Quick Reference"
-Cohesion: 0.33
-Nodes (6): Pagination, Quick Reference, Response Formats, Server Naming, Tool Naming, Transport
+### Community 169 - "workflows/deps.yaml"
+Cohesion: 0.08
+Nodes (31): if, runs-on, steps, env, GITHUB_TOKEN, jobs, cve-diff, outdated (+23 more)
 
-### Community 170 - "metrics/tests.rs"
-Cohesion: 0.17
-Nodes (5): df_skips_header_dedups_and_keeps_mount(), proc_stat(), state_file_write_is_atomic(), state_roundtrip_and_source_mismatch(), young_baseline_is_kept()
+### Community 170 - "steps"
+Cohesion: 0.08
+Nodes (30): name, permissions, runs-on, steps, name, permissions, runs-on, steps (+22 more)
 
-### Community 171 - "Advanced FastMCP Features"
-Cohesion: 0.33
-Nodes (6): Advanced FastMCP Features, Context Parameter Injection, Lifespan Management, Resource Registration, Structured Output Types, Transport Options
+### Community 171 - "evaluation.py"
+Cohesion: 0.15
+Nodes (8): agent_loop(), evaluate_single_task(), extract_xml_content(), main(), parse_env_vars(), parse_evaluation_file(), parse_headers(), run_evaluation()
 
 ### Community 172 - "Diagrams"
 Cohesion: 0.33
@@ -1094,16 +1363,12 @@ Cohesion: 0.40
 Nodes (4): 1. API changes that break older bpy code, 2. Runtime and performance, 3. Review and look-development lessons, Blender 5.x notes
 
 ### Community 180 - "select"
-Cohesion: 0.29
-Nodes (6): select(), CPU et algorithmie, I/O et attente, Mémoire, Règles d'écoconception : C, HTML et DOM
-
-### Community 181 - "desc"
-Cohesion: 0.12
-Nodes (15): Global Constraints, `doc-review`, The agent, The filter, The run, desc(), 3. Taskfile contract, 1. Layout (+7 more)
+Cohesion: 0.40
+Nodes (4): CPU et algorithmie, I/O et attente, Mémoire, Règles d'écoconception : C
 
 ### Community 182 - "dependencies"
-Cohesion: 0.20
-Nodes (10): dependencies, fumadocs-core, fumadocs-mdx, fumadocs-ui, lucide-react, next, react, react-dom (+2 more)
+Cohesion: 0.12
+Nodes (16): dependencies, fumadocs-core@16.16.2, fumadocs-mdx@15.4.6, fumadocs-ui@16.16.2, lucide-react@^1.24.0, react@^19.3.0, react-dom@^19.3.0, shiki@^4.3.1 (+8 more)
 
 ### Community 183 - "ponytail-audit/SKILL.md"
 Cohesion: 0.40
@@ -1177,45 +1442,49 @@ Nodes (19): 1. Shape, 2. Container component, 3. Endpoints, 4. Volumes, 5. Apply
 Cohesion: 0.50
 Nodes (4): Catalog index, Coverage, Recipe directions, Reusable knowledge
 
-### Community 201 - "3D design synthesis"
-Cohesion: 0.50
-Nodes (4): 3D design synthesis, Compose a design, not a catalog excerpt, Detail and material direction, Optional context helpers
+### Community 201 - "08-principles.md"
+Cohesion: 0.04
+Nodes (32): Steer with principle names, Steering in practice, The 24, briefly, Before you run anything, Benchmark checklist, Other perf material, Report, The questions (+24 more)
 
-### Community 202 - "Conditional reasoning and domain checks"
-Cohesion: 0.50
-Nodes (4): Apply a recommendation only in its stated scope, Choose a check that can answer the question, Conditional reasoning and domain checks, Keep creative and factual decisions connected
+### Community 202 - "scripts/run.ts"
+Cohesion: 0.08
+Nodes (53): boundRun(), chartRun(), configText(), firstLine(), pad(), plainText(), PREFIX, printed() (+45 more)
 
-### Community 203 - "Templates"
-Cohesion: 0.50
-Nodes (4): Copy-out rule, How they fit together, Index, Templates
+### Community 203 - "templates/README.md"
+Cohesion: 0.18
+Nodes (6): Copy-out rule, How they fit together, Index, Templates, DARK_STUDIO, TONE_MAPPING_MODES
 
 ### Community 204 - "actix/crates/web/tests/openapi_contract.rs"
 Cohesion: 0.17
 Nodes (14): compare_one(), constructed_statuses(), CONSTRUCTORS, declared_successes(), delimited_after(), disagreements(), every_declared_success_status_is_one_the_handler_can_actually_send(), every_success_response_declares_a_body() (+6 more)
 
-### Community 205 - "test_cli.py"
-Cohesion: 0.15
-Nodes (5): no_key(), test_a_crash_while_printing_is_exit_2(), test_missing_block_is_exit_1_without_key(), test_unexpected_exception_is_exit_2(), boom()
+### Community 205 - "explorerActions"
+Cohesion: 0.06
+Nodes (74): directoryOf(), groupFilesByDirectory(), anchoredCommitShaOf(), answerWithText(), describeLineForPrompt(), fileAnchorPrefixOf(), formatRowsAsDiff(), newThread() (+66 more)
 
 ### Community 206 - "Heuristics Scoring Guide"
 Cohesion: 0.50
 Nodes (4): Heuristics Scoring Guide, Issue Severity (P0–P3), Reference Material, Score Summary
 
 ### Community 207 - "Weebo Helm chart practice"
-Cohesion: 0.10
-Nodes (18): 1. Files, 2. Config as a Secret, 3. Security and resources, 4. Probes, 5. Optional resources, 6. Example values files, The chart, 1. PR gate: `helm-lint.yaml` (+10 more)
+Cohesion: 0.09
+Nodes (20): 1. Files, 2. Config as a Secret, 3. Security and resources, 4. Probes, 5. Optional resources, 6. Example values files, The chart, 1. PR gate: `helm-lint.yaml` (+12 more)
 
 ### Community 208 - "Working on skills"
-Cohesion: 0.22
-Nodes (9): Edit a skill and see it everywhere, Patch a vendored skill, Share a team's own skills, Ship a Claude agent, Ship a tool, plugin or MCP server installed by a command, Use a skill from a repo without vendoring it, Vendor a skill from an upstream repo, Working on skills (+1 more)
+Cohesion: 0.20
+Nodes (10): Edit a skill and see it everywhere, Patch a vendored skill, Share a team's own skills, Ship a Claude agent, Ship a tool, plugin or MCP server installed by a command, Use a skill from a repo without vendoring it, Vendor a skill from an upstream repo, Vendor a whole Claude Code plugin (+2 more)
 
 ### Community 209 - "ponytail-debt/SKILL.md"
 Cohesion: 0.50
 Nodes (3): Boundaries, Output, Scan
 
-### Community 260 - "build"
-Cohesion: 0.29
-Nodes (5): Task 1: wska — `scope = "any"` and `WSKA_REPO`, build(), log(), mark_seams(), 1. The root file
+### Community 210 - "with"
+Cohesion: 0.07
+Nodes (29): concurrency, cancel-in-progress, group, jobs, sync, name, on, schedule (+21 more)
+
+### Community 260 - "questions"
+Cohesion: 0.07
+Nodes (29): criteria, instructions, type, instructions, type, instructions, type, questions (+21 more)
 
 ### Community 261 - "vex.py"
 Cohesion: 0.25
@@ -1226,28 +1495,28 @@ Cohesion: 0.29
 Nodes (7): CLI surface, Install is declarative, Installers, Ownership, and the refusal rule, Plan, validate, then apply, `status`, Targets
 
 ### Community 263 - "Weebo release practice"
-Cohesion: 0.14
-Nodes (11): 1. What `cog bump` does, 2. Pushing the tag, 3. Changelog: two modes, 4. The pre-bump hook: one version everywhere, 5. Traps, Cocogitto: bump, tag, changelog, 1. CLI-only, 2. Full (batlehub) (+3 more)
+Cohesion: 0.10
+Nodes (18): 1. What `cog bump` does, 2. Pushing the tag, 3. Changelog: two modes, 4. The pre-bump hook: one version everywhere, 5. Traps, Cocogitto: bump, tag, changelog, 1. CLI-only, 2. Full (batlehub) (+10 more)
 
-### Community 264 - "serve"
-Cohesion: 0.47
-Nodes (5): serve(), Act on the receipt, Assemble and review, Plan and asset review, Plan, capture, serve
+### Community 264 - "container"
+Cohesion: 0.07
+Nodes (29): components, container, name, volume, cpuLimit, cpuRequest, endpoints, env (+21 more)
 
 ### Community 265 - "01_warm_read.js"
 Cohesion: 0.24
 Nodes (7): ADMIN_TOKEN, BASE_URL, SEED_PATH, authHeaders(), getOk(), HEADERS, options
 
-### Community 266 - "v"
-Cohesion: 0.14
-Nodes (13): v(), 1. Per-PR, main and daily: `image-scan.yaml`, 2. On a tag: the `image` job, 3. Rules, Building images in CI, 6. Versioning and publishing, 1. Agents never release, 2. The flow (+5 more)
+### Community 266 - "permissions"
+Cohesion: 0.07
+Nodes (29): permissions, runs-on, steps, runs-on, steps, jobs, audit, deny (+21 more)
 
 ### Community 267 - "tasks"
 Cohesion: 0.12
 Nodes (16): task, cmds, desc, cmds, desc, cmds, desc, tasks (+8 more)
 
-### Community 268 - "k"
-Cohesion: 0.29
-Nodes (10): ae(), er(), fe(), k(), Kt(), P(), tr(), W() (+2 more)
+### Community 268 - "steps"
+Cohesion: 0.07
+Nodes (28): GH_TOKEN, K6_VERSION, jobs, k6, env, if, permissions, runs-on (+20 more)
 
 ### Community 269 - "Opquast : règles taguées « écoconception », phases conception / développement / éditorial"
 Cohesion: 0.18
@@ -1257,13 +1526,13 @@ Nodes (10): Contenus et éditorial, Données personnelles et comptes, E-commerce
 Cohesion: 0.18
 Nodes (10): 1. Stratégie (10 critères), 2. Spécifications (10 critères), 3. Architecture (7 critères), 4. Expérience et interface utilisateur (UX/UI) (15 critères), 5. Contenus (8 critères), 6. Frontend (7 critères), 7. Backend (4 critères), 8. Hébergement (10 critères) (+2 more)
 
-### Community 271 - "Eclipse che - Cloud Development Environment"
-Cohesion: 0.20
-Nodes (9): Code, Command, Command output, Condition, Devfile, Eclipse che - Cloud Development Environment, Golden Rule, graphify (+1 more)
+### Community 271 - "steps"
+Cohesion: 0.07
+Nodes (27): jobs, semgrep, name, on, pull_request, push, schedule, workflow_dispatch (+19 more)
 
-### Community 272 - "qt"
-Cohesion: 0.23
-Nodes (12): de(), dt(), ft(), Ie(), jt(), Lt(), Mt(), oe() (+4 more)
+### Community 272 - "tasks"
+Cohesion: 0.07
+Nodes (27): cmd, for, var, cmds, desc, requires, vars, cmds (+19 more)
 
 ### Community 273 - "GR491 : Guide de référence de conception responsable de services numériques (INR)"
 Cohesion: 0.22
@@ -1273,13 +1542,13 @@ Nodes (8): Architecture (10 recommandations, 62 critères), Backend (6 recommand
 Cohesion: 0.29
 Nodes (7): scripts, build, dev, lint, postinstall, start, types:check
 
-### Community 276 - "Designing Tools"
-Cohesion: 0.25
-Nodes (8): Annotations, Character Limit, Designing Tools, Errors, Input Schemas, Names and Descriptions, Output: Markdown, JSON, and structuredContent, Pagination
+### Community 276 - "diff.tsx"
+Cohesion: 0.08
+Nodes (63): CANCEL_QUESTION_KEY, DICTATE_QUESTION_KEY, DISMISS_THREAD_KEY_PREFIX, REPLY_INPUT_KEY_PREFIX, isGitHubThreadOnRow(), unplacedGitHubThreadsOf(), ShortcutAction, htmlAttributeOf() (+55 more)
 
 ### Community 277 - "Commands"
-Cohesion: 0.15
-Nodes (13): `add`, Commands, `completions`, `doctor`, Errors, `hud`, `install`, `list` (+5 more)
+Cohesion: 0.12
+Nodes (16): `add`, `catalog`, Commands, `completions`, `doctor`, Errors, `hud`, `install` (+8 more)
 
 ### Community 278 - "Security Policy"
 Cohesion: 0.25
@@ -1290,8 +1559,8 @@ Cohesion: 0.25
 Nodes (7): 1. Discover, 2. Write the pages, 3. Run the maintenance checks, 4. Validate, 5. Report, Never, You may be running unattended
 
 ### Community 280 - "app/layout.tsx"
-Cohesion: 0.29
-Nodes (4): jetbrainsMono, metadata, silkscreen, next
+Cohesion: 0.25
+Nodes (5): next@16.4.1, jetbrainsMono, metadata, silkscreen, next
 
 ### Community 281 - "Règles d'écoconception : SQL et PL/SQL"
 Cohesion: 0.29
@@ -1301,21 +1570,25 @@ Nodes (6): Cycle de vie des données, Index et plans d'exécution, Lectures sobr
 Cohesion: 0.29
 Nodes (6): Capitaliser plutôt que répéter, Contexte minimal, Corriger sans polluer, Proportionner la puissance à la tâche, Repères par outil, Usage sobre de l'assistant IA
 
-### Community 283 - "Extract Flow"
-Cohesion: 0.25
-Nodes (7): Extract Flow, Step 1: Discover the Design System, Step 2: Identify Patterns, Step 3: Plan Extraction, Step 4: Extract & Enrich, Step 5: Migrate, Step 6: Document
+### Community 283 - "with"
+Cohesion: 0.07
+Nodes (27): with, artifact-name, cache-from, cache-to, category, context, exit-code, file (+19 more)
 
-### Community 284 - "Diagnostic Scan"
-Cohesion: 0.33
-Nodes (6): 1. Accessibility (VoiceOver / TalkBack), 2. Performance, 3. Appearance & Theming, 4. Platform Conformance (CRITICAL), 5. Adaptivity, Diagnostic Scan
+### Community 284 - "spec"
+Cohesion: 0.08
+Nodes (26): actions, default, autodiscovery, actionid, crawlers, scmid, dockerfile, kind (+18 more)
 
-### Community 286 - "InstallerScope"
-Cohesion: 0.11
-Nodes (18): Installer, InstallerScope, Any, Project, User, Setup, insert(), Item (+10 more)
+### Community 285 - "securityContext"
+Cohesion: 0.22
+Nodes (6): a_closed_stdout_ends_the_process_without_a_panic(), drop, securityContext, allowPrivilegeEscalation, capabilities, readOnlyRootFilesystem
 
-### Community 287 - "Provides"
-Cohesion: 0.50
-Nodes (4): Provides, Named, Star, Source
+### Community 286 - "lean/ir.ts"
+Cohesion: 0.06
+Nodes (46): BRANCH_KEYS, checkLeanView(), Inspect, isFunction(), isPlainObject(), isValidLabel(), LEMMA_KEYS, TITLE_KEYS (+38 more)
+
+### Community 287 - "steps"
+Cohesion: 0.08
+Nodes (26): name, permissions, runs-on, steps, env, CHART_NAMESPACE, REGISTRY, jobs (+18 more)
 
 ### Community 288 - "Cargo: keep `target/` small"
 Cohesion: 0.33
@@ -1337,9 +1610,9 @@ Nodes (5): Accès aux données (JPA / Hibernate / JDBC), API et sérialisation, 
 Cohesion: 0.33
 Nodes (5): Données et flux, Dépendances, Exécution, Règles d'écoconception : JavaScript / TypeScript, TypeScript
 
-### Community 293 - "Règles d'écoconception : Python"
-Cohesion: 0.33
-Nodes (5): Accès aux données (Django ORM / SQLAlchemy), CPU et algorithmie, I/O et réseau, Mémoire et flux, Règles d'écoconception : Python
+### Community 293 - "includes"
+Cohesion: 0.07
+Nodes (26): cmds, desc, includes, agent, claude, docs, mise, mods (+18 more)
 
 ### Community 294 - "Principes de numérique responsable (transverses)"
 Cohesion: 0.33
@@ -1350,84 +1623,92 @@ Cohesion: 0.33
 Nodes (5): Images et médias, Liens et téléchargements, Qualité web : règles Opquast × écoconception, Serveur, build et performances, Structure, formulaires et parcours
 
 ### Community 296 - "Rust: resilient and secure"
-Cohesion: 0.33
-Nodes (6): 2. Errors, 3. Untrusted input, 4. `unsafe`, memory, FFI, 5. Concurrency and async, 6. Toolchain and dependencies, Rust: resilient and secure
+Cohesion: 0.25
+Nodes (8): ExitCode, 1. Panics, 2. Errors, 3. Untrusted input, 4. `unsafe`, memory, FFI, 5. Concurrency and async, 6. Toolchain and dependencies, Rust: resilient and secure
 
-### Community 297 - "Git hooks and .gitignore"
-Cohesion: 0.33
-Nodes (6): 1. Install, 2. commit-msg, 3. pre-commit, step by step, 4. `.hooks/ignore`, 5. .gitignore basics, Git hooks and .gitignore
+### Community 297 - "steps"
+Cohesion: 0.09
+Nodes (25): name, runs-on, steps, HELM_DOCS_COMMIT, jobs, docs, lint, name (+17 more)
 
 ### Community 298 - "axum/crates/web/src/openapi.rs"
-Cohesion: 0.21
-Nodes (7): api_router(), ApiDoc, app_router(), AppState, openapi_spec(), SecurityAddon, SharedState
+Cohesion: 0.16
+Nodes (4): ApiDoc, collect_routes(), openapi_spec(), SecurityAddon
 
 ### Community 299 - "scalar.rs"
 Cohesion: 0.21
 Nodes (9): API_DOCS_CSP, both_templates_keep_the_spec_placeholder(), scalar(), SCALAR_BUNDLE_PATH, scalar_bundle_present(), scalar_html(), scalar_unavailable_html(), the_reference_loads_nothing_from_a_third_party() (+1 more)
 
-### Community 300 - "route.tsx"
-Cohesion: 0.40
-Nodes (4): dynamic, generateStaticParams, GET, revalidate
+### Community 300 - "tasks"
+Cohesion: 0.09
+Nodes (25): task, vars, cmds, desc, preconditions, cmds, desc, cmds (+17 more)
 
 ### Community 301 - "pytest"
 Cohesion: 0.10
-Nodes (14): Task 13: Vendoring and migration, Sync, commit(), fake_claude(), stub_claude(), test_bad_base_fails_before_spawning_claude(), test_bad_claude_output_is_a_judge_error(), test_claude_missing_from_path_is_a_judge_error() (+6 more)
+Nodes (18): Deviations from the spec's layout, decided while planning, File map, Global Constraints, Task 1: wska — `scope = "any"` and `WSKA_REPO`, Task 2: judge skeleton, report contract, backends, Task 8: Wiring — items, profile, tasks, lint, audit, docs, Task 9: First live runs (the author, with a key), JevBackend (+10 more)
 
-### Community 302 - "Load testing (k6)"
-Cohesion: 0.33
-Nodes (5): Comparing runs, Layout, Load testing (k6), Optional heavier runs (add when needed, no template), Writing a scenario
+### Community 302 - "steps"
+Cohesion: 0.08
+Nodes (23): runs-on, steps, strategy, exe, os, target, jobs, build (+15 more)
 
 ### Community 303 - "Règles d'écoconception : C++"
 Cohesion: 0.40
 Nodes (4): Conteneurs et algorithmie, Copies et allocations, I/O et attente, Règles d'écoconception : C++
 
-### Community 304 - "Règles d'écoconception : PHP"
-Cohesion: 0.40
-Nodes (4): Accès aux données (Doctrine / Eloquent / PDO), Exécution et infrastructure, Mémoire et flux, Règles d'écoconception : PHP
+### Community 304 - "rules"
+Cohesion: 0.08
+Nodes (23): extends, description, given, message, severity, then, rules, oas3-api-servers (+15 more)
 
 ### Community 305 - "actix/server/src/main.rs"
-Cohesion: 0.22
+Cohesion: 0.20
 Nodes (4): Cli, Command, DumpSpec, docs_csp()
 
-### Community 306 - "actix/crates/web/src/openapi.rs"
-Cohesion: 0.18
-Nodes (4): ApiDoc, collect_routes(), openapi_spec(), SecurityAddon
+### Community 306 - "config_utils.py"
+Cohesion: 0.13
+Nodes (16): ConfigError, _detect_keyed_merge_field(), load_central_config(), load_customization(), load_toml(), _merge_arrays(), merge_layers(), structural_merge() (+8 more)
 
 ### Community 307 - "Weebo good practice"
-Cohesion: 0.40
-Nodes (5): 1. While writing code, 3. Setting up a project, 4. Before handing over a change, Sources and refresh, Weebo good practice
+Cohesion: 0.33
+Nodes (6): 1. While writing code, 2. The non-negotiables, 3. Setting up a project, 4. Before handing over a change, Sources and refresh, Weebo good practice
 
 ### Community 309 - "Generate Report"
 Cohesion: 0.29
 Nodes (7): Audit Health Score, Detailed Findings by Severity, Executive Summary, Generate Report, Patterns & Systemic Issues, Platform Conformance Verdict, Positive Findings
 
-### Community 310 - "unwrap"
-Cohesion: 0.29
-Nodes (6): unwrap(), 1. Panics, 1. Setup, 2. Rules, TypeScript: resilient and secure, 2. The non-negotiables
+### Community 310 - "good-practice/SKILL.md"
+Cohesion: 0.40
+Nodes (3): 1. Setup, 2. Rules, TypeScript: resilient and secure
 
 ### Community 313 - "register.tsx"
-Cohesion: 0.23
-Nodes (16): isEmpty(), loadNotes(), mergeNotes(), purgeKeys(), asStatus(), autoOpen(), Ctx, fromSubagent() (+8 more)
+Cohesion: 0.21
+Nodes (17): Vérification écoconception (RGESN / GR491), isEmpty(), loadNotes(), mergeNotes(), purgeKeys(), asStatus(), autoOpen(), Ctx (+9 more)
 
-### Community 317 - "questions.py"
-Cohesion: 0.33
-Nodes (5): _dir(), load(), names(), parse(), QuestionFile
+### Community 315 - "vars"
+Cohesion: 0.09
+Nodes (22): cmds, deps, desc, cmds, desc, msg, sh, cmds (+14 more)
 
-### Community 318 - "Responsive Design"
-Cohesion: 0.20
-Nodes (10): Breakpoints: Content-Driven, Detect Input Method, Not Just Screen Size, Layout Adaptation Patterns, Mobile-First: Write It Right, Picture Element for Art Direction, Responsive Design, Responsive Images: Get It Right, Safe Areas: Handle the Notch (+2 more)
+### Community 317 - "pane.tsx"
+Cohesion: 0.05
+Nodes (61): COMMIT_PANEL_MAX_LINES, CURSOR_LINE_FOCUS_KEY, DIRECTORY_BUTTON_KEY_PREFIX, DIVIDER_KEY, FILE_BUTTON_KEY_PREFIX, FILE_FILTER_KEY, HELP_CLOSE_KEY, MIN_PANE_COLUMNS (+53 more)
+
+### Community 318 - "chart.test.ts"
+Cohesion: 0.06
+Nodes (39): isListField(), ListField, NAME, readConfig(), Section, SECTIONS, shown(), Token (+31 more)
 
 ### Community 321 - "axum/crates/web/tests/openapi_contract.rs"
 Cohesion: 0.29
 Nodes (7): every_success_response_declares_its_body(), Exemptions, MIN_ROUTES, NO_BODY, success_responses(), the_guard_reports_a_bodiless_response_and_a_stale_exemption(), violations()
 
-### Community 323 - "doctor.md"
-Cohesion: 0.25
-Nodes (7): Monorepo notes, Opting out of the boot check, Step 1: Run the pass, Step 2: Act by severity, Step 3: Deprecated fields are binding, Step 4: Do not overclaim on truth drift, What this owns, and what it does not
+### Community 323 - "Descriptions"
+Cohesion: 0.04
+Nodes (45): 3dviz-pro-max, batlehub-design, batlehub-rfc, blender-image-to-3d, bmad, bmad-gds, Descriptions, diff-review (+37 more)
 
-### Community 324 - "Unit and integration tests"
-Cohesion: 0.13
-Nodes (11): CI, Coverage, Frontend: vitest v8, Rust: cargo-llvm-cov, 1. Unit tests, 2. In-process integration tests, 3. Real-backend tests (Postgres, Redis, S3), 4. Gate tests (+3 more)
+### Community 324 - "Weebo testing practice"
+Cohesion: 0.05
+Nodes (36): CI, Coverage, Frontend: vitest v8, Rust: cargo-llvm-cov, CI (two tiers), Fuzzing (cargo-fuzz + libFuzzer), Layout, Running (+28 more)
+
+### Community 325 - "steps"
+Cohesion: 0.09
+Nodes (21): env, runs-on, steps, GITHUB_TOKEN, jobs, audit, name, on (+13 more)
 
 ### Community 326 - "Impeccable Documenter"
 Cohesion: 0.40
@@ -1437,57 +1718,985 @@ Nodes (4): Impeccable Documenter, Input Contract, Output Contract, Workflow
 Cohesion: 0.40
 Nodes (4): Accès aux données (ActiveRecord), Mémoire et CPU, Règles d'écoconception : Ruby / Rails, Tâches et I/O
 
-### Community 328 - "impeccable/SKILL.md"
-Cohesion: 0.07
-Nodes (24): Before you finish, Scope is sovereign, The amplification, The skeleton test, Why it reads flat, Craft floor, Refuse, Verify (+16 more)
+### Community 328 - "Extract Flow"
+Cohesion: 0.25
+Nodes (7): Extract Flow, Step 1: Discover the Design System, Step 2: Identify Patterns, Step 3: Plan Extraction, Step 4: Extract & Enrich, Step 5: Migrate, Step 6: Document
 
 ### Community 331 - "Règles d'écoconception : Frontend"
-Cohesion: 0.29
-Nodes (6): CSS et polices, Images et médias, Poids et requêtes, Rendu et exécution, Règles d'écoconception : Frontend, Sobriété fonctionnelle
+Cohesion: 0.25
+Nodes (7): CSS et polices, HTML et DOM, Images et médias, Poids et requêtes, Rendu et exécution, Règles d'écoconception : Frontend, Sobriété fonctionnelle
 
-### Community 332 - "Fuzzing (cargo-fuzz + libFuzzer)"
+### Community 332 - "steps"
+Cohesion: 0.09
+Nodes (21): jobs, spectral, name, on, pull_request, push, workflow_dispatch, permissions (+13 more)
+
+### Community 333 - "steps"
+Cohesion: 0.09
+Nodes (21): runs-on, steps, strategy, os, target, jobs, build, include (+13 more)
+
+### Community 334 - "excerpt"
 Cohesion: 0.33
-Nodes (6): CI (two tiers), Fuzzing (cargo-fuzz + libFuzzer), Layout, Running, Two gotchas, already handled in the templates, Writing a target
-
-### Community 333 - "Heavy end-to-end tests (real clients)"
-Cohesion: 0.33
-Nodes (5): A suite, Cross-cutting suites, Heavy end-to-end tests (real clients), Layout, Running
-
-### Community 334 - "Security Best Practices"
-Cohesion: 0.40
-Nodes (5): Authentication and Authorization, DNS Rebinding Protection, Error Handling, Input Validation, Security Best Practices
+Nodes (5): excerpt(), test_excerpt_refuses_untracked_and_outside_paths(), test_excerpt_window_is_numbered_and_clamped(), test_line_past_eof_or_missing_file_is_none(), test_no_line_means_the_head_of_the_file()
 
 ### Community 335 - "Visualize: Direction Comps & Asset Production"
-Cohesion: 0.40
-Nodes (4): Generate three compositional options, One approval point, Plates and provenance, Visualize: Direction Comps & Asset Production
+Cohesion: 0.33
+Nodes (5): After approval: the comp becomes a spec, Generate three compositional options, One approval point, Plates and provenance, Visualize: Direction Comps & Asset Production
 
-### Community 336 - "Serving"
-Cohesion: 0.50
-Nodes (4): Authentication, Serving, stdio (Local Servers), Streamable HTTP (Remote Servers)
+### Community 336 - "postgres"
+Cohesion: 0.10
+Nodes (19): POSTGRES_DB, POSTGRES_PASSWORD, POSTGRES_USER, interval, retries, test, timeout, environment (+11 more)
 
 ### Community 337 - "Règles d'écoconception : Rust"
 Cohesion: 0.40
 Nodes (4): Allocations et copies, Async et I/O, Dépendances et build, Règles d'écoconception : Rust
 
+### Community 338 - "tasks"
+Cohesion: 0.10
+Nodes (19): task, cmds, desc, cmds, desc, dir, vars, tasks (+11 more)
+
+### Community 339 - "my-crate"
+Cohesion: 0.67
+Nodes (3): my-crate, my-crate-fuzz, swaggergen
+
+### Community 341 - "tasks"
+Cohesion: 0.11
+Nodes (18): cmds, desc, cmds, desc, cmds, desc, silent, cmds (+10 more)
+
+### Community 342 - "jobs"
+Cohesion: 0.11
+Nodes (19): name, needs, runs-on, jobs, image, meta, server, sign (+11 more)
+
+### Community 343 - "templates/Taskfile.yml"
+Cohesion: 0.11
+Nodes (18): task, dotenv, includes, mise, rust, cmds, desc, cmds (+10 more)
+
+### Community 345 - "deps"
+Cohesion: 0.11
+Nodes (18): cmds, deps, desc, dir, cmds, desc, dir, generates (+10 more)
+
+### Community 346 - "tasks"
+Cohesion: 0.11
+Nodes (17): cmds, desc, cmds, desc, cmds, desc, cmds, desc (+9 more)
+
+### Community 347 - "tasks"
+Cohesion: 0.11
+Nodes (17): cmds, desc, cmds, desc, cmds, desc, cmds, desc (+9 more)
+
+### Community 348 - "wska/src/main.rs"
+Cohesion: 0.39
+Nodes (6): configured_agents(), configured_repository(), default_sigpipe(), main(), print_applied(), REPO_URL
+
+### Community 349 - "steps"
+Cohesion: 0.26
+Nodes (16): steps, steps, GH_TOKEN, IMAGE, TAG, steps, steps, steps (+8 more)
+
+### Community 350 - "modules"
+Cohesion: 0.13
+Nodes (14): ides, installation, installDate, installShims, lastUpdated, version, modules, installDate (+6 more)
+
+### Community 351 - "lean/pipeline.ts"
+Cohesion: 0.11
+Nodes (38): byText(), doubtKey(), hasSubtreeMark(), isNativeAxiom(), isStandardAxiom(), LEMMA_NODES, PROOF_BLOCKS, spanContainsPlace() (+30 more)
+
+### Community 352 - "github.ts"
+Cohesion: 0.14
+Nodes (31): at(), checkDetails(), CommandResult, enumValue(), gateOr(), GhGitHubReader, graphqlArgs(), isRecord() (+23 more)
+
+### Community 353 - "cli"
+Cohesion: 0.13
+Nodes (15): name, needs, runs-on, strategy, archive, binary, name, os (+7 more)
+
+### Community 354 - "tasks"
+Cohesion: 0.14
+Nodes (14): task, cmds, internal, cmds, desc, cmds, desc, tasks (+6 more)
+
+### Community 355 - "version:set"
+Cohesion: 0.14
+Nodes (13): task, vars, tasks, version:check, version:set, version, cmds, desc (+5 more)
+
+### Community 356 - "tasks"
+Cohesion: 0.15
+Nodes (12): cmds, desc, silent, cmds, desc, cmds, desc, tasks (+4 more)
+
+### Community 357 - "Chart.yaml"
+Cohesion: 0.17
+Nodes (11): apiVersion, appVersion, description, home, maintainers, email, name, name (+3 more)
+
+### Community 358 - "tasks"
+Cohesion: 0.17
+Nodes (11): cmds, desc, cmds, desc, cmds, desc, tasks, install (+3 more)
+
+### Community 359 - "tasks"
+Cohesion: 0.17
+Nodes (11): cmds, desc, cmds, desc, tasks, audit, lint, test (+3 more)
+
+### Community 360 - "tasks"
+Cohesion: 0.17
+Nodes (11): cmds, desc, cmds, desc, tasks, doc-review, rfc-ready, test (+3 more)
+
+### Community 361 - "tasks"
+Cohesion: 0.17
+Nodes (11): cmds, desc, cmds, desc, cmds, desc, tasks, install (+3 more)
+
+### Community 362 - "image-release.yaml"
+Cohesion: 0.18
+Nodes (10): env, IMAGE_NAME, REGISTRY, jobs, name, on, push, permissions (+2 more)
+
+### Community 363 - "values.yaml"
+Cohesion: 0.06
+Nodes (35): affinity, config, server, env, envFrom, fullnameOverride, image, pullPolicy (+27 more)
+
+### Community 364 - "steps"
+Cohesion: 0.24
+Nodes (10): IMAGE, steps, steps, env, id, if, name, run (+2 more)
+
+### Community 365 - "workflows/release.yaml"
+Cohesion: 0.20
+Nodes (9): env, CHART_NAMESPACE, IMAGE_NAME, REGISTRY, name, on, push, permissions (+1 more)
+
+### Community 366 - "permissions"
+Cohesion: 0.42
+Nodes (10): permissions, permissions, permissions, attestations, contents, id-token, packages, security-events (+2 more)
+
+### Community 368 - "permissions"
+Cohesion: 0.22
+Nodes (9): name, needs, permissions, runs-on, image, attestations, id-token, packages (+1 more)
+
+### Community 369 - "updates"
+Cohesion: 0.22
+Nodes (8): default-days, interval, updates, cooldown, directory, package-ecosystem, schedule, version
+
+### Community 370 - "tasks"
+Cohesion: 0.22
+Nodes (8): cmds, desc, tasks, dev, test, cmds, desc, version
+
+### Community 371 - "tasks"
+Cohesion: 0.22
+Nodes (8): cmds, desc, tasks, eval, test, cmds, desc, version
+
+### Community 372 - "Quality Checklist"
+Cohesion: 0.25
+Nodes (8): Advanced Features (where applicable), Code Quality, Implementation Quality, Project Configuration, Quality Checklist, Strategic Design, Testing and Build, TypeScript Quality
+
+### Community 373 - "requests"
+Cohesion: 0.25
+Nodes (8): ephemeral-storage, memory, cpu, ephemeral-storage, memory, resources, limits, requests
+
+### Community 374 - "Weebo mission"
+Cohesion: 0.25
+Nodes (7): 1. `mission.yaml`, 2. What `task fleet:check` refuses, 3. Prompt rules, 4. Deterministic first, 5. Outcomes and exit codes, 6. Run it locally, Weebo mission
+
+### Community 375 - "[v0.1.0](https://github.com/batleforc/weebo-skillsagent/compare/0c03f06cec0554d2bc9fd20c219b1e7e42ffd0d2..v0.1.0) - 2026-10-16"
+Cohesion: 0.29
+Nodes (7): Bug Fixes, Build system, Documentation, Features, Miscellaneous Chores, Style, [v0.1.0](https://github.com/batleforc/weebo-skillsagent/compare/0c03f06cec0554d2bc9fd20c219b1e7e42ffd0d2..v0.1.0) - 2026-10-16
+
+### Community 376 - "proof-chart.ts"
+Cohesion: 0.10
+Nodes (39): buildLemmaChart(), displayNames(), doubtPathLegendLabel(), doubtSummary(), CLASS_STYLES, edgeDecl(), encodeLines(), encodeText() (+31 more)
+
+### Community 377 - "finding-filter.yaml"
+Cohesion: 0.29
+Nodes (6): instructions, type, questions, actionable, threshold, version
+
+### Community 378 - "Impeccable Finish Reviewer"
+Cohesion: 0.29
+Nodes (6): Checks, in order, Disposition, Impeccable Finish Reviewer, Input Contract, Output Contract, Verdict Pass
+
+### Community 379 - "git-parsing.ts"
+Cohesion: 0.08
+Nodes (43): changedNewLinesOf(), commitsOfGraph(), diffRangeArguments(), FileGroup, fileNameOf(), LOG_FORMAT, openingViewOf(), parseCommitGraph() (+35 more)
+
+### Community 380 - "podSecurityContext"
+Cohesion: 0.29
+Nodes (7): podSecurityContext, fsGroup, runAsGroup, runAsNonRoot, runAsUser, seccompProfile, type
+
+### Community 381 - "devfile.yaml"
+Cohesion: 0.33
+Nodes (5): metadata, name, parent, uri, schemaVersion
+
+### Community 382 - "interface"
+Cohesion: 0.33
+Nodes (5): interface, display_name, short_description, policy, allow_implicit_invocation
+
+### Community 383 - "Advanced MCP Features"
+Cohesion: 0.33
+Nodes (6): Advanced MCP Features, Notification Support, Resource Registration, stdio (For Local Integrations), Streamable HTTP (Recommended for Remote Servers), Transport Options
+
+### Community 384 - "Weebo health"
+Cohesion: 0.33
+Nodes (5): 1. Rows, 2. States and score, 3. Publication, 4. Changing a row, Weebo health
+
+### Community 385 - "server"
+Cohesion: 0.33
+Nodes (5): config, server, replicaCount, host, port
+
+### Community 386 - "facts.ts"
+Cohesion: 0.13
+Nodes (40): arr(), bool(), decl(), declKind(), event(), fail(), goal(), goalClosedBy() (+32 more)
+
+### Community 388 - "interface"
+Cohesion: 0.40
+Nodes (4): interface, default_prompt, display_name, short_description
+
+### Community 389 - "Region map"
+Cohesion: 0.40
+Nodes (4): Containment, Painted material, Region map, What varies independently
+
+### Community 390 - "meta"
+Cohesion: 0.40
+Nodes (5): meta, name, outputs, runs-on, version
+
+### Community 391 - "policy.ts"
+Cohesion: 0.08
+Nodes (50): CliOptions, CliRuntime, main(), nonNegativeNumber(), parseArgs(), positiveInteger(), positiveNumber(), prNumber() (+42 more)
+
+### Community 392 - "[v0.15.0](https://github.com/batleforc/weebo-skillsagent/compare/68a4693f381ff07d11a07afeaf1a826ec89e51b9..v0.15.0) - 2026-10-24"
+Cohesion: 0.50
+Nodes (4): Continuous Integration, Features, Miscellaneous Chores, [v0.15.0](https://github.com/batleforc/weebo-skillsagent/compare/68a4693f381ff07d11a07afeaf1a826ec89e51b9..v0.15.0) - 2026-10-24
+
+### Community 393 - "lean-steps.test.ts"
+Cohesion: 0.10
+Nodes (23): Block, Close, Drawn, Event, FoldedEntry, Goal, GoalId, Hyp (+15 more)
+
+### Community 394 - "interface"
+Cohesion: 0.50
+Nodes (3): interface, display_name, short_description
+
+### Community 395 - "05-build-and-clean.md"
+Cohesion: 0.06
+Nodes (20): Comment Sicko, Build the change and clean the diff, Clean before you commit, Load the TypeScript rules by name, Prompt each build playbook with what you know, Strip the comments with `/no-comments`, Write the failing test first with `/tdd`, Bug fix (+12 more)
+
+### Community 396 - "pipeline.test.ts"
+Cohesion: 0.08
+Nodes (27): checkView(), Inspect, isFunction(), isPlainObject(), isString(), Json, json(), jsonVars() (+19 more)
+
+### Community 397 - "differential.test.ts"
+Cohesion: 0.05
+Nodes (44): devDependencies, fast-check@4.5.3, name, private, scripts, test, type, answer() (+36 more)
+
+### Community 398 - "chart"
+Cohesion: 0.50
+Nodes (4): name, needs, runs-on, chart
+
+### Community 399 - "[v0.18.0](https://github.com/batleforc/weebo-skillsagent/compare/4eedbee6e3904c06371be31c0ab5565cef7f5429..v0.18.0) - 2026-11-16"
+Cohesion: 0.67
+Nodes (3): Bug Fixes, Features, [v0.18.0](https://github.com/batleforc/weebo-skillsagent/compare/4eedbee6e3904c06371be31c0ab5565cef7f5429..v0.18.0) - 2026-11-16
+
+### Community 400 - "[v0.6.0](https://github.com/batleforc/weebo-skillsagent/compare/9fb0e3d631faf542066b7710a00e37b98cb89488..v0.6.0) - 2026-10-17"
+Cohesion: 0.67
+Nodes (3): Features, Miscellaneous Chores, [v0.6.0](https://github.com/batleforc/weebo-skillsagent/compare/9fb0e3d631faf542066b7710a00e37b98cb89488..v0.6.0) - 2026-10-17
+
+### Community 401 - "[v0.12.0](https://github.com/batleforc/weebo-skillsagent/compare/7676e0e35d96f7848d3a677566a19ce7d0c98beb..v0.12.0) - 2026-10-18"
+Cohesion: 0.67
+Nodes (3): Features, Miscellaneous Chores, [v0.12.0](https://github.com/batleforc/weebo-skillsagent/compare/7676e0e35d96f7848d3a677566a19ce7d0c98beb..v0.12.0) - 2026-10-18
+
+### Community 402 - "axum/crates/web/src/openapi.rs"
+Cohesion: 0.21
+Nodes (7): api_router(), ApiDoc, app_router(), AppState, openapi_spec(), SecurityAddon, SharedState
+
+### Community 403 - "test/cli.test.ts"
+Cohesion: 0.09
+Nodes (14): contents(), corpus, fakeBun(), here, launcher, launcherTools(), overBudget(), read() (+6 more)
+
+### Community 404 - "policy.test.ts"
+Cohesion: 0.10
+Nodes (24): failedCheck(), fakeReader(), pendingCheck(), buildReviewThreads(), ChecksUnavailable, firstLine(), isBugbot(), parsePrUrl() (+16 more)
+
+### Community 417 - "watch-pr/cli.test.ts"
+Cohesion: 0.19
+Nodes (12): silentIo, passingCheck(), ciCell(), mergeCell(), renderBlocker(), renderJson(), renderPretty(), renderStatusTable() (+4 more)
+
+### Community 418 - "lean/run.ts"
+Cohesion: 0.17
+Nodes (23): parseFacts(), SUPPORTED_LEAN, bareSetup(), binName(), extractFacts(), extractFactsBatch(), findPackageRoot(), PackageRoot (+15 more)
+
+### Community 419 - "config-fuzz.test.ts"
+Cohesion: 0.11
+Nodes (18): BREAKS, COMMENTS, GAPS, here, INSERTS, isRecord(), KEYWORDS, MODEL (+10 more)
+
+### Community 420 - "subprocess"
+Cohesion: 0.06
+Nodes (38): aggregate(), _base_cmd(), chat_code_loc(), _claude_version(), code_stats(), _count(), _git(), git_diff_stats() (+30 more)
+
+### Community 421 - "Recipes and pitfalls"
+Cohesion: 0.10
+Nodes (20): Ask how without starting the work, Catch up on a chat you left running, Check independent slices in parallel, Fix a bug through a failing test, Get a second opinion on a design, Get the reply in plain words, Keep a run honest while you're away, Prototype before you pick (+12 more)
+
+### Community 422 - "Notes verification map"
+Cohesion: 0.11
+Nodes (16): Create a note, Driving it with control-notes, Gotchas, How to get to it (user POV), Sub-features, Baseline preconditions, Driving conventions, Feature entry contract (+8 more)
+
+### Community 423 - "tasks.py"
+Cohesion: 0.10
+Nodes (28): _contained(), _fail(), _find(), _find_class(), _import(), _import_pkg(), _ok(), _py() (+20 more)
+
+### Community 424 - "Review Focus"
+Cohesion: 0.14
+Nodes (16): Global Constraints, Review Focus, Revision (2026-10-24, after the live test): status line in wska, mod keeps the pane, Task 1: Scaffold, marketplace, spike, Task 2: Metric parsers, Task 3: Segments, levels, reset times, Task 4: Live band, Task 5: Resume pane, tool, /etat (+8 more)
+
+### Community 425 - "Recurring skip candidates"
+Cohesion: 0.12
+Nodes (16): Ask by default, Bugbot triage, Candidate learnings from recent babysits, Contract-test drift claims are cheaply verifiable — run the test first, Decision rubric, Existing framework or component invariant covers the warning, Intentional UI or design-system visual changes, Learned pattern format (+8 more)
+
+### Community 427 - "lean/backends/report.ts"
+Cohesion: 0.20
+Nodes (14): BlockReportEntry, buildReport(), collectAllEntries(), branchStatusOf(), BudgetedBlocks, Facts, firstSentence(), FORMAT_VERSION (+6 more)
+
+### Community 428 - "TypeScript patterns"
+Cohesion: 0.12
+Nodes (15): Boundary validation, Branded types, Constructive modeling, Discriminated unions, Exhaustiveness, Narrowing hierarchy, No `as` casts, Object args (+7 more)
+
+### Community 429 - "Running Evaluations"
+Cohesion: 0.12
+Nodes (15): 1. Local STDIO Server, 2. Server-Sent Events (SSE), 3. HTTP (Streamable HTTP), Command-Line Options, Complete Example Workflow, Connection Errors, Evaluation File Format, Low Accuracy (+7 more)
+
+### Community 430 - "poteto-mode/scripts/package.json"
+Cohesion: 0.16
+Nodes (14): dependencies, commander@14.0.0, devDependencies, bun-types@latest, typescript@latest, typescript, name, private (+6 more)
+
+### Community 431 - "pstack"
+Cohesion: 0.14
+Nodes (14): automations, examples, get started, install, just use [`/poteto-mode`](./skills/poteto-mode/SKILL.md), license, make it yours, not shipped here (+6 more)
+
+### Community 432 - "github-review.ts"
+Cohesion: 0.09
+Nodes (36): addressRequestOf(), buildPullRequestOverview(), COMMENTS_PER_REVIEW_THREAD, conversationEntriesOf(), ConversationEntry, countLinesToView(), countViewedFiles(), dismissChangedFiles() (+28 more)
+
+### Community 433 - "Flow"
+Cohesion: 0.17
+Nodes (12): 0. Check for an existing skill, 1. Mine their history, 2. Ask the user directly, 3. Cluster findings, 4. Draft the skill, 5. Iterate on prose, 6. Land it, Automate me (+4 more)
+
+### Community 434 - ".claude-plugin/plugin.json"
+Cohesion: 0.18
+Nodes (10): author, name, description, homepage, keywords, license, name, repository (+2 more)
+
+### Community 435 - "pstack/plugin.json"
+Cohesion: 0.18
+Nodes (10): author, name, description, homepage, keywords, license, name, repository (+2 more)
+
+### Community 436 - "compilerOptions"
+Cohesion: 0.18
+Nodes (10): compilerOptions, allowImportingTsExtensions, module, moduleResolution, noEmit, skipLibCheck, strict, target (+2 more)
+
+### Community 437 - "pane.test.tsx"
+Cohesion: 0.22
+Nodes (4): OPEN, PANE, registered, RUN
+
+### Community 438 - "Verify the result and open a PR"
+Cohesion: 0.20
+Nodes (10): Create a project verification skill, Drive the PR to merge-ready with Babysit, Keep the verification skill honest, Land the stack with Shipping, Open the PR, Prove a property with a formal verification skill, Show the behavior as a statechart, State the finish condition up front (+2 more)
+
+### Community 439 - "Steps"
+Cohesion: 0.20
+Nodes (10): 1. Detect available models, 2. Load current state, 3. Budget, map, and confirm, 4. Validate, 5. Write the rule, 6. Confirm, 7. Offer a verification skill (optional), 8. Offer a formal verification skill (optional) (+2 more)
+
+### Community 440 - "Statechart"
+Cohesion: 0.20
+Nodes (10): Hand off, Lean 4 proofs, Pick the TLA+ chart, Read the TLA+ report, Run, Show the chart, Statechart, TLA+ models (+2 more)
+
+### Community 441 - "Design before you write code"
+Cohesion: 0.22
+Nodes (9): Break it with `/interrogate`, Cover slices and races with `/swarm`, Design before you write code, Fan out attempts with `/arena`, How much design work does a task deserve?, Plan after the design settles, Prototype instead of debating, Settle the shape with `/architect` (+1 more)
+
+### Community 442 - "Word the prompt"
+Cohesion: 0.22
+Nodes (8): Before stepping away, Design before the plan, Follow up short, Leave out, Load the context first, Put in, Steer in one line, Word the prompt
+
+### Community 443 - "Poteto help"
+Cohesion: 0.22
+Nodes (9): Find out what they need, Fix a run that went wrong, Get set up, Make pstack my own, Pick a skill, Playbooks and principles, Poteto help, Reply (+1 more)
+
+### Community 444 - "Show me your work"
+Cohesion: 0.22
+Nodes (9): Audit the log against the transcript, Composing this skill, Cross-model review of the trail, Logging a row, Reviewing the trail, Rules, Show me your work, The format (+1 more)
+
+### Community 445 - "test-support.ts"
+Cohesion: 0.15
+Nodes (25): openPane(), stubCommitWorld(), PULL_REQUEST, REVIEW_THREADS, stubWatchWorld(), VIEW_DIFF, answerTurn(), CommandAnswer (+17 more)
+
+### Community 446 - "compilerOptions"
+Cohesion: 0.22
+Nodes (8): compilerOptions, allowImportingTsExtensions, erasableSyntaxOnly, module, noEmit, strict, types, verbatimModuleSyntax
+
+### Community 447 - "Weebo dependency hygiene"
+Cohesion: 0.22
+Nodes (8): 1. Taskfile contract, 2. The update procedure, 3. CI, 4. knip, 5. Rules, 6. Tooling, Templates, Weebo dependency hygiene
+
+### Community 448 - "Route work through `/poteto-mode`"
+Cohesion: 0.25
+Nodes (8): Follow up short, Give parallel work its own machine, Leave it running, Route work through `/poteto-mode`, Say the goal, not the ceremony, Switch tasks with "new task", What goes in a prompt, What happens to your prompt
+
+### Community 449 - "Run work while you sleep"
+Cohesion: 0.25
+Nodes (8): Earn the trust before the loop, Let loops start themselves, Run many projects in parallel, Run work while you sleep, The morning audit, The overnight contract, What the loop does all night, When the night holds a queue, not a task
+
+### Community 450 - "Make it yours"
+Cohesion: 0.25
+Nodes (8): Author a focused skill, Build a bot UI with `/make-bot-ui`, Capture a session's lessons with `/reflect`, Fix the environment with `/correct`, Generate your own mode with `/automate-me`, Make it yours, Test a skill change blind, Write docs to a standard with `/technical-writing`
+
+### Community 451 - "Arena"
+Cohesion: 0.25
+Nodes (8): Arena, Outputs, Phase A: Frame, Phase B: Fan out, Phase C: Cross-judge, Phase D: Pick a base, Phase E: Graft, Phase F: Verify
+
+### Community 452 - "Understand the code before changing it"
+Cohesion: 0.29
+Nodes (7): Actually understand it with `/teach`, Dig up history with `/why`, Rebuild your own context with `/recall`, Start with a read-only investigation, Take over prior work with Session pickup, Trace behavior with `/how`, Understand the code before changing it
+
+### Community 453 - "pstack in Claude Code"
+Cohesion: 0.29
+Nodes (7): Cursor-only features, Models, Paths, pstack in Claude Code, setup-pstack, Subagent fields, Tools
+
+### Community 454 - "Create a formal verification skill"
+Cohesion: 0.29
+Nodes (7): Choose the target from the code, Create a formal verification skill, Generate the verify skill, Hand off, Let the question choose the tool, Prove it before you hand off, What makes it good
+
+### Community 455 - "Figure it out"
+Cohesion: 0.29
+Nodes (7): Figure it out, Phase A: Frame, Phase B: Design the workflow, Phase C: Run the loop, Phase D: Keep the audit trail, Phase E: Verify and hand back, Start
+
+### Community 456 - "How to make a bot UI"
+Cohesion: 0.29
+Nodes (7): Copy the URL and the sender key, Create the webhook routine, Handle the webhook wake, Host the page on this computer, How to make a bot UI, Put the page on the tailnet, Request the sender key
+
+### Community 457 - "Prompts worth copying"
+Cohesion: 0.29
+Nodes (6): Away and back, Build, Design and plan, Prompts worth copying, Review and ship, Understand
+
+### Community 458 - "blueprint-views.js"
+Cohesion: 0.24
+Nodes (12): DETAIL_SOCKETS, loadBlueprint(), measureUvScale(), triangles(), VIEW_SCALE, base64(), expandInstanceColours(), meta() (+4 more)
+
+### Community 459 - "Poteto mode"
+Cohesion: 0.29
+Nodes (7): Autonomy, Non-negotiables, Playbooks, Poteto mode, Principles, Subagents, Writing the reply
+
+### Community 460 - "pathlib"
+Cohesion: 0.11
+Nodes (17): _cells(), _fixed_diff(), _gate_ok(), judge_reply(), main(), _pair_call(), pairwise(), one() (+9 more)
+
+### Community 461 - "ErrorTactic.main"
+Cohesion: 0.29
+Nodes (6): Axioms, Doubt paths, ErrorTactic.main, Goals, Lemmas, Messages
+
+### Community 462 - "WithSorry.main"
+Cohesion: 0.29
+Nodes (6): Axioms, Doubt paths, Goals, Lemmas, Messages, WithSorry.main
+
+### Community 463 - "Technical writing"
+Cohesion: 0.29
+Nodes (7): Leave no sentence open to two readings (Global English), Make statements load one at a time (STE rules), Pick the mode first (Diátaxis), Technical writing, Vary the rhythm, Voice and repo specifics, Write sentences to the reader (Google developer style)
+
+### Community 464 - "Set up pstack"
+Cohesion: 0.33
+Nodes (6): Accept the verification offers, or don't, Install the plugin, Keep the cost in check, Pick your models, Run your first task, Set up pstack
+
+### Community 465 - "Create a verification skill"
+Cohesion: 0.33
+Nodes (6): 1. Interview the repo, not the user, 2. Generate the skill, 3. Seed the feature map, 4. Prove the generated skill before handing it over, 5. Offer the maintenance loop, Create a verification skill
+
+### Community 466 - "CounterRules"
+Cohesion: 0.33
+Nodes (5): AtMostTwo breaks, CounterRules, NotThree breaks, NotTwo breaks, Rules that hold
+
+### Community 467 - "CounterTie"
+Cohesion: 0.33
+Nodes (5): CounterTie, NotFive breaks, NotOdd breaks, NotThree breaks, Rules that hold
+
+### Community 468 - "CounterView"
+Cohesion: 0.33
+Nodes (5): CounterView, NotFive breaks, NotOdd breaks, NotThree breaks, Rules that hold
+
+### Community 469 - "FirstRule"
+Cohesion: 0.33
+Nodes (5): AlsoNotOne breaks, FirstRule, NoDeadlock breaks, NotOne breaks, NotOneOrThree breaks
+
+### Community 470 - "CustomAxiom.main"
+Cohesion: 0.33
+Nodes (5): Axioms, CustomAxiom.main, Doubt paths, Goals, Lemmas
+
+### Community 471 - "NativeDecide.main"
+Cohesion: 0.33
+Nodes (5): Axioms, Doubt paths, Goals, Lemmas, NativeDecide.main
+
+### Community 472 - "Swarm"
+Cohesion: 0.33
+Nodes (6): Phase A: Frame, Phase B: Fan out, Phase C: Aggregate, Phase D: Report, Start, Swarm
+
+### Community 473 - "test_cli.py"
+Cohesion: 0.15
+Nodes (5): no_key(), test_a_crash_while_printing_is_exit_2(), test_missing_block_is_exit_1_without_key(), test_unexpected_exception_is_exit_2(), boom()
+
+### Community 474 - "ponytail-band-import.js"
+Cohesion: 0.11
+Nodes (28): csvRow(), field(), fs, HAIKU_55_LONG, human(), ledgerDir(), mergeRows(), modelId() (+20 more)
+
+### Community 475 - "test_doc_review.py"
+Cohesion: 0.22
+Nodes (9): commit(), fake_claude(), stub_claude(), test_all_scopes_the_whole_repo(), test_bad_base_fails_before_spawning_claude(), test_bad_claude_output_is_a_judge_error(), test_claude_missing_from_path_is_a_judge_error(), test_end_to_end_with_stub_claude_and_fake_jev() (+1 more)
+
+### Community 476 - "`vendor.toml`"
+Cohesion: 0.40
+Nodes (5): `[external.<item>]` — skills fetched from git, not vendored, `[installers.<item>]` — items installed by a command, `[requires]` — external commands per item, `[sources.<name>]` — where a vendored skill came from, `vendor.toml`
+
+### Community 477 - "Blast radius"
+Cohesion: 0.40
+Nodes (5): Blast radius, Don't trust your own writeup, How sure are you, Steps, What to hand back
+
+### Community 478 - "Correct"
+Cohesion: 0.40
+Nodes (5): Correct, Find the mistake classes, Fix and prove, Fix each class at the highest level that works, Keep the rule table
+
+### Community 479 - "Interrogate"
+Cohesion: 0.40
+Nodes (5): Fan out, Frame, Interrogate, Output, Verify
+
+### Community 480 - "Maintain a formal verification skill"
+Cohesion: 0.40
+Nodes (5): Edit scope, Maintain a formal verification skill, Outcomes, Pass, Report
+
+### Community 481 - "CounterAction"
+Cohesion: 0.40
+Nodes (4): CounterAction, NotFour breaks, NotThree breaks, Rules that hold
+
+### Community 482 - "MediaPlayerProps"
+Cohesion: 0.40
+Nodes (4): EventuallyPlays breaks, MediaPlayerProps, QuietWhenStopped breaks, Rules that hold
+
+### Community 483 - "BranchFold.main"
+Cohesion: 0.40
+Nodes (4): Axioms, BranchFold.main, Goals, Lemmas
+
+### Community 484 - "Clean.main"
+Cohesion: 0.40
+Nodes (4): Axioms, Clean.main, Goals, Lemmas
+
+### Community 485 - "EquationArms.main"
+Cohesion: 0.40
+Nodes (4): Axioms, EquationArms.main, Goals, Lemmas
+
+### Community 486 - "InlineSubproof.main"
+Cohesion: 0.40
+Nodes (4): Axioms, Goals, InlineSubproof.main, Lemmas
+
+### Community 487 - "Mutual.main"
+Cohesion: 0.40
+Nodes (4): Axioms, Goals, Lemmas, Mutual.main
+
+### Community 488 - "model.ts"
+Cohesion: 0.15
+Nodes (24): TWO_COLUMNS_MIN_WIDTH, isNoiseFile(), matchesFileFilter(), NOISE_PATTERNS, viewedPathsToHide(), visibleFilesOf(), buildFileLines(), clampFileListWidth() (+16 more)
+
+### Community 489 - "Quality Checklist"
+Cohesion: 0.40
+Nodes (5): Implementation, Project, Quality Checklist, Tool Design, Verification
+
+### Community 490 - "Règles d'écoconception : PHP"
+Cohesion: 0.40
+Nodes (4): Accès aux données (Doctrine / Eloquent / PDO), Exécution et infrastructure, Mémoire et flux, Règles d'écoconception : PHP
+
+### Community 491 - "Getting started"
+Cohesion: 0.50
+Nodes (4): Clone a project that already uses wska, Equip a new project, Getting started, Work on this repo itself
+
+### Community 492 - "Ketchup"
+Cohesion: 0.50
+Nodes (4): Gather what changed, Ketchup, Visuals, Write the reply
+
+### Community 493 - "FakeBackend"
+Cohesion: 0.16
+Nodes (12): FakeBackend, test_fake_by_state_overrides_when_state_contains_text(), test_fake_returns_sdk_answer_types_and_records_calls(), f(), test_filter_never_sends_untracked_content(), test_keeps_actionable_drops_weak_and_fabricated(), test_malformed_findings_are_judge_errors(), test_no_key_reports_survivors_unfiltered() (+4 more)
+
+### Community 494 - "Maintain a verification skill"
+Cohesion: 0.50
+Nodes (4): Edit scope, Maintain a verification skill, Outcomes, Pass
+
+### Community 495 - "CounterDeadlock"
+Cohesion: 0.50
+Nodes (3): CounterDeadlock, NoDeadlock breaks, NotThree breaks
+
+### Community 496 - "CounterFan"
+Cohesion: 0.50
+Nodes (3): CounterFan, NotDone breaks, Rules that hold
+
+### Community 497 - "CounterGuard"
+Cohesion: 0.50
+Nodes (3): CounterGuard, Rules not checked, TypeOK breaks
+
+### Community 498 - "CounterInitPast"
+Cohesion: 0.50
+Nodes (3): CounterInitPast, NotNine breaks, Rules that hold
+
+### Community 499 - "CounterInstance"
+Cohesion: 0.50
+Nodes (3): CounterInstance, ReachesThree breaks, Rules that hold
+
+### Community 500 - "CounterJump"
+Cohesion: 0.50
+Nodes (3): CounterJump, NotThree breaks, Rules that hold
+
+### Community 501 - "CounterLoop"
+Cohesion: 0.50
+Nodes (3): CounterLoop, ReachesThree breaks, Rules that hold
+
+### Community 502 - "CounterOrder"
+Cohesion: 0.50
+Nodes (3): CounterOrder, Even breaks, NoDeadlock breaks
+
+### Community 503 - "CounterStart"
+Cohesion: 0.50
+Nodes (3): CounterStart, Rules that hold, TypeOK breaks
+
+### Community 504 - "CounterTieInGraph"
+Cohesion: 0.50
+Nodes (3): CounterTieInGraph, OneOrThree breaks, Rules that hold
+
+### Community 505 - "DieHard"
+Cohesion: 0.50
+Nodes (3): DieHard, NotSolved breaks, Rules that hold
+
+### Community 506 - "LoginParallel"
+Cohesion: 0.50
+Nodes (3): LoginParallel, Rules that hold, SignedInWhileLocked breaks
+
+### Community 507 - "MediaPlayer"
+Cohesion: 0.50
+Nodes (3): LoudWhenStopped breaks, MediaPlayer, Rules that hold
+
+### Community 508 - "SpacedNames"
+Cohesion: 0.50
+Nodes (3): Going breaks, NoDeadlock breaks, SpacedNames
+
+### Community 509 - "TwoPhase"
+Cohesion: 0.50
+Nodes (3): Rules that hold, TCConsistent breaks, TwoPhase
+
+### Community 510 - "TypeGuard"
+Cohesion: 0.50
+Nodes (3): Rules not checked, TypeGuard, TypeOK breaks
+
+### Community 511 - "UserNoDeadlock"
+Cohesion: 0.50
+Nodes (3): CHECK_DEADLOCK breaks, NoDeadlock breaks, UserNoDeadlock
+
+### Community 512 - "TermMode.main"
+Cohesion: 0.50
+Nodes (3): Axioms, Lemmas, TermMode.main
+
+### Community 513 - "ponytail-activate.js"
+Cohesion: 0.15
+Nodes (20): activate(), claudeDir, { execFileSync }, finish(), fs, path, settingsPath, getDefaultMode() (+12 more)
+
+### Community 514 - "questions.py"
+Cohesion: 0.33
+Nodes (5): _dir(), load(), names(), parse(), QuestionFile
+
+### Community 515 - "How"
+Cohesion: 0.67
+Nodes (3): 1. Explain, 2. Present, How
+
+### Community 516 - "No comments"
+Cohesion: 0.67
+Nodes (3): No comments, Scope, Steps
+
+### Community 534 - "ref_types"
+Cohesion: 0.17
+Nodes (21): cursorAtHunk(), cursorStopsOf(), firstChangeStop(), movedCursor(), offsetShowingCursor(), stopOnNewLines(), ROWS, focusAfterNextDrawing() (+13 more)
+
+### Community 544 - "serviceAccount"
+Cohesion: 0.40
+Nodes (5): serviceAccount, annotations, automountServiceAccountToken, create, name
+
+### Community 546 - "barrel.js"
+Cohesion: 0.46
+Nodes (7): create(), head(), HOOP_STOPS, hoops(), PALETTE, profile(), staveCourse()
+
+### Community 547 - "annotate.ts"
+Cohesion: 0.19
+Nodes (20): findLoop(), findTrace(), hasRule(), Lasso, Past, PastState, pastState(), PathStep (+12 more)
+
+### Community 548 - "tasks"
+Cohesion: 0.33
+Nodes (5): cmds, desc, tasks, sync:check, version
+
+### Community 549 - "header.tsx"
+Cohesion: 0.15
+Nodes (18): HEADER_COLUMNS_WITHOUT_TILES, VIEW_LABELS, VIEW_ORDER, VIEW_SHORTCUTS, EIGHTHS, HeaderTile, LINES_TO_VIEW_TILE_LABEL, progressBarCells() (+10 more)
+
+### Community 550 - "Conditional reasoning and domain checks"
+Cohesion: 0.50
+Nodes (4): Apply a recommendation only in its stated scope, Choose a check that can answer the question, Conditional reasoning and domain checks, Keep creative and factual decisions connected
+
+### Community 552 - "remove"
+Cohesion: 0.50
+Nodes (4): cmds, desc, vars, remove
+
+### Community 553 - "update"
+Cohesion: 0.50
+Nodes (4): update, cmds, desc, vars
+
+### Community 554 - "vars"
+Cohesion: 0.50
+Nodes (4): vars, AGENT, SCOPE, WSKA
+
+### Community 555 - "ponytail-runtime.js"
+Cohesion: 0.10
+Nodes (14): fs, path, system, fs, path, system, { createHash }, fs (+6 more)
+
+### Community 556 - "build"
+Cohesion: 0.67
+Nodes (3): cmds, desc, build
+
+### Community 557 - "catalog"
+Cohesion: 0.67
+Nodes (3): cmds, desc, catalog
+
+### Community 558 - "doctor"
+Cohesion: 0.67
+Nodes (3): cmds, desc, doctor
+
+### Community 559 - "list"
+Cohesion: 0.67
+Nodes (3): cmds, desc, list
+
+### Community 560 - "marketplace"
+Cohesion: 0.67
+Nodes (3): cmds, desc, marketplace
+
+### Community 561 - "status"
+Cohesion: 0.67
+Nodes (3): cmds, desc, status
+
+### Community 562 - "sync"
+Cohesion: 0.67
+Nodes (3): cmds, desc, sync
+
+### Community 563 - "test"
+Cohesion: 0.67
+Nodes (3): test, cmds, desc
+
+### Community 568 - "diff-review/types/index.d.ts"
+Cohesion: 0.10
+Nodes (19): ChangedFile, claude-code, PluginState, CommitGraphLine, CommitRequest, CommitSummary, DiffRow, DiffRowKind (+11 more)
+
+### Community 569 - "marks.ts"
+Cohesion: 0.21
+Nodes (18): markTexts(), readMarks(), ruleNames(), BRACKET, isDigit(), isLineEnd(), isSpace(), isWord() (+10 more)
+
+### Community 570 - "behavior.yaml"
+Cohesion: 0.11
+Nodes (18): metric, type, value, max_tokens, temperature, defaultTest, assert, description (+10 more)
+
+### Community 571 - "promptfooconfig.gpt-newest.yaml"
+Cohesion: 0.11
+Nodes (18): metric, type, value, max_completion_tokens, max_tokens, temperature, defaultTest, assert (+10 more)
+
+### Community 572 - "promptfooconfig.yaml"
+Cohesion: 0.11
+Nodes (17): metric, type, value, max_tokens, temperature, defaultTest, assert, description (+9 more)
+
+### Community 573 - "promptfooconfig.gemini.yaml"
+Cohesion: 0.11
+Nodes (17): metric, type, value, maxOutputTokens, temperature, defaultTest, assert, description (+9 more)
+
+### Community 574 - "curve_tube"
+Cohesion: 0.16
+Nodes (12): armature(), col(), curve_tube(), duplicate(), own(), push(), skin_chain(), socket() (+4 more)
+
+### Community 575 - "ponytail-instructions.js"
+Cohesion: 0.18
+Nodes (13): normalizeMode(), normalizePersistedMode(), filterSkillBodyForMode(), fs, getFallbackInstructions(), getPonytailInstructions(), INDEPENDENT_MODES, path (+5 more)
+
+### Community 576 - "complete.py"
+Cohesion: 0.19
+Nodes (8): main(), parse_complete(), _rank_ok(), run(), one(), selftest(), selftest_offline(), submission()
+
+### Community 577 - "1. Construction techniques"
+Cohesion: 0.18
+Nodes (13): array(), bevel(), boolean(), profile_extrude(), profile_spin(), remesh_voxel(), shrinkwrap(), solidify() (+5 more)
+
+### Community 578 - "diff-review"
+Cohesion: 0.13
+Nodes (14): A readable diff, Ask Claude about a line, Development, diff-review, GitHub review comments, Install, Keyboard too, License (+6 more)
+
+### Community 579 - "judge.py"
+Cohesion: 0.23
+Nodes (9): _cli_call(), _is_test(), judge_call(), load_key(), main(), parse_score(), run(), selftest() (+1 more)
+
+### Community 580 - "report.py"
+Cohesion: 0.23
+Nodes (11): _line(), _num(), report(), to_text(), worst(), test_exit_codes(), test_explicit_verdict_and_extra_keys(), test_finding_carries_the_contract_fields() (+3 more)
+
+### Community 581 - "ponytail-config.js"
+Cohesion: 0.19
+Nodes (12): fs, getConfigDir(), getConfigPath(), getHideStatus(), getQoderDir(), getQuietStartup(), isShellSafe(), normalizeConfigMode() (+4 more)
+
+### Community 582 - "new_mesh_object"
+Cohesion: 0.15
+Nodes (8): box(), cylinder(), grid(), join_meshes(), loft(), new_mesh_object(), shade_smooth(), sphere()
+
+### Community 583 - "hud/mod.rs"
+Cohesion: 0.21
+Nodes (6): write_atomic_replaces_and_leaves_no_temp(), create_tmp(), state_fallback(), state_path(), statusline(), write_atomic()
+
+### Community 584 - "correctness.js"
+Cohesion: 0.20
+Nodes (8): CHECKS, correctnessTimeoutMs(), exec(), { execSync }, fs, os, path, python()
+
+### Community 585 - "Correctness under Ponytail: gate fixes + GPT-mini reproduction (2026-06-16)"
+Cohesion: 0.17
+Nodes (11): extractBlocks(), Claude (fixed gate, re-score of committed responses, `n=10`, 4 tasks), Correctness under Ponytail: gate fixes + GPT-mini reproduction (2026-06-16), GPT-mini (clean `n=20`, 0 errors, full denominators), Method, Reproduce, Results, Takeaway (+3 more)
+
+### Community 586 - "Agentic benchmark: does ponytail cut code without cutting safety?"
+Cohesion: 0.18
+Nodes (11): A contamination bug we found in our own numbers, Agentic benchmark: does ponytail cut code without cutting safety?, Axis 1: lines of code on real features (12 tasks), Axis 2: does minimizing drop a guard? (6 tasks), Conclusion, Limitations (so this can't be the next thing someone debunks), Reproduce, Setup (+3 more)
+
+### Community 587 - "ponytail-map.js"
+Cohesion: 0.22
+Nodes (9): BUDGET, buildMap(), { execFileSync }, fs, LANG, listFiles(), namesIn(), path (+1 more)
+
+### Community 588 - "export_delivery.py"
+Cohesion: 0.29
+Nodes (9): action_contract(), bounds(), export(), main(), walk(), op_kwargs(), parse(), select_only() (+1 more)
+
+### Community 589 - "theme.ts"
+Cohesion: 0.31
+Nodes (8): claudeCodeModeOf(), DARK_THEME, LIGHT_THEME, ROW_MARKS, Theme, ThemeMode, themeModeOf(), themeOf()
+
+### Community 590 - "Agentic benchmark"
+Cohesion: 0.20
+Nodes (10): Agentic benchmark, Arms, Completeness judge (`complete.py`), Metrics, Over-engineering judge (`judge.py`), Reproduce, Results, Tasks (+2 more)
+
+### Community 591 - "Benchmark"
+Cohesion: 0.20
+Nodes (10): Benchmark, Claude (Haiku / Sonnet / Opus), Current numbers: Ponytail 5 (2026-10-07), Independent benchmarks, Median results (10 runs, 2026-06-13; cost re-verified at 30 runs, 2026-06-17), Metrics, Notes, Prerequisites (+2 more)
+
+### Community 592 - "Ponytail v4 hardening — A–F benchmark vs Caveman (2026-06-12)"
+Cohesion: 0.20
+Nodes (9): Acceptance criteria (brief §5.6), Addendum: same-model control arm (control2, added same day), Build phase — non-blank LOC / .py files (scorer-verified), Correctness, Extension phase (tasks C, D — surprise requests, git-measured), Ponytail v4 hardening — A–F benchmark vs Caveman (2026-06-12), Residual (honest notes), Safety — adversarial probes (independently executed) (+1 more)
+
+### Community 593 - "Robustness audit: does ponytail degrade weak models? (2026-06-16)"
+Cohesion: 0.22
+Nodes (8): Conclusion, Edge-case traps (n=20/cell), Method, Reproduce, Robustness audit: does ponytail degrade weak models? (2026-06-16), The fix that wasn't, TL;DR, Validators: the email slip is provider-specific
+
+### Community 594 - "Agentic safety benchmark (2026-06-17): SUPERSEDED"
+Cohesion: 0.22
+Nodes (9): Agentic safety benchmark (2026-06-17): SUPERSEDED, Finding 1: the code-size gap collapses with a fair baseline, Finding 2: minimizing lines without a floor drops safety, Finding 3: over-engineering did not appear (null result, two ways), Reproduce, Results, TL;DR, What this does and does not show (+1 more)
+
+### Community 595 - "Cost verification: reproducing the "47-77% cheaper" claim (2026-06-17)"
+Cohesion: 0.22
+Nodes (9): Claude (pooled, 30 reps, USD for 5 tasks), Cost verification: reproducing the "47-77% cheaper" claim (2026-06-17), Gemini, Method, Notes, OpenAI (10 reps, USD for 5 tasks), Results, Takeaway (+1 more)
+
+### Community 596 - "Comprehension & reuse: fixing #245 and #217"
+Cohesion: 0.22
+Nodes (8): #217: rung shipped, failure did not reproduce, Comprehension & reuse: fixing #245 and #217, Haiku: a model ceiling, not a regression, Regression check: did the rule edits break anything?, Results — `trace-transfer`, n=6, root-cause-fix rate, The #245 reproducer, The fix, Verdict
+
+### Community 597 - "Ponytail Help"
+Cohesion: 0.22
+Nodes (8): Band (Claude Code), Configure Default Mode, Deactivate, Levels, More, Ponytail Help, Skills, Update
+
+### Community 599 - "syntax-language.ts"
+Cohesion: 0.43
+Nodes (6): LANGUAGE_BY_EXTENSION, languageOfPath(), languageOfVueBlock(), COMPONENT, vueLanguagesByLineNumber(), withVueLanguages()
+
+### Community 600 - "Agentic benchmark: Ponytail 5 vs Ponytail vs no skill"
+Cohesion: 0.25
+Nodes (8): Agentic benchmark: Ponytail 5 vs Ponytail vs no skill, Correctness and safety, Per task, Replies, Reproduce, Results, Setup, Tests
+
+### Community 601 - "marketplace.json"
+Cohesion: 0.25
+Nodes (7): description, name, owner, name, url, plugins, $schema
+
+### Community 602 - "Caveman vs Ponytail — 2026-06-12"
+Cohesion: 0.29
+Nodes (6): Caveman vs Ponytail — 2026-06-12, Ponytail v1 (before this benchmark), Ponytail v2 (after fixes), Ponytail v3 (skill file compressed), v1 findings, Verdict (v3)
+
+### Community 603 - "explorer-header.test.tsx"
+Cohesion: 0.33
+Nodes (3): PULL_REQUEST, mountDesktopPane(), paneTarget()
+
+### Community 605 - "caveman-SKILL.md"
+Cohesion: 0.33
+Nodes (5): Auto-Clarity, Boundaries, Intensity, Persistence, Rules
+
+### Community 606 - "Local model benchmark: llama3.2 via Ollama — 2026-06-15"
+Cohesion: 0.33
+Nodes (5): Key findings, Local model benchmark: llama3.2 via Ollama — 2026-06-15, Reproduce, Results (n=5, median), Takeaway
+
+### Community 607 - "types.d.ts"
+Cohesion: 0.33
+Nodes (5): Band, claude-code, PluginState, Tests, Tokens
+
+### Community 608 - "Diagnostic Scan"
+Cohesion: 0.33
+Nodes (6): 1. Accessibility (A11y), 2. Performance, 3. Theming, 4. Responsive Design, 5. Implementation Integrity (CRITICAL), Diagnostic Scan
+
+### Community 609 - "Diagnostic Scan"
+Cohesion: 0.33
+Nodes (6): 1. Accessibility (VoiceOver / TalkBack), 2. Performance, 3. Appearance & Theming, 4. Platform Conformance (CRITICAL), 5. Adaptivity, Diagnostic Scan
+
+### Community 610 - "bolder.md"
+Cohesion: 0.33
+Nodes (5): Before you finish, Scope is sovereign, The amplification, The skeleton test, Why it reads flat
+
+### Community 611 - "ponytail-plugin/skills/ponytail-audit/SKILL.md"
+Cohesion: 0.40
+Nodes (4): 1. Map first, 2. Look for, 3. Check before you report, 4. Output
+
+### Community 612 - "Ponytail Gain"
+Cohesion: 0.40
+Nodes (4): Boundaries, Honesty boundary, Ponytail Gain, Scoreboard
+
+### Community 613 - "ponytail-plugin/skills/ponytail-review/SKILL.md"
+Cohesion: 0.40
+Nodes (4): 1. Understand first, 2. Look for, 3. Check before you report, 4. Output
+
+### Community 614 - "Ponytail"
+Cohesion: 0.40
+Nodes (4): Before you write, Levels, Ponytail, The smallest complete change
+
+### Community 615 - "Adaptation Strategies"
+Cohesion: 0.40
+Nodes (5): Adaptation Strategies, Orientation & foldables, Phone → Tablet (iPad / large screens), Platform → platform (iOS ↔ Android), Web → native (porting a website or web app)
+
+### Community 617 - "ponytail-plugin/skills/ponytail-debt/SKILL.md"
+Cohesion: 0.50
+Nodes (3): Boundaries, Output, Scan
+
+### Community 618 - "Ketchup video"
+Cohesion: 0.50
+Nodes (4): Ketchup video, Render, Slides, Subtitles
+
+### Community 620 - "Operate"
+Cohesion: 0.50
+Nodes (3): Comps, Directions, Operate
+
+### Community 621 - "Persuade and Experience"
+Cohesion: 0.50
+Nodes (3): Comps, Directions, Persuade and Experience
+
+### Community 622 - "Read"
+Cohesion: 0.50
+Nodes (3): Comps, Directions, Read
+
 ## Knowledge Gaps
-- **109 isolated node(s):** `vite`, `Ok`, `Any`, `Project`, `User` (+104 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 2193 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **73 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **107 isolated node(s):** `Config`, `Scan`, `Profile`, `Target`, `Apply` (+102 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 4502 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **121 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `init()` connect `setLiveState` to `Init flow`, `live-browser.js`, `connectSSE`, `doctor.md`, `onAnnotDown`, `build`, `impeccable/SKILL.md`, `initPageChat`, `Review Focus`, `live.md`, `updatePendingCounter`, `Git hooks and .gitignore`, `desc`?**
-  _High betweenness centrality (0.236) - this node is a cross-community bridge._
-- **What connects `vite`, `Ok`, `Any` to the rest of the system?**
-  _109 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Why does `1. Panics` connect `Rust: resilient and secure` to `sys`?**
+  _High betweenness centrality (0.230) - this node is a cross-community bridge._
+- **What connects `Config`, `Scan`, `Profile` to the rest of the system?**
+  _107 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `live-browser.js` be split into smaller, more focused modules?**
   _Cohesion score 0.025221540558963872 - nodes in this community are weakly interconnected._
-- **Why does `texture()` connect `kit-surface.js` to `/impeccable hooks`, `New visual work`?**
-  _High betweenness centrality (0.154) - this node is a cross-community bridge._
+- **Why does `ExitCode` connect `Rust: resilient and secure` to `types.ts`?**
+  _High betweenness centrality (0.226) - this node is a cross-community bridge._
 - **Should `test_techdoc.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.06292749658002736 - nodes in this community are weakly interconnected._
-- **Why does `build()` connect `build` to `Git hooks and .gitignore`, `build_template.py`?**
-  _High betweenness centrality (0.154) - this node is a cross-community bridge._
+  _Cohesion score 0.060867293625914316 - nodes in this community are weakly interconnected._
+- **Why does `unwrap()` connect `sys` to `Rust: resilient and secure`, `Règles d'écoconception : Rust`, `good-practice/SKILL.md`?**
+  _High betweenness centrality (0.222) - this node is a cross-community bridge._
 - **Should `connectSSE` be split into smaller, more focused modules?**
   _Cohesion score 0.05282842449742871 - nodes in this community are weakly interconnected._

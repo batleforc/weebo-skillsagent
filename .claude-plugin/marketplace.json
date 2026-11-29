@@ -7,6 +7,18 @@
     {
       "name": "weebo-hud",
       "source": "./mods/weebo-hud"
+    },
+    {
+      "name": "diff-review",
+      "source": "./plugins/diff-review"
+    },
+    {
+      "name": "ponytail",
+      "source": "./plugins/ponytail-plugin"
+    },
+    {
+      "name": "pstack",
+      "source": "./plugins/pstack"
     }
   ]
 }

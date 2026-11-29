@@ -52,6 +52,18 @@ tasks:
     cmds:
       - '{{.WSKA}} --agent {{.AGENT}} list {{if .PROFILES}}--profiles{{end}}{{if .RECORDED}}--recorded --scope {{.SCOPE}}{{end}}'
 
+  catalog:
+    desc: "Regenerate docs/content/docs/catalog.md, the page listing every profile and item with its source, requirements and description"
+    cmds:
+      # Through a temp file: a failed run must not leave the page empty.
+      - mkdir -p .task && {{.WSKA}} catalog > .task/catalog.md && mv .task/catalog.md docs/content/docs/catalog.md
+
+  marketplace:
+    desc: "Regenerate .claude-plugin/marketplace.json so it lists every plugin vendored under plugins/"
+    cmds:
+      # Through a temp file: the command reads the file it replaces.
+      - mkdir -p .task && {{.WSKA}} marketplace > .task/marketplace.json && mv .task/marketplace.json .claude-plugin/marketplace.json
+
   doctor:
     desc: "Check every item can work here: required tools on PATH and a usable SKILL.md, extra repos of the target's wska.toml included (usage: task skills:doctor [SCOPE=project|user] [AGENT=claude|gemini|antigravity])"
     cmds:

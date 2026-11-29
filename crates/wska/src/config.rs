@@ -125,6 +125,10 @@ pub struct Installer {
     #[serde(default)]
     pub update: Option<String>,
     pub scope: InstallerScope,
+    /// The Claude Code command reaches no network once its `[requires]` tools
+    /// are on the machine. Declared, not inferred; shown by `wska catalog`.
+    #[serde(default)]
+    pub offline: bool,
     /// The same tool set up for another provider. Absent: Claude Code only,
     /// skipped for that agent.
     #[serde(default)]

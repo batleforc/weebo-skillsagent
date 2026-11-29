@@ -59,6 +59,12 @@ include = ["base"]
 # pane mod (/diff-review).
 items = ["judge", "doc-review", "diff-review"]
 
+[profiles.pstack]
+include = ["base"]
+# The potato stack: one plugin, ~60 skills under /pstack:<name>. Kept out of
+# base: it is a whole way of working (/pstack:poteto-mode), not a helper.
+items = ["pstack"]
+
 [profiles.docs]
 include = ["base"]
 # weebo-techdoc writes docs/techdoc/ for the IDP; pair it with `review` if you

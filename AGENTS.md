@@ -13,6 +13,8 @@ the CLI and TOML reference.
 - Never hand-edit a skill under `skills/` named in `vendor.toml`'s `provides` — all 15 are
   today. It diverges the recorded hash, after which `wska sync` reports the skill Patched
   and refuses to update it ever again. Change it upstream, then `task skills:sync`.
+- Never hand-edit `plugins/pstack/` either: it is vendored whole (`[sources.pstack]`).
+- Never hand-edit `docs/content/docs/catalog.md`: `task recu` regenerates it.
 - A skill authored here is one absent from every `provides` list, and is freely editable.
 - Never hand-edit `_bmad/` or `.claude/skills/` — installer output, overwritten by
   `npx bmad-method install` and `task skills:install`.

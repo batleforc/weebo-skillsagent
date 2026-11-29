@@ -4,4 +4,5 @@
 # `wska sync` treat the skill as locally patched and refuse to update it ever
 # again.
 skills/*
+plugins/*
 LICENSES/*

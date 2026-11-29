@@ -154,12 +154,19 @@ or not at all.
 ### Write a new skill
 
 1. `skills/<name>/SKILL.md` with frontmatter `name` and `description` (what
-   the harness triggers on).
+   the harness triggers on). A family shares a group directory: `weebo-foo`
+   lives in `skills/weebo/foo/` (see [Concepts](./wska.md#concepts)).
 2. List it in a profile in `profiles.toml` — or leave it out and install it
    with `--item`.
 3. Tools it shells out to go in `vendor.toml` `[requires]`.
-4. A row in the readme's Items table.
-5. `task skills:add ITEM=<name>` and `task skills:doctor`.
+4. `task skills:add ITEM=<name>` and `task skills:doctor`.
+
+The [catalogue](./catalog.md) picks the skill up by itself: `task recu`
+(run by the pre-commit hook) regenerates it from the frontmatter.
+
+A link from one skill to another is read from where the skill is installed,
+not from this repo: write `../weebo-security/SKILL.md` (the item name), even
+when the two live side by side in `skills/weebo/`.
 
 ### Vendor a skill from an upstream repo
 
@@ -178,9 +185,37 @@ task skills:sync SOURCE=someone   # copies it under skills/, records commit + ha
 git diff skills/                  # review: this is unreviewed upstream content
 ```
 
-Then profile, `[requires]` and readme row as for a new skill. An upstream laid
+Then profile and `[requires]` as for a new skill. An upstream laid
 out as agents or rules uses `copies` instead of `subpath`/`provides`; a licence
 outside `subpath` goes in `LICENSES/<source>.txt`.
+
+### Vendor a whole Claude Code plugin
+
+When the skills of an upstream only work together (they read each other and
+shared docs by relative path), vendor the plugin tree instead of its skills.
+`pstack` is the example:
+
+```toml
+# vendor.toml
+[sources.someone]
+upstream = "https://github.com/someone/plugins"
+ref      = "main"
+copies   = { "plugins/the-plugin" = "path/to/the-plugin" }
+licence  = "MIT"
+```
+
+```bash
+task skills:sync SOURCE=someone   # copies it under plugins/, records commit + hash
+task recu                         # lists it in marketplace.json and the catalogue
+task skills:add ITEM=the-plugin
+```
+
+A directory under `plugins/` holding `.claude-plugin/plugin.json` is an item
+by itself: there is no installer to write. Its skills are
+`/the-plugin:<skill>`. Claude Code only. Nothing is fetched at install time:
+the marketplace is this clone, so it installs with no network, and
+`--scope local` keeps the clone's absolute path in
+`.claude/settings.local.json`, out of the committed settings.
 
 ### Patch a vendored skill
 

@@ -70,6 +70,7 @@ one profile serves both `--scope project` and `--scope user`.
 | `game-design` | `frontend` | `bmad-gds`, `blender-image-to-3d`, `3dviz-pro-max` |
 | `review`   | `base`    | `judge`, `doc-review`, `diff-review`       |
 | `docs`     | `base`    | `weebo-techdoc`                            |
+| `pstack`   | `base`    | `pstack`                                   |
 
 `game-design` carries BMGD (bmad's game dev studio module) as its own item,
 `bmad-gds`, because the bmad installer takes `--modules` as the whole install:
@@ -103,46 +104,10 @@ named `all`.
 
 ## Items
 
-| Item              | Installs by | Provenance                                    | Needs on PATH                       |
-| ----------------- | ----------- | --------------------------------------------- | ----------------------------------- |
-| `graphify`        | installer   | `graphify install --project --platform claude` | `graphify`                          |
-| `bmad`            | installer   | `npx bmad-method install`                     | `npx`, `uv`                         |
-| `frontend-design` | symlink     | vendored from `anthropics/skills`             | a Chrome-ish browser                |
-| `theme-factory`   | symlink     | vendored from `anthropics/skills`             | —                                   |
-| `mcp-builder`     | symlink     | vendored from `anthropics/skills`             | `python3`, `npx`                    |
-| `webapp-testing`  | symlink     | vendored from `anthropics/skills`             | `python3`, Playwright for Python    |
-| `impeccable`      | symlink     | vendored from `pbakaus/impeccable`            | `node`, `npx`, a Chrome-ish browser |
-| `bmad-gds`        | installer   | `npx bmad-method install --modules bmm,gds`   | `npx`, `uv`                         |
-| `blender-image-to-3d` | symlink | vendored from `majidmanzarpour/blender-game-skills` | `blender`, `python3`, Pillow  |
-| `3dviz-pro-max`   | symlink     | vendored from `viettranx/3dviz-pro-max`       | `python3`, `node`, Playwright or a browser |
-| `rtk`             | installer   | `rtk init --auto-patch`                       | `rtk`                               |
-| `ponytail`        | symlink     | vendored from `DietrichGebert/ponytail`       | —                                   |
-| `ponytail-audit`, `-debt`, `-gain`, `-help`, `-review` | symlink | vendored from `DietrichGebert/ponytail` | — |
-| `ponytail-plugin` | installer   | Claude plugin `ponytail@ponytail`: the session-start hook that arms ponytail mode | `claude`, `node` |
-| `grill-me`, `grilling` | symlink | vendored from `mattpocock/skills`             | —                                   |
-| `batlehub-design` | symlink     | snapshot of `batlehub/batlehub`'s design system | —                                 |
-| `batlehub-rfc`    | symlink     | derived from `batlehub/batlehub`'s rfc skill + template, with security blocks | —   |
-| `diff-review`     | installer   | Claude mod (plugin) `diff-review@codemate-mods`: the `/diff-review` pane, ask Claude about any diff line, GitHub review threads | `claude`, `git`, `gh` |
-| `weebo-hud`       | installer   | ours: Claude mod (plugin) `weebo-hud@weebo`, user scope: status line under the prompt (`wska hud install`), resume pane, `/etat` ([docs/content/docs/weebo-hud.md](docs/content/docs/weebo-hud.md)) | `claude`, `wska`, `df` |
-| `mlab`            | installer   | `claude mcp add` of the remote `mlab.sh/mcp` server (OAuth via `/mcp`) | `claude` |
-| `judge`           | installer   | `uv tool install --editable "$WSKA_REPO/judge"`: headless review gates `rfc-ready`, `doc-review` ([docs/content/docs/judge.md](docs/content/docs/judge.md)) | `uv` |
-| `doc-review`      | symlink (agent) | ours: read-only documentation reviewer run by `judge doc-review` | `claude`, `judge` |
-| `weebo-techdoc`   | symlink     | ours: technical docs in `docs/techdoc/` (components, Mermaid, maintenance checks) for the IDP | `python3`, `git` |
-| `weebo-testing`   | symlink     | ours: house test practice from `batlehub/batlehub` (unit/integration, 80% coverage, cargo-fuzz, k6, heavy e2e) with Taskfile + CI templates | `cargo`, `cargo-llvm-cov`, `cargo-fuzz`, `k6` |
-| `weebo-good-practice` | symlink | ours: resilient, sober, secure code: no unjustified `unwrap`/panic (clippy lints + `#[expect(reason)]`), typed errors, strict TS, rules from ANSSI's Rust guide, eco-design rules from `skill-nr`; calls `ponytail` and `nr-check` | — |
-| `nr-check` | symlink (agent) | vendored (`copies`) from `Institut-du-Numerique-Responsable/skill-nr`: agents `eco-check` (RGESN/GR491/Opquast) and `accessibilite-check` (RGAA) diff reviewers | — |
-| `weebo-taskfile-mise` | symlink | ours, from `batlehub/batlehub`: project skeleton: flattened `.tasks/` Taskfile, mise as the only package manager, cocogitto hooks, `.gitignore` | `task`, `mise`, `cog`, `gitleaks`, `git` |
-| `weebo-security` | symlink | ours, from `batlehub/batlehub`: `task audit` (cargo audit/deny, pnpm audit, Trivy), daily CI scanners, SBOM, VEX, CVE triage and exceptions | `cargo-audit`, `cargo-deny`, `pnpm`, `trivy` |
-| `weebo-deps` | symlink | ours: dependency hygiene: `task deps*` (outdated report, in-range and major-by-major bumps, CVE before/after diff, unused deps via cargo machete + knip) | `cargo`, `cargo-machete`, `cargo-audit`, `pnpm`, `jq`, `mise` |
-| `weebo-containerfile` | symlink | ours, from `batlehub/batlehub`: multi-stage Containerfile, distroless non-root runtime, hardened twin, updatecli digest pins, CI build/scan/sign | — |
-| `weebo-api-contract` | symlink | ours, from `batlehub/batlehub` (actix) and `batleforc/proxyAuthK8S` (axum): utoipa + self-hosted Scalar, spec export, HeyApi axios client, contract test + Spectral drift gates | `cargo`, `pnpm`, `npx` |
-| `weebo-release` | symlink | ours, from `batlehub/batlehub`: cocogitto bump/changelog, one version across manifests, tag-triggered GitHub release | `cog`, `git`, `task` |
-| `weebo-cde` | symlink | ours, from `batlehub/batlehub`: Eclipse Che: devfile sidecars, `kubectl exec $HOSTNAME -c`, browser sidecar, sleep-infinity fallback | `kubectl`, `task` |
-| `weebo-helm` | symlink | ours, from `batlehub/batlehub`: Helm chart skeleton, values conventions, helm-docs gate, PR lint, cosign-signed OCI chart | `helm`, `helm-docs` |
-| `weebo-mission` | symlink | ours, from `batleforc/weebo-update`: fleet maintenance missions: `mission.yaml` schema and `fleet:check` rules, prompt rules (no untrusted text), outcomes and exit codes, `task mission:run` | `task`, `podman` |
-| `weebo-health` | symlink | ours, from `batleforc/weebo-update`: the health scorecard rows, weights, owning skills, score and issue publication | `jq`, `yq` |
-| `weebo-dum-e` | symlink | ours: `/weebo-dum-e` hands a brainless one-shot chore to a throwaway haiku subagent, low effort, no reasoning | — |
-| `wska`            | symlink     | ours: makes agents install, update and add skills through `wska` rather than by hand | `wska` or `cargo` |
+Every item, with its kind, source, licence, required tools, profiles and
+description, is listed in the [catalogue](docs/content/docs/catalog.md). That
+page is generated from `skills/`, `agents/`, `profiles.toml` and `vendor.toml`
+by `task recu` (`wska catalog`), which the pre-commit hook runs: never edit it.
 
 Requirements are hand-maintained in `vendor.toml`'s `[requires]` table — `wska`
 reads it, it does not infer anything — so an upstream that starts shelling out
@@ -165,6 +130,8 @@ not live inside the vendored subtree are kept in `LICENSES/`.
 
 ```
 skills/              vendored and authored skills, one directory each
+skills/weebo/        the weebo-* skills, grouped: weebo/<x> is the item weebo-<x>
+plugins/             vendored Claude Code plugins (pstack, diff-review, ponytail), one directory each: items installed from this clone
 agents/              Claude agents, one directory each (agents/<name>/<name>.md)
 judge/               the judge CLI: headless review gates (Python, uv)
 crates/wska/         the CLI

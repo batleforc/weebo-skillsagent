@@ -298,6 +298,8 @@ fn main() {
             wska::app::list(&root, profiles, scope, agent, &cwd, &env)
         }
         .map(|table| print!("{table}")),
+        Command::Marketplace => wska::app::marketplace(&root).map(|json| print!("{json}")),
+        Command::Catalog => wska::app::catalog(&root).map(|page| print!("{page}")),
         Command::Doctor { scope } => {
             wska::app::doctor(&root, scope, agent, &cwd, &env).map(|rows| {
                 let mut unhealthy: usize = 0;

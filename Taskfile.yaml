@@ -20,9 +20,10 @@ tasks:
       - task skills:install PROFILE=all SCOPE=project
 
   recu:
-    desc: "Recuring job like regenerating Swagger spec"
+    desc: "Recuring job: regenerate the plugin marketplace file and the items catalogue page of the docs"
     cmds:
-      - echo "nothing to regenerate yet"
+      - task skills:marketplace
+      - task skills:catalog
 
   lint:
     desc: "Linting your project to apply good practice"
@@ -31,8 +32,8 @@ tasks:
       - cargo clippy --all-targets -- -D warnings
       - uvx ruff check judge
       - uvx ruff format --check judge
-      - uvx ruff check skills/weebo-techdoc
-      - uvx ruff format --check skills/weebo-techdoc
+      - uvx ruff check skills/weebo/techdoc
+      - uvx ruff format --check skills/weebo/techdoc
 
   release:
     desc: "Bump the version from conventional commits and tag it (usage: task release; pushes the bump commit and its v* tag, which publishes the binaries)"

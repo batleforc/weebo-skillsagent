@@ -65,6 +65,10 @@ pub enum ScanError {
         first: String,
         second: String,
     },
+    #[error("{path} is a skill and holds the skill {nested}: move its SKILL.md to {path}/index/", path = path.display(), nested = nested.display())]
+    SkillInGroupRoot { path: PathBuf, nested: PathBuf },
+    #[error("plugins/ holds a plugin but {path} has no `name`: create it with a `name` and an `owner`, then run `task recu`", path = path.display())]
+    Marketplace { path: PathBuf },
     #[error("vendor.toml [requires] names `{name}`, which is not an item in this repo")]
     UnknownRequirement { name: String },
 }
@@ -73,45 +77,7 @@ pub fn scan(repo_root: &Path, vendor: &Vendor) -> Result<BTreeMap<String, Item>,
     let mut out: BTreeMap<String, Item> = BTreeMap::new();
 
     for kind in Kind::all() {
-        let dir = repo_root.join(kind.subdir());
-        let read = match std::fs::read_dir(&dir) {
-            Ok(r) => r,
-            Err(e) if e.kind() == std::io::ErrorKind::NotFound => continue,
-            Err(source) => return Err(ScanError::Io { path: dir, source }),
-        };
-        for entry in read {
-            let entry = entry.map_err(|source| ScanError::Io {
-                path: dir.clone(),
-                source,
-            })?;
-            let name = entry.file_name().to_string_lossy().to_string();
-            if name.starts_with('.') {
-                continue;
-            }
-            let md = match std::fs::metadata(entry.path()) {
-                Ok(md) => md,
-                // A dangling entry is junk, not a reason to fail the whole scan.
-                Err(e) if e.kind() == std::io::ErrorKind::NotFound => continue,
-                Err(source) => {
-                    return Err(ScanError::Io {
-                        path: entry.path(),
-                        source,
-                    })
-                }
-            };
-            if !md.is_dir() {
-                continue;
-            }
-            insert(
-                &mut out,
-                Item::Linked {
-                    name: name.clone(),
-                    kind,
-                    path: entry.path(),
-                },
-                kind.subdir(),
-            )?;
-        }
+        scan_dir(&mut out, &repo_root.join(kind.subdir()), kind, "")?;
     }
 
     for (name, installer) in &vendor.installers {
@@ -129,6 +95,40 @@ pub fn scan(repo_root: &Path, vendor: &Vendor) -> Result<BTreeMap<String, Item>,
             },
             "installers",
         )?;
+    }
+
+    // A vendored Claude Code plugin is installed from this clone, through the
+    // repo's own marketplace: no network, and nothing to declare by hand.
+    // A hand-written [installers.<dir>] replaces the generated one, to add
+    // another agent's setup or to migrate an older install.
+    let plugins: Vec<_> = plugins(repo_root)?
+        .into_iter()
+        .filter(|(dir, _)| !vendor.installers.contains_key(dir))
+        .collect();
+    if !plugins.is_empty() {
+        let market = marketplace_name(repo_root)?;
+        for (dir, plugin) in plugins {
+            insert(
+                &mut out,
+                Item::Installer {
+                    name: dir,
+                    command: format!(
+                        "claude plugin marketplace add \"$WSKA_REPO\" --scope local; \
+                         claude plugin install {plugin}@{market} --scope local"
+                    ),
+                    update: Some(format!(
+                        "claude plugin marketplace update {market}; \
+                         claude plugin update {plugin}@{market} --scope local"
+                    )),
+                    scope: InstallerScope::Project,
+                    gemini: None,
+                    antigravity: None,
+                    codex: None,
+                    root: repo_root.to_path_buf(),
+                },
+                "plugins",
+            )?;
+        }
     }
 
     // An external is an ordinary linked skill whose directory lives in the
@@ -155,6 +155,121 @@ pub fn scan(repo_root: &Path, vendor: &Vendor) -> Result<BTreeMap<String, Item>,
     }
 
     Ok(out)
+}
+
+/// Links every item directory under `dir`. A skill directory holds a
+/// `SKILL.md`; a real directory without one that contains skills is a group,
+/// and they are named by the path joined with `-`: `weebo/good-practice` and
+/// `weebo/good/practice` are both `weebo-good-practice`. A group's own skill
+/// lives in its `index/` and takes the group's name (`weebo/index` is `weebo`).
+fn scan_dir(
+    out: &mut BTreeMap<String, Item>,
+    dir: &Path,
+    kind: Kind,
+    prefix: &str,
+) -> Result<(), ScanError> {
+    let read = match std::fs::read_dir(dir) {
+        Ok(r) => r,
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(()),
+        Err(source) => {
+            return Err(ScanError::Io {
+                path: dir.to_path_buf(),
+                source,
+            })
+        }
+    };
+    for entry in read {
+        let entry = entry.map_err(|source| ScanError::Io {
+            path: dir.to_path_buf(),
+            source,
+        })?;
+        let name = entry.file_name().to_string_lossy().to_string();
+        if name.starts_with('.') {
+            continue;
+        }
+        let path = entry.path();
+        let md = match std::fs::metadata(&path) {
+            Ok(md) => md,
+            // A dangling entry is junk, not a reason to fail the whole scan.
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => continue,
+            Err(source) => return Err(ScanError::Io { path, source }),
+        };
+        if !md.is_dir() {
+            continue;
+        }
+        if kind == Kind::Skill {
+            if path.join("SKILL.md").is_file() {
+                if let Some(nested) = child_skill(&path) {
+                    return Err(ScanError::SkillInGroupRoot { path, nested });
+                }
+            // Only a real directory is a group: a symlink could loop.
+            } else if entry.file_type().is_ok_and(|t| t.is_dir()) {
+                let before = out.len();
+                scan_dir(out, &path, kind, &format!("{prefix}{name}-"))?;
+                if out.len() > before {
+                    continue;
+                }
+                // Nothing inside: still an item, so doctor reports the
+                // missing SKILL.md instead of the skill silently vanishing.
+            }
+        }
+        let name = match prefix.strip_suffix('-') {
+            Some(group) if name == "index" => group.to_string(),
+            _ => format!("{prefix}{name}"),
+        };
+        insert(out, Item::Linked { name, kind, path }, kind.subdir())?;
+    }
+    Ok(())
+}
+
+/// A direct subdirectory of `skill` that is itself a skill.
+fn child_skill(skill: &Path) -> Option<PathBuf> {
+    std::fs::read_dir(skill)
+        .ok()?
+        .flatten()
+        .map(|e| e.path())
+        .find(|p| p.join("SKILL.md").is_file())
+}
+
+/// The Claude Code plugins vendored under `plugins/`, sorted: each directory
+/// holding a `.claude-plugin/plugin.json`, with the plugin's own name (the
+/// `name` of that file, else the directory's). The directory names the item.
+pub fn plugins(repo_root: &Path) -> Result<Vec<(String, String)>, ScanError> {
+    let dir = repo_root.join("plugins");
+    let read = match std::fs::read_dir(&dir) {
+        Ok(r) => r,
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(Vec::new()),
+        Err(source) => return Err(ScanError::Io { path: dir, source }),
+    };
+    let mut found: Vec<(String, String)> = read
+        .flatten()
+        .filter_map(|e| {
+            let manifest =
+                std::fs::read_to_string(e.path().join(".claude-plugin/plugin.json")).ok()?;
+            let dir = e.file_name().to_string_lossy().to_string();
+            let name = serde_json::from_str::<serde_json::Value>(&manifest)
+                .ok()
+                .and_then(|v| v.get("name")?.as_str().map(str::to_string))
+                .unwrap_or_else(|| dir.clone());
+            Some((dir, name))
+        })
+        .collect();
+    found.sort();
+    Ok(found)
+}
+
+/// The repo's marketplace file, which serves its plugins to Claude Code.
+pub fn marketplace_path(repo_root: &Path) -> PathBuf {
+    repo_root.join(".claude-plugin/marketplace.json")
+}
+
+fn marketplace_name(repo_root: &Path) -> Result<String, ScanError> {
+    let path = marketplace_path(repo_root);
+    std::fs::read_to_string(&path)
+        .ok()
+        .and_then(|body| serde_json::from_str::<serde_json::Value>(&body).ok())
+        .and_then(|v| v.get("name")?.as_str().map(str::to_string))
+        .ok_or(ScanError::Marketplace { path })
 }
 
 /// Where an external skill's repo is cloned.
@@ -203,6 +318,7 @@ mod tests {
                 command: "echo hi".into(),
                 update: None,
                 scope,
+                offline: false,
                 gemini: None,
                 antigravity: None,
                 codex: None,
@@ -375,5 +491,120 @@ mod tests {
         let got = scan(d.path(), &Vendor::default()).unwrap();
         assert!(!got.contains_key("dangling"));
         assert_eq!(got.len(), 1);
+    }
+
+    #[test]
+    fn nested_skills_are_named_by_their_path() {
+        let d = repo(&[
+            ("skills", "weebo/good-practice"),
+            ("skills", "weebo/api/contract"),
+            ("skills", "weebo/index"),
+            ("skills", "ponytail"),
+        ]);
+        let got = scan(d.path(), &Vendor::default()).unwrap();
+        let names: Vec<&str> = got.keys().map(String::as_str).collect();
+        assert_eq!(
+            names,
+            [
+                "ponytail",
+                "weebo",
+                "weebo-api-contract",
+                "weebo-good-practice"
+            ]
+        );
+        match &got["weebo"] {
+            Item::Linked { path, .. } => assert!(path.ends_with("skills/weebo/index")),
+            other => panic!("expected Linked, got {other:?}"),
+        }
+    }
+
+    #[test]
+    fn rejects_the_same_name_reached_by_two_paths() {
+        let d = repo(&[
+            ("skills", "weebo/good-practice"),
+            ("skills", "weebo/good/practice"),
+        ]);
+        match scan(d.path(), &Vendor::default()).unwrap_err() {
+            ScanError::DuplicateName { name, .. } => assert_eq!(name, "weebo-good-practice"),
+            other => panic!("expected DuplicateName, got {other:?}"),
+        }
+    }
+
+    #[test]
+    fn rejects_a_skill_in_the_root_of_a_group() {
+        let d = repo(&[("skills", "weebo"), ("skills", "weebo/good-practice")]);
+        let err = scan(d.path(), &Vendor::default()).unwrap_err();
+        assert!(
+            matches!(err, ScanError::SkillInGroupRoot { .. }),
+            "got {err:?}"
+        );
+    }
+
+    fn plugin_repo(market: Option<&str>) -> tempfile::TempDir {
+        let d = repo(&[]);
+        let p = d.path().join("plugins/pstack/.claude-plugin");
+        fs::create_dir_all(&p).unwrap();
+        fs::write(p.join("plugin.json"), "{}").unwrap();
+        fs::create_dir_all(d.path().join("plugins/not-a-plugin")).unwrap();
+        if let Some(body) = market {
+            fs::create_dir_all(d.path().join(".claude-plugin")).unwrap();
+            fs::write(marketplace_path(d.path()), body).unwrap();
+        }
+        d
+    }
+
+    #[test]
+    fn a_vendored_plugin_is_an_installer_reading_this_clone() {
+        let d = plugin_repo(Some(r#"{"name":"weebo"}"#));
+        let got = scan(d.path(), &Vendor::default()).unwrap();
+        assert_eq!(got.len(), 1);
+        match &got["pstack"] {
+            Item::Installer {
+                command, update, ..
+            } => {
+                assert!(
+                    command.contains("marketplace add \"$WSKA_REPO\""),
+                    "{command}"
+                );
+                assert!(
+                    command.contains("install pstack@weebo --scope local"),
+                    "{command}"
+                );
+                assert!(update.as_deref().unwrap().contains("update pstack@weebo"));
+            }
+            other => panic!("expected Installer, got {other:?}"),
+        }
+    }
+
+    #[test]
+    fn a_plugin_takes_its_name_from_its_manifest_and_yields_to_an_installer() {
+        let d = plugin_repo(Some(r#"{"name":"weebo"}"#));
+        fs::write(
+            d.path().join("plugins/pstack/.claude-plugin/plugin.json"),
+            r#"{"name":"potato"}"#,
+        )
+        .unwrap();
+        match &scan(d.path(), &Vendor::default()).unwrap()["pstack"] {
+            Item::Installer { command, .. } => {
+                assert!(command.contains("install potato@weebo"), "{command}")
+            }
+            other => panic!("expected Installer, got {other:?}"),
+        }
+        let got = scan(
+            d.path(),
+            &vendor_with_installer("pstack", InstallerScope::User),
+        )
+        .unwrap();
+        match &got["pstack"] {
+            Item::Installer { command, .. } => assert_eq!(command, "echo hi"),
+            other => panic!("expected Installer, got {other:?}"),
+        }
+    }
+
+    #[test]
+    fn a_plugin_without_a_named_marketplace_fails_the_scan() {
+        let d = plugin_repo(None);
+        let err = scan(d.path(), &Vendor::default()).unwrap_err();
+        assert!(matches!(err, ScanError::Marketplace { .. }), "got {err:?}");
     }
 }
