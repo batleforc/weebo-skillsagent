@@ -2,6 +2,15 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## [v0.20.0](https://github.com/batleforc/weebo-skillsagent/compare/308f2c8a4026afb007c4966cd37c58fd92b65bc0..v0.20.0) - 2026-11-29
+#### Features
+- (**skills**) weebo-mission and weebo-health  - ([26cdb5f](https://github.com/batleforc/weebo-skillsagent/commit/26cdb5f28193c839c40093d49db45e2d279a9f17)) - Maxime
+- (**skills**) weebo-mission and weebo-health for weebo-update missions - ([308f2c8](https://github.com/batleforc/weebo-skillsagent/commit/308f2c8a4026afb007c4966cd37c58fd92b65bc0)) - Max Batleforc, Claude Opus 5.5
+- (**wska**) skill groups, vendored plugins, generated catalogue - ([5038837](https://github.com/batleforc/weebo-skillsagent/commit/5038837133203d5745fdb7f7351b24b05d6cdd0b)) - Maxime
+- (**wska**) skill groups, vendored plugins, generated catalogue - ([e7cae90](https://github.com/batleforc/weebo-skillsagent/commit/e7cae90212a9017e49384d31e1a57fdb07df880d)) - Max Batleforc, Claude Fable 5.2
+
+- - -
+
 ## [v0.19.0](https://github.com/batleforc/weebo-skillsagent/compare/1184a6e7659ab993061f96fb050fe46635259e9a..v0.19.0) - 2026-11-23
 #### Features
 - (**wska**) support multiple target agents - ([1184a6e](https://github.com/batleforc/weebo-skillsagent/commit/1184a6e7659ab993061f96fb050fe46635259e9a)) - Max Batleforc
