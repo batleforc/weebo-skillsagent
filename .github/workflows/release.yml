@@ -6,6 +6,10 @@ name: release
 on:
   push:
     tags: ["v*"]
+  # A change to this file is built on every target before it meets a tag;
+  # nothing is published off a tag.
+  pull_request:
+    paths: [".github/workflows/release.yml"]
 
 permissions:
   contents: write
@@ -13,11 +17,15 @@ permissions:
 jobs:
   build:
     strategy:
+      # One target failing must not cancel the binaries of the others.
+      fail-fast: false
       matrix:
         include:
           - { os: ubuntu-24.04, target: x86_64-unknown-linux-musl }
           - { os: ubuntu-24.04-arm, target: aarch64-unknown-linux-musl }
-          - { os: macos-14, target: aarch64-apple-darwin }
+          # macos-14 was retired ("configuration is not supported"): the job was
+          # cancelled at once and no release carried a macOS binary.
+          - { os: macos-26, target: aarch64-apple-darwin }
           - { os: windows-2025, target: x86_64-pc-windows-msvc, exe: .exe }
     runs-on: ${{ matrix.os }}
     steps:
@@ -34,5 +42,6 @@ jobs:
         shell: bash
         run: tar -czf wska-${{ matrix.target }}.tar.gz -C target/${{ matrix.target }}/release wska${{ matrix.exe }}
       - uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64 # v3.0.3
+        if: startsWith(github.ref, 'refs/tags/')
         with:
           files: wska-${{ matrix.target }}.tar.gz
