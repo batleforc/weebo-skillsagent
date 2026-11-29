@@ -381,7 +381,8 @@ mod tests {
 
         let got = items_root(&project, &env, "unused", Some(&url)).unwrap();
         assert!(got.join("profiles.toml").exists());
-        assert!(got.starts_with(data.join("wska/items")));
+        // Canonical like `got`: on macOS the temp dir sits behind a symlink.
+        assert!(got.starts_with(data.canonicalize().unwrap().join("wska/items")));
     }
 
     #[test]
