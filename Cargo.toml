@@ -21,7 +21,7 @@ chrono = { version = "0.4.45", default-features = false, features = ["clock"] }
 ratatui = "0.29"
 crossterm = "0.28"
 
-# House rules from skills/weebo-good-practice (templates/lints.toml, references/cargo.md).
+# House rules from skills/weebo/good-practice (templates/lints.toml, references/cargo.md).
 [workspace.lints.rust]
 unsafe_code = "deny"                      # LANG-UNSAFE; "deny", not "forbid": #[expect(unsafe_code, reason)] must stay possible for FFI
 unsafe_op_in_unsafe_fn = "deny"           # default in edition 2024, explicit for 2021 crates

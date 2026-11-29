@@ -141,6 +141,12 @@ pub enum Command {
         #[arg(long, value_enum, default_value_t = Scope::Project)]
         scope: Scope,
     },
+    /// Print the catalogue page (markdown) of this items repo: every profile
+    /// and item with its source, requirements and description
+    Catalog,
+    /// Print this repo's .claude-plugin/marketplace.json with one entry per
+    /// plugin vendored under plugins/
+    Marketplace,
     /// Check whether each item can actually work here: declared tools on PATH,
     /// and a usable SKILL.md. Exits non-zero if anything is unhealthy.
     Doctor {

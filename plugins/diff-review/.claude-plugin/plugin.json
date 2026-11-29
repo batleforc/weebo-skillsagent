@@ -1,0 +1,34 @@
+{
+  "name": "diff-review",
+  "version": "0.4.0",
+  "description": "Review pane for uncommitted changes, the pull request or one commit at a time: ask Claude about any line, read and settle GitHub review threads, all from the keyboard",
+  "author": {
+    "name": "Nicolas DEMAY",
+    "email": "nicolas@codemate.consulting",
+    "url": "https://codemate.consulting"
+  },
+  "homepage": "https://github.com/nicolas-codemate/claude-code-mods/tree/main/plugins/diff-review",
+  "repository": "https://github.com/nicolas-codemate/claude-code-mods",
+  "license": "MIT",
+  "keywords": [
+    "review",
+    "diff",
+    "pull-request",
+    "github",
+    "mod"
+  ],
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "theme": {
+      "type": "string",
+      "title": "Theme",
+      "description": "Colors of the review pane: auto follows the Claude Code theme.",
+      "options": [
+        "auto",
+        "dark",
+        "light"
+      ],
+      "default": "auto"
+    }
+  }
+}

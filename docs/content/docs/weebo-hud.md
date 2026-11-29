@@ -21,7 +21,7 @@ Why two parts: a plugin cannot set Claude Code's main `statusLine`, and a band d
 task skills:install ITEM=weebo-hud SCOPE=user
 ```
 
-That runs `wska hud install`, then `claude plugin marketplace add batleforc/weebo-skillsagent --scope user` and `claude plugin install weebo-hud@weebo --scope user`. The pane's hooks run in the current session right away, and in every new session after that. Run `/reload-plugins` in an open session.
+That runs `wska hud install`, then `claude plugin marketplace add "$WSKA_REPO" --scope user` and `claude plugin install weebo-hud@weebo --scope user`. `$WSKA_REPO` is the local clone of this repo, so nothing is fetched: Claude Code reads the mod from `mods/weebo-hud` in that clone, at whatever commit it has checked out, and the clone must stay where it is. The pane's hooks run in the current session right away, and in every new session after that. Run `/reload-plugins` in an open session.
 
 **`wska hud` needs a wska release.** The installer first runs `wska hud --help`; when the `wska` on the PATH has no `hud` subcommand, it stops with "the wska on PATH has no 'hud' subcommand; upgrade it (mise upgrade) or release wska first" and installs nothing. Machines that install `wska` through mise only get `wska hud` after a wska release (`task release`). Until then, use the binary built from this repo (`cargo build -p wska`, or `cargo install --path crates/wska`).
 
@@ -30,15 +30,10 @@ That runs `wska hud install`, then `claude plugin marketplace add batleforc/weeb
 **Update:**
 
 ```bash
-task skills:update ITEM=weebo-hud SCOPE=user   # marketplace update + plugin update
+task skills:update ITEM=weebo-hud SCOPE=user   # git pull of the clone, then marketplace + plugin update
 ```
 
-**Before the repo is pushed**, or to try a local change, add the working copy as a marketplace:
-
-```bash
-claude plugin marketplace add /path/to/weebo-skillsagent
-claude plugin install weebo-hud@weebo --scope user
-```
+**A local change** to the mod is live at the next session start, or after `/reload-plugins`: there is no copy to refresh. A machine that installed it from GitHub before keeps doing so until the installer runs again.
 
 A marketplace that is a folder is read from that folder, so later edits only need `/reload-plugins`.
 

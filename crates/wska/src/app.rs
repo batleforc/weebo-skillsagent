@@ -492,6 +492,54 @@ impl std::fmt::Display for Table {
     }
 }
 
+/// The catalogue page of the items repo at `repo_root` (see [`crate::catalog`]).
+pub fn catalog(repo_root: &Path) -> Result<String, AppError> {
+    let root = target::repo_root(repo_root)?;
+    let profiles = config::load_profiles(&root.join("profiles.toml"))?;
+    let vendor = config::load_vendor(&root.join("vendor.toml"))?;
+    let items = item::scan(&root, &vendor)?;
+    Ok(crate::catalog::Catalog {
+        root: &root,
+        items: &items,
+        profiles: &profiles,
+        vendor: &vendor,
+    }
+    .to_string())
+}
+
+/// The repo's marketplace.json with one entry per vendored plugin: entries
+/// under `./plugins/` are rebuilt from the tree, every other key and entry
+/// (a mod kept elsewhere) is left as it is.
+pub fn marketplace(repo_root: &Path) -> Result<String, AppError> {
+    let root = target::repo_root(repo_root)?;
+    let path = item::marketplace_path(&root);
+    let invalid = |why: &str| AppError::Refused(format!("{}: {why}", path.display()));
+    let body = std::fs::read_to_string(&path).map_err(|e| invalid(&e.to_string()))?;
+    let mut doc: serde_json::Value =
+        serde_json::from_str(&body).map_err(|e| invalid(&e.to_string()))?;
+    let obj = doc
+        .as_object_mut()
+        .ok_or_else(|| invalid("not a JSON object"))?;
+    let slot = obj
+        .entry("plugins")
+        .or_insert_with(|| serde_json::Value::Array(Vec::new()));
+    let plugins = slot
+        .as_array_mut()
+        .ok_or_else(|| invalid("`plugins` is not a list"))?;
+    let vendored = |p: &serde_json::Value| {
+        p.get("source")
+            .and_then(|s| s.as_str())
+            .is_some_and(|s| s.starts_with("./plugins/"))
+    };
+    plugins.retain(|p| !vendored(p));
+    for (dir, name) in item::plugins(&root)? {
+        plugins.push(serde_json::json!({ "name": name, "source": format!("./plugins/{dir}") }));
+    }
+    let mut out = serde_json::to_string_pretty(&doc).map_err(|e| invalid(&e.to_string()))?;
+    out.push('\n');
+    Ok(out)
+}
+
 fn names_or_dash(names: impl IntoIterator<Item = impl AsRef<str>>) -> String {
     let joined = names
         .into_iter()

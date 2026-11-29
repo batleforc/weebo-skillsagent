@@ -19,6 +19,43 @@ are discovered by scanning `skills/`, `agents/` and `mcp/` at the repo root; a
 directory per item, dotfiles and plain files ignored. A name may be claimed only
 once across the three kinds.
 
+A fourth place holds items: `plugins/`. A directory there with a
+`.claude-plugin/plugin.json` is a vendored Claude Code plugin, named by its
+directory. It is not linked: wska installs it with `claude plugin`, from this
+clone, through the repo's own marketplace (`.claude-plugin/marketplace.json`,
+which must exist with a `name`):
+
+```bash
+claude plugin marketplace add "$WSKA_REPO" --scope local
+claude plugin install <name>@<marketplace> --scope local
+```
+
+So it behaves as an [installer](#installersitem--items-installed-by-a-command)
+with scope `project`: it runs only with `--run-installers`, it is skipped for
+the other agents, and it needs no network. Claude Code reads the plugin from
+its folder, so the clone must stay where it is. One marketplace name has one
+source for the whole machine: the last `marketplace add` wins and moves every
+plugin installed from that name with it.
+
+Skills may be grouped in sub-directories. A skill is a directory holding a
+`SKILL.md`; a directory without one is a group, and the skills below it are
+named by their path joined with `-`:
+
+```
+skills/weebo/good-practice/SKILL.md   -> weebo-good-practice
+skills/weebo/good/practice/SKILL.md   -> weebo-good-practice (same name: pick one)
+skills/weebo/index/SKILL.md           -> weebo
+```
+
+A group's root never holds a skill: the skill named after the group lives in
+its `index/`. A `SKILL.md` next to nested skills fails the scan. The item name,
+the frontmatter `name` and the link in the target stay flat
+(`.claude/skills/weebo-good-practice`), so profiles and `--item` are unchanged.
+
+An agent resolves a relative link in a skill against the installed path, so a
+skill links to a sibling by item name (`../weebo-security/SKILL.md`), whatever
+directory the sibling has here.
+
 Items come in two flavours:
 
 - **Linked** — a directory symlinked into the target. Edits here are live
@@ -279,6 +316,32 @@ NAME             RECORDED AS  ITEMS
 docs             profile      graphify, grill-me, grilling, nr-check, ponytail, ponytail-plugin, rtk, weebo-dum-e, weebo-good-practice, weebo-hud, weebo-techdoc, weebo-testing, wska
 batlehub-design  item         batlehub-design
 ```
+
+### `marketplace`
+
+```bash
+wska marketplace
+task skills:marketplace    # rewrites .claude-plugin/marketplace.json
+```
+
+Prints the repo's marketplace file with one entry per plugin vendored under
+`plugins/`. Entries whose `source` is under `./plugins/` are rebuilt from the
+tree; the other keys and entries are kept. `task recu` runs it.
+
+### `catalog`
+
+```bash
+wska catalog
+task skills:catalog        # writes docs/content/docs/catalog.md
+```
+
+Prints the [catalogue](./catalog.md) as markdown: the profiles, then every
+item of the items repo with its kind, its source and licence (from
+`[sources]` and `[external]`), its `[requires]` entry, the profiles that list
+it, and its description, read from the frontmatter of `SKILL.md` (of each
+`.md` file for an agent; an installer shows its command). It reads the repo
+only, never a target. `task recu` runs it, and the pre-commit hook runs
+`task recu`, so the page follows the tree.
 
 ### `doctor`
 
@@ -641,16 +704,30 @@ command = 'uv tool install --force --editable "$WSKA_REPO/judge"'
 scope   = "any"
 ```
 
-A Claude plugin is installed the same way — `claude plugin install` is
-idempotent, and `marketplace add` is joined with `;` because it may fail when
-the marketplace is already declared:
+`offline = true` declares that the command reaches no network once the item's
+`[requires]` tools are installed. wska does not check it: set it after running
+the command with the network cut (`unshare -rn sh -c '<command>'`). It feeds
+the _Offline_ column of the [catalogue](./catalog.md), where a linked item is
+always `yes` and an `[external]` one always `no`.
+
+A Claude plugin is installed the same way. One vendored under `plugins/`
+needs no entry: wska generates it (see [Concepts](#concepts)). Write one by
+hand, under the directory's name, to replace the generated one: to add another
+agent's setup, or to remove an install made from the upstream marketplace,
+whose hooks would otherwise run twice. `claude plugin install` is idempotent,
+and the commands are joined with `;` because `uninstall` fails when there is
+nothing to remove:
 
 ```toml
 [installers.ponytail-plugin]
-command = "claude plugin marketplace add DietrichGebert/ponytail --scope project; claude plugin install ponytail@ponytail --scope project"
-update  = "claude plugin marketplace update ponytail; claude plugin update ponytail@ponytail --scope project"
+command = 'claude plugin uninstall ponytail@ponytail --scope project >/dev/null 2>&1; claude plugin marketplace add "$WSKA_REPO" --scope local; claude plugin install ponytail@weebo --scope local'
+update  = 'claude plugin marketplace update weebo; claude plugin update ponytail@weebo --scope local'
 scope   = "project"
+offline = true
 ```
+
+The plugin is called by the `name` of its `.claude-plugin/plugin.json`
+(`ponytail`), the item by its directory (`ponytail-plugin`).
 
 `update` is optional and is what `wska update` runs instead of `command`;
 without it, `update` re-runs `command`, which is enough for an idempotent setup
