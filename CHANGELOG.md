@@ -2,6 +2,14 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## [v0.20.1](https://github.com/batleforc/weebo-skillsagent/compare/e4fde8d1673f04c9d465e8b8d3c080472edb45f5..v0.20.1) - 2026-11-29
+#### Bug Fixes
+- (**ci**) build the macOS binary on a supported runner - ([8fbb74e](https://github.com/batleforc/weebo-skillsagent/commit/8fbb74e184aebe4deea1ef7d99bace34893c8018)) - Maxime
+- (**ci**) let the wska tests pass on macOS and keep targets independent - ([ba17e76](https://github.com/batleforc/weebo-skillsagent/commit/ba17e763442a59e49585f21dcdb658e3ab3a5c84)) - Max Batleforc, Claude Fable 5.2
+- (**ci**) build the macOS binary on a supported runner - ([e4fde8d](https://github.com/batleforc/weebo-skillsagent/commit/e4fde8d1673f04c9d465e8b8d3c080472edb45f5)) - Max Batleforc, Claude Fable 5.2
+
+- - -
+
 ## [v0.20.0](https://github.com/batleforc/weebo-skillsagent/compare/308f2c8a4026afb007c4966cd37c58fd92b65bc0..v0.20.0) - 2026-11-29
 #### Features
 - (**skills**) weebo-mission and weebo-health  - ([26cdb5f](https://github.com/batleforc/weebo-skillsagent/commit/26cdb5f28193c839c40093d49db45e2d279a9f17)) - Maxime
