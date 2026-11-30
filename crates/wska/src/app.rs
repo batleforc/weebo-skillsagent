@@ -540,6 +540,98 @@ pub fn marketplace(repo_root: &Path) -> Result<String, AppError> {
     Ok(out)
 }
 
+/// One item of a `resolve`, as another tool needs it to load the item itself.
+#[derive(Debug, PartialEq, Eq, serde::Serialize)]
+pub struct Resolved {
+    pub name: String,
+    /// `skill`, `agent`, `mcp`, `plugin` (a vendored Claude Code plugin) or
+    /// `installer`.
+    pub kind: &'static str,
+    /// The item's directory, absolute. `None` for an installer that is not a
+    /// vendored plugin: what it installs lives wherever its command puts it.
+    pub path: Option<PathBuf>,
+    /// A skill's `description` frontmatter.
+    pub description: Option<String>,
+    /// Tools `vendor.toml` says the item needs and PATH does not have.
+    pub missing: Vec<String>,
+}
+
+/// What `selection` resolves to, without touching any target: no link, no
+/// wska.toml, no .gitignore, no installer. Externals are fetched into the
+/// items repo's cache when absent, so every returned path exists.
+pub fn resolve(
+    repo_root: &Path,
+    selection: &Selection,
+    env: &dyn Fn(&str) -> Option<String>,
+) -> Result<Vec<Resolved>, AppError> {
+    if selection.is_empty() {
+        return Err(AppError::Refused(
+            "nothing to resolve: pass --profile or --item".into(),
+        ));
+    }
+    let reg = registry(repo_root, &selection.repos, env)?;
+    let wanted = profile::resolve(
+        &reg.profiles,
+        &selection.profiles,
+        &selection.items,
+        &reg.items,
+    )?;
+    for (root, vendor) in &reg.repos {
+        let cache = root.join(".task/wska-cache/external");
+        for (name, ext) in &vendor.external {
+            // stderr: stdout is the JSON a caller parses.
+            if wanted.contains(name) && crate::sync::fetch_external(name, ext, &cache, false)? {
+                eprintln!("fetch  {name}: {}", ext.upstream);
+            }
+        }
+    }
+    let path_var = env("PATH").unwrap_or_default();
+    let has = |tool: &str| crate::doctor::resolves_in(&path_var, tool);
+    let mut out = Vec::with_capacity(wanted.len());
+    for name in &wanted {
+        let Some(it) = reg.items.get(name) else {
+            continue;
+        };
+        let (kind, path, description) = match it {
+            // A vendored plugin is installed by a command, but its tree is
+            // here: a caller can read the skills it ships.
+            item::Item::Installer { root, .. } => {
+                let dir = root.join("plugins").join(name);
+                if dir.is_dir() {
+                    let dir = std::fs::canonicalize(&dir).unwrap_or(dir);
+                    ("plugin", Some(dir), None)
+                } else {
+                    ("installer", None, None)
+                }
+            }
+            item::Item::Linked { kind, path, .. } => {
+                let path = std::fs::canonicalize(path).unwrap_or_else(|_| path.clone());
+                let description = match kind {
+                    item::Kind::Skill => crate::catalog::description(&path.join("SKILL.md")),
+                    item::Kind::Agent | item::Kind::Mcp => None,
+                };
+                let kind = match kind {
+                    item::Kind::Skill => "skill",
+                    item::Kind::Agent => "agent",
+                    item::Kind::Mcp => "mcp",
+                };
+                (kind, Some(path), description)
+            }
+        };
+        out.push(Resolved {
+            name: name.clone(),
+            kind,
+            path,
+            description,
+            missing: crate::doctor::unsatisfied(
+                reg.requires.get(name).map(Vec::as_slice).unwrap_or(&[]),
+                &has,
+            ),
+        });
+    }
+    Ok(out)
+}
+
 fn names_or_dash(names: impl IntoIterator<Item = impl AsRef<str>>) -> String {
     let joined = names
         .into_iter()

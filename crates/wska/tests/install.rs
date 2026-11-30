@@ -751,3 +751,121 @@ fn ignores_links_in_the_repo_gitignore_when_dot_claude_is_a_symlink() {
     assert!(ignore.contains("/.claude/skills/ponytail\n"));
     assert!(!d.path().join("dotfiles/.gitignore").exists());
 }
+
+#[test]
+fn resolve_returns_paths_descriptions_and_missing_tools_and_writes_nothing() {
+    let d = tempfile::tempdir().unwrap();
+    let root = d.path().join("repo");
+    repo(
+        &root,
+        &["review", "style", "unused"],
+        "[profiles.base]\nitems = [\"review\"]\n",
+    );
+    fs::write(
+        root.join("skills/review/SKILL.md"),
+        "---\nname: review\ndescription: Reviews a diff.\n---\nbody\n",
+    )
+    .unwrap();
+    fs::write(
+        root.join("vendor.toml"),
+        "[requires]\nstyle = [\"definitely-not-installed-anywhere\"]\n",
+    )
+    .unwrap();
+    let before: Vec<_> = fs::read_dir(&root)
+        .unwrap()
+        .flatten()
+        .map(|e| e.file_name())
+        .collect();
+
+    let selection = wska::selection::Selection {
+        profiles: vec!["base".into()],
+        items: vec!["style".into()],
+        ..Default::default()
+    };
+    let got = wska::app::resolve(&root, &selection, &env_real).unwrap();
+
+    let canonical = fs::canonicalize(&root).unwrap();
+    assert_eq!(
+        got,
+        vec![
+            wska::app::Resolved {
+                name: "review".into(),
+                kind: "skill",
+                path: Some(canonical.join("skills/review")),
+                description: Some("Reviews a diff.".into()),
+                missing: vec![],
+            },
+            wska::app::Resolved {
+                name: "style".into(),
+                kind: "skill",
+                path: Some(canonical.join("skills/style")),
+                description: None,
+                missing: vec!["definitely-not-installed-anywhere".into()],
+            },
+        ]
+    );
+    // Read-only: no .claude/, no wska.toml, no .gitignore.
+    let after: Vec<_> = fs::read_dir(&root)
+        .unwrap()
+        .flatten()
+        .map(|e| e.file_name())
+        .collect();
+    assert_eq!(before, after);
+}
+
+#[test]
+fn resolve_refuses_an_empty_selection_and_an_unknown_item() {
+    let d = tempfile::tempdir().unwrap();
+    let root = d.path().join("repo");
+    repo(&root, &["review"], "");
+    let empty = wska::selection::Selection::default();
+    assert!(wska::app::resolve(&root, &empty, &env_none).is_err());
+    let unknown = wska::selection::Selection {
+        items: vec!["nope".into()],
+        ..Default::default()
+    };
+    let err = wska::app::resolve(&root, &unknown, &env_none).unwrap_err();
+    assert!(err.to_string().contains("nope"), "{err}");
+}
+
+#[test]
+fn resolve_gives_a_vendored_plugin_its_tree_and_an_installer_no_path() {
+    let d = tempfile::tempdir().unwrap();
+    let root = d.path().join("repo");
+    repo(&root, &[], "");
+    fs::create_dir_all(root.join("plugins/helper/.claude-plugin")).unwrap();
+    fs::write(
+        root.join("plugins/helper/.claude-plugin/plugin.json"),
+        r#"{"name":"helper"}"#,
+    )
+    .unwrap();
+    fs::create_dir_all(root.join(".claude-plugin")).unwrap();
+    fs::write(
+        root.join(".claude-plugin/marketplace.json"),
+        r#"{"name":"test","owner":{"name":"t"},"plugins":[]}"#,
+    )
+    .unwrap();
+    fs::write(
+        root.join("vendor.toml"),
+        "[installers.tool]\ncommand = \"true\"\nscope = \"project\"\n",
+    )
+    .unwrap();
+    let selection = wska::selection::Selection {
+        items: vec!["helper".into(), "tool".into()],
+        ..Default::default()
+    };
+    let got = wska::app::resolve(&root, &selection, &env_none).unwrap();
+    assert_eq!(got[0].name, "helper");
+    assert_eq!(got[0].kind, "plugin");
+    assert_eq!(
+        got[0].path.as_deref(),
+        Some(
+            fs::canonicalize(root.join("plugins/helper"))
+                .unwrap()
+                .as_path()
+        )
+    );
+    assert_eq!(got[1].name, "tool");
+    assert_eq!(got[1].kind, "installer");
+    assert_eq!(got[1].path, None);
+}

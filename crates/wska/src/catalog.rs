@@ -216,7 +216,7 @@ fn markdown_files(dir: &Path) -> Vec<std::path::PathBuf> {
 /// The top-level `description` of a file's YAML frontmatter, on one line.
 /// shortcut: reads plain, quoted and block (`>`, `|`) scalars only, not all
 /// of YAML; switch to a YAML parser if a description ever needs more.
-fn description(md: &Path) -> Option<String> {
+pub(crate) fn description(md: &Path) -> Option<String> {
     let body = std::fs::read_to_string(md).ok()?;
     let front = body
         .trim_start_matches('\u{feff}')

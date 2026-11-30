@@ -281,6 +281,27 @@ fn main() {
                 },
             )
         }
+        Command::Resolve {
+            profile,
+            item,
+            repo,
+        } => {
+            let selection = wska::selection::Selection {
+                profiles: profile,
+                items: item,
+                repos: repo,
+                ..Default::default()
+            };
+            wska::app::resolve(&root, &selection, &env).map(|items| {
+                match serde_json::to_string_pretty(&items) {
+                    Ok(json) => println!("{json}"),
+                    Err(e) => {
+                        eprintln!("error: {e}");
+                        std::process::exit(1);
+                    }
+                }
+            })
+        }
         Command::Status { scope } => {
             wska::app::status(&root, scope, agent, &cwd, &env).map(|rows| {
                 for row in rows {

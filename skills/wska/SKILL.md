@@ -52,6 +52,7 @@ wska add --repo <git url> --profile <its profile>   # draw from another wska-lay
 wska add --profile planning --item weebo-techdoc --run-installers  # apply, appends to wska.toml
 wska remove --item weebo-techdoc                                   # drop a recorded name, unlink what only it brought
 wska doctor                  # every item: tools present, SKILL.md usable
+wska resolve --profile review --item weebo-techdoc   # JSON: name, kind, path, description; links nothing
 ```
 
 Pick profiles from the task: `base` always; `design`/`frontend` for UI work

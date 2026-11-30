@@ -125,6 +125,20 @@ pub enum Command {
         #[arg(long)]
         run_installers: bool,
     },
+    /// Print, as JSON, the items the given profiles and items resolve to: name,
+    /// kind, absolute path, description and missing tools. Links nothing, runs
+    /// no installer, and reads or writes no target: for tools that load skills
+    /// themselves
+    Resolve {
+        #[arg(long)]
+        profile: Vec<String>,
+        /// A single item to resolve besides the profiles' (repeatable)
+        #[arg(long)]
+        item: Vec<String>,
+        /// An extra items repo (git URL) whose items and profiles join this one's (repeatable)
+        #[arg(long)]
+        repo: Vec<String>,
+    },
     /// Report what is linked in a target
     Status {
         #[arg(long, value_enum, default_value_t = Scope::Project)]

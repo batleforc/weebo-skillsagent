@@ -317,6 +317,50 @@ docs             profile      graphify, grill-me, grilling, nr-check, ponytail, 
 batlehub-design  item         batlehub-design
 ```
 
+### `resolve`
+
+```bash
+wska resolve [--profile <name>…] [--item <name>…] [--repo <git url>…]
+```
+
+For a tool that loads skills itself, such as a pipeline runner that hands a
+step a few skills: prints, as JSON, what the given profiles and items resolve
+to. It reads and writes no target. Nothing is linked, no `wska.toml` or
+`.gitignore` is touched and no installer runs. The only write is fetching a
+selected external into the items repo's cache when it is missing, so every
+`path` exists. `--profile` or `--item` is required.
+
+```json
+[
+  {
+    "name": "grill-me",
+    "kind": "skill",
+    "path": "/home/me/.local/share/wska/weebo-skillsagent/skills/grill-me",
+    "description": "A relentless interview to sharpen a plan or design.",
+    "missing": []
+  },
+  {
+    "name": "diff-review",
+    "kind": "plugin",
+    "path": "/home/me/.local/share/wska/weebo-skillsagent/plugins/diff-review",
+    "description": null,
+    "missing": []
+  }
+]
+```
+
+| Field         | Meaning |
+| ------------- | ------- |
+| `kind`        | `skill`, `agent`, `mcp`, `plugin` (a vendored Claude Code plugin), or `installer` |
+| `path`        | The item's directory, absolute; `null` for an `installer`, whose output lives wherever its command puts it |
+| `description` | A skill's `description` frontmatter, else `null` |
+| `missing`     | Tools [`[requires]`](#requires--external-commands-per-item) names that PATH lacks; advisory, as in `install` |
+
+Items come in name order, with profiles expanded through their includes. The
+items repo is chosen as for every other command (`$WSKA_REPO`, this repo, or
+the default clone), never from a target's `wska.toml`. Pass `--repo` for an
+extra repo.
+
 ### `marketplace`
 
 ```bash
