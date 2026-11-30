@@ -5,7 +5,7 @@ description: House coding practice for Weebo projects (Rust backend + TS fronten
 
 # Weebo good practice
 
-Three axes, each with one source of truth:
+Four axes, each with one source of truth:
 
 | Axis | Source | Applied by |
 | --- | --- | --- |
@@ -17,6 +17,7 @@ Three axes, each with one source of truth:
 ## 1. While writing code
 
 1. **Invoke the `ponytail` skill** if it is not already active: the smallest complete change comes first; every rule below applies to the code that is left.
+   **Follow `weebo-guideline`** for how to work (comments, root cause, gates); this skill only says what the code looks like.
 2. **Read the rule files for the languages you touch**, once per session, only those:
 
    | Touching | Read |
