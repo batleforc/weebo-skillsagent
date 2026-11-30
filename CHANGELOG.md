@@ -2,6 +2,12 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## [v0.21.0](https://github.com/batleforc/weebo-skillsagent/compare/b7e1a55743c1a45761888b01188e0a1da0c7314d..v0.21.0) - 2026-11-30
+#### Features
+- (**wska**) resolve profiles and items to paths, as JSON - ([b7e1a55](https://github.com/batleforc/weebo-skillsagent/commit/b7e1a55743c1a45761888b01188e0a1da0c7314d)) - Max Batleforc, Claude Opus 5.5
+
+- - -
+
 ## [v0.20.1](https://github.com/batleforc/weebo-skillsagent/compare/e4fde8d1673f04c9d465e8b8d3c080472edb45f5..v0.20.1) - 2026-11-29
 #### Bug Fixes
 - (**ci**) build the macOS binary on a supported runner - ([8fbb74e](https://github.com/batleforc/weebo-skillsagent/commit/8fbb74e184aebe4deea1ef7d99bace34893c8018)) - Maxime
