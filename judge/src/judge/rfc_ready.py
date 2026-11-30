@@ -1,6 +1,6 @@
 """rfc-ready: is an RFC ready for sign-off, how far can its claims be trusted,
 and how sure is that verdict. Deterministic checks first; Jev only for what
-needs judgement. The rules are batlehub-rfc's §4 and §7; this mechanises them."""
+needs judgement. The rules are weebo-rfc's §4 and §7; this mechanises them."""
 
 import re
 from pathlib import Path

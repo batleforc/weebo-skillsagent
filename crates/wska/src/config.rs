@@ -25,6 +25,10 @@ pub enum ConfigError {
 pub struct Profiles {
     #[serde(default)]
     pub profiles: BTreeMap<String, Profile>,
+    /// Old item name → the item that replaced it. The old name stays an item
+    /// (a shim skill that calls the new one); selecting it brings the new one.
+    #[serde(default)]
+    pub aliases: BTreeMap<String, String>,
 }
 
 #[derive(Debug, Default, Deserialize)]

@@ -63,7 +63,7 @@ one profile serves both `--scope project` and `--scope user`.
 | ---------- | --------- | ------------------------------------------ |
 | `base`     | —         | `wska`, `graphify`, `rtk`, `ponytail`, `ponytail-plugin`, `grill-me`, `grilling`, `weebo-testing`, `weebo-good-practice`, `weebo-guideline`, `nr-check`, `weebo-hud`, `weebo-dum-e` |
 | `weebo`    | `base`    | `weebo-taskfile-mise`, `weebo-security`, `weebo-deps`, `weebo-containerfile`, `weebo-api-contract`, `weebo-release`, `weebo-cde` |
-| `planning` | `base`    | `bmad`, `batlehub-rfc`, `judge`            |
+| `planning` | `base`    | `bmad`, `weebo-rfc`, `weebo-adr`, `judge` |
 | `design`   | `base`    | `frontend-design`, `theme-factory`, `impeccable`, `batlehub-design` |
 | `frontend` | `design`  | `webapp-testing`                           |
 | `mcp`      | `base`    | `mcp-builder`, `mlab`                      |
@@ -71,6 +71,7 @@ one profile serves both `--scope project` and `--scope user`.
 | `review`   | `base`    | `judge`, `doc-review`, `diff-review`       |
 | `docs`     | `base`    | `weebo-techdoc`                            |
 | `pstack`   | `base`    | `pstack`                                   |
+| `practice` | `base`    | `weebo-commit`, `weebo-mr`, `weebo-ci-watch`, `weebo-mr-review`, `weebo-code-grading`, `weebo-issue`, `weebo-comment-hater`, `weebo-adr` |
 
 `game-design` carries BMGD (bmad's game dev studio module) as its own item,
 `bmad-gds`, because the bmad installer takes `--modules` as the whole install:

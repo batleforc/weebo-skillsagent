@@ -23,9 +23,10 @@ items = ["weebo-taskfile-mise", "weebo-security", "weebo-deps", "weebo-container
 
 [profiles.planning]
 include = ["base"]
-# batlehub-rfc is the house design-document form; bmad plans around it.
-# judge brings rfc-ready, the batlehub-rfc review mechanised.
-items = ["bmad", "batlehub-rfc", "judge"]
+# weebo-rfc is the house design-document form; bmad plans around it.
+# weebo-adr records the decisions once taken. judge brings rfc-ready, the
+# weebo-rfc review mechanised.
+items = ["bmad", "weebo-rfc", "weebo-adr", "judge"]
 
 [profiles.design]
 include = ["base"]
@@ -61,6 +62,15 @@ include = ["base"]
 # pane mod (/diff-review).
 items = ["judge", "doc-review", "diff-review"]
 
+[profiles.practice]
+include = ["base"]
+# The day-to-day development practice, one skill per step: before a commit,
+# opening an MR, watching CI, reviewing, grading. weebo-issue proposes an issue
+# for each new RFC or recorded debt; weebo-comment-hater calls it for excuses.
+# weebo-adr is where comment-hater moves decision records.
+# Forge-neutral: GitHub, GitLab, Forgejo, Bitbucket.
+items = ["weebo-commit", "weebo-mr", "weebo-ci-watch", "weebo-mr-review", "weebo-code-grading", "weebo-issue", "weebo-comment-hater", "weebo-adr"]
+
 [profiles.pstack]
 include = ["base"]
 # The potato stack: one plugin, ~60 skills under /pstack:<name>. Kept out of
@@ -72,3 +82,10 @@ include = ["base"]
 # weebo-techdoc writes docs/techdoc/ for the IDP; pair it with `review` if you
 # want doc-review to check changes are documented.
 items = ["weebo-techdoc"]
+
+# Renamed items: old name = new name. The old name stays an item, a shim skill
+# whose body is "call the Skill tool with <new name>", so a slash command or a
+# .claude/wska.toml that still names it keeps working; selecting the old name
+# links the new one too. Drop the entry and the shim together, a few releases on.
+[aliases]
+batlehub-rfc = "weebo-rfc"

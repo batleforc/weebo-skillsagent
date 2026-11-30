@@ -16,6 +16,12 @@ pub enum ProfileError {
     UnknownSingleItem(String),
     #[error("include cycle: {0}")]
     Cycle(String),
+    #[error("alias `{alias}` = `{target}`: `{missing}` is not an item")]
+    UnknownAlias {
+        alias: String,
+        target: String,
+        missing: String,
+    },
 }
 
 pub fn resolve(
@@ -42,6 +48,29 @@ pub fn resolve(
             return Err(ProfileError::UnknownSingleItem(name.clone()));
         }
         out.insert(name.clone());
+    }
+
+    // A typo in [aliases] would silently break the old name, so check them all.
+    for (alias, target) in &profiles.aliases {
+        if let Some(missing) = [alias, target]
+            .into_iter()
+            .find(|n| !items.contains_key(*n))
+        {
+            return Err(ProfileError::UnknownAlias {
+                alias: alias.clone(),
+                target: target.clone(),
+                missing: missing.clone(),
+            });
+        }
+    }
+    // The old name is a shim that calls the new one: they travel together.
+    let mut pending: Vec<String> = out.iter().cloned().collect();
+    while let Some(name) = pending.pop() {
+        if let Some(target) = profiles.aliases.get(&name) {
+            if out.insert(target.clone()) {
+                pending.push(target.clone());
+            }
+        }
     }
     Ok(out)
 }
@@ -120,6 +149,21 @@ mod tests {
 
     fn set(v: &[&str]) -> BTreeSet<String> {
         v.iter().map(|s| s.to_string()).collect()
+    }
+
+    #[test]
+    fn selecting_an_alias_brings_the_item_it_now_names() {
+        let mut p = profiles(&[("x", &[], &["a"])]);
+        p.aliases.insert("old".into(), "new".into());
+        let all = items(&["a", "old", "new"]);
+        let got = resolve(&p, &[], &["old".into()], &all).unwrap();
+        assert_eq!(got, set(&["old", "new"]));
+        // The new name alone does not drag the old one in.
+        let got = resolve(&p, &[], &["new".into()], &all).unwrap();
+        assert_eq!(got, set(&["new"]));
+
+        let err = resolve(&p, &["x".into()], &[], &items(&["a", "old"])).unwrap_err();
+        assert!(matches!(err, ProfileError::UnknownAlias { missing, .. } if missing == "new"));
     }
 
     #[test]

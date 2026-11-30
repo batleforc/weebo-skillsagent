@@ -46,3 +46,13 @@ graphify-out/cache/
 /.claude/skills/weebo-testing
 /.claude/skills/wska
 # <<< wska links in .claude/
+
+# >>> wska links in .agents/ (rewritten by wska install)
+/.agents/skills/grill-me
+/.agents/skills/grilling
+/.agents/skills/ponytail
+/.agents/skills/weebo-dum-e
+/.agents/skills/weebo-good-practice
+/.agents/skills/weebo-testing
+/.agents/skills/wska
+# <<< wska links in .agents/

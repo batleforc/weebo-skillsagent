@@ -1,6 +1,6 @@
 # Rubric for `judge rfc-ready`. Fixed and versioned on purpose: the same
 # questions, judged the same way, every run. Move a threshold here, not in
-# code. The rules mechanised are batlehub-rfc's §4 (mandatory blocks) and §7
+# code. The rules mechanised are weebo-rfc's §4 (mandatory blocks) and §7
 # (review order).
 version: 1
 

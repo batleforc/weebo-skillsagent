@@ -38,7 +38,7 @@ Tasks in this repo: `task agent:rfc-ready [FILE=…]`, `task agent:doc-review
 
 ## `judge rfc-ready [FILE...] [--root DIR]`
 
-Is an RFC (batlehub-rfc form) ready for sign-off, how far can its claims be
+Is an RFC (weebo-rfc form) ready for sign-off, how far can its claims be
 trusted, and how sure is the verdict. With no file, it judges every
 `docs/rfc/*.md` under `--root` (default: the git root) except those whose
 `Status` starts with `Implemented`, `Rejected` or `Superseded` (bold and

@@ -669,6 +669,22 @@ Unknown profile, unknown item, an include cycle, or a profile named `all` are
 all errors naming the offender. Scope is never recorded here, so one profile
 serves both scopes.
 
+### `[aliases]` — a renamed item keeps its old name
+
+```toml
+[aliases]
+batlehub-rfc = "weebo-rfc"   # old name = new name
+```
+
+To rename a skill without breaking anyone: move it to its new name, and leave
+at the old name a shim skill whose whole body is `Call the Skill tool with
+"<new name>"` (with `disable-model-invocation: true`, so the agent only ever
+picks the new one). Then declare the pair here. Both names are items; selecting
+the old one, from `--item` or from a `.claude/wska.toml` written before the
+rename, links the new one with it, so the shim always finds its target. An
+alias naming something that is not an item is an error. Remove the entry and
+the shim together once nobody records the old name.
+
 ## `vendor.toml`
 
 Four independent tables.

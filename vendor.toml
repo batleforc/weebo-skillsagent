@@ -151,7 +151,7 @@ hashes = { "plugins/diff-review" = "sha256:60855d31cefa99db811fc7ba1bfb28bdb7326
 # references/rust.md in skills/weebo/good-practice is ours, derived from
 # ANSSI-FR/rust-guide at commit 3f9e2e2.
 #
-# skills/batlehub-rfc is ours, derived (not copied) from the same commit's
+# skills/weebo/rfc (weebo-rfc, formerly batlehub-rfc) is ours, derived (not copied) from the same commit's
 # .claude/skills/rfc and docs/internal/0000-rfc-template.md: made portable to
 # any repo, and extended with mandatory security, supply-chain, privacy and
 # operability blocks. Re-read upstream's two files when refreshing the design
@@ -208,6 +208,16 @@ weebo-cde           = ["kubectl", "task"]
 weebo-helm          = ["helm", "helm-docs"]
 weebo-mission       = ["task", "podman"]
 weebo-health        = ["jq", "yq"]
+# The practice skills work on any forge: gh, glab or tea when the forge has a
+# CLI, curl for Bitbucket and as the fallback. Only git is common to all.
+weebo-commit        = ["git", "cog", "task"]
+weebo-mr            = ["git", "gh|glab|tea|curl"]
+weebo-ci-watch      = ["git", "gh|glab|tea|curl"]
+weebo-mr-review     = ["git", "gh|glab|tea|curl"]
+weebo-code-grading  = ["git", "task"]
+weebo-issue         = ["git", "gh|glab|tea|curl"]
+weebo-comment-hater = ["git", "tokei", "jq"]
+weebo-adr           = ["git"]
 wska            = ["wska|cargo"]
 doc-review      = ["claude", "judge"]
 

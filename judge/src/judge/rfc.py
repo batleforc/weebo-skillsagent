@@ -1,4 +1,4 @@
-"""Parse a batlehub-rfc document and run the deterministic checks. Fenced
+"""Parse a weebo-rfc document and run the deterministic checks. Fenced
 code is never a claim: examples are not headings, questions or symbols."""
 
 import re
