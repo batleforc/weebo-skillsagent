@@ -1,6 +1,6 @@
 ---
 name: weebo-guideline
-description: House working rules for any Weebo project, whatever the language — how to behave, where weebo-good-practice says what Rust and TS code must look like. No comment nobody will re-read, fix the root cause and not the symptom, never bend a gate to get green, fail loud, one source of truth, a rule is checked and not remembered, prove it works before saying done. Use at the start of any coding, debugging, refactoring or review task, before writing a comment, when a test, lint or hook fails, when about to add a guard, retry, fallback, default or `allow`, and before handing a change over.
+description: House working rules for any Weebo project, whatever the language — how to behave, where weebo-good-practice says what Rust and TS code must look like. No comment nobody will re-read, fix the root cause and not the symptom, never bend a gate to get green, fail loud, one source of truth, a rule is checked and not remembered, keep the implementation's source (RFC, ADR, issue, debt ledger, todo.md) in step with the code, prove it works before saying done. Use at the start of any coding, debugging, refactoring or review task, when implementing from an RFC, issue, plan or todo list, before writing a comment, when a test, lint or hook fails, when about to add a guard, retry, fallback, default or `allow`, and before handing a change over.
 ---
 
 # Weebo guideline
@@ -83,3 +83,21 @@ A red test, lint, hook, audit or coverage threshold is information.
 - Ask before anything that installs, publishes, deletes or cannot be undone.
 - Keep the session sober: do not re-read what you already read, and hand brainless chores to
   `weebo-dum-e` rather than reasoning about them.
+
+## 7. Keep the implementation's source in step with the code
+
+Implementation work follows something: an RFC, an ADR, an issue and its checklist, the
+`shortcut:` debt ledger, a `todo.md` or plan file. That document is a source of truth too: the
+next person, or the next session, starts from it, not from your memory of this one.
+
+- **Before starting**, find it and read it. Non-trivial work with no written source: say so, and
+  propose one (`weebo-rfc`, `weebo-issue`) rather than working from chat alone.
+- **Update it in the same change as the code**, never "later": tick the steps done, note what was
+  dropped or deferred and why, move the RFC status (Accepted → Implemented), record new debt with
+  its issue (`weebo-issue`), remove the `shortcut:` or `TODO` a change paid off.
+- **When the code departs from the plan, change the plan in the same change**: amend the RFC,
+  supersede the ADR (`weebo-adr`), rewrite the todo. A document that describes code that no longer
+  exists is worse than none.
+- A finished item is checked or removed, not left open; an empty `todo.md` is deleted.
+- **Before saying done**, re-read the source: does it say what the code does now? Name what you
+  updated in the hand-over.
