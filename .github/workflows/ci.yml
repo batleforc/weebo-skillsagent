@@ -20,6 +20,7 @@ jobs:
       - uses: jdx/mise-action@9b200bcecbfd6303e69a4a261b2e09e3757440a7 # v5.2.0
         with:
           install_args: task rust uv cargo-binstall tokei jq
+      - run: rustup component add rustfmt clippy
       - run: task lint
       - run: task skills:test
       - run: task agent:test
