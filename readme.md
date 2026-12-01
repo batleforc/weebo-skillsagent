@@ -61,17 +61,20 @@ one profile serves both `--scope project` and `--scope user`.
 
 | Profile    | Includes  | Adds                                       |
 | ---------- | --------- | ------------------------------------------ |
-| `base`     | —         | `wska`, `graphify`, `rtk`, `ponytail`, `ponytail-plugin`, `grill-me`, `grilling`, `weebo-testing`, `weebo-good-practice`, `weebo-guideline`, `nr-check`, `weebo-hud`, `weebo-dum-e` |
-| `weebo`    | `base`    | `weebo-taskfile-mise`, `weebo-security`, `weebo-deps`, `weebo-containerfile`, `weebo-api-contract`, `weebo-release`, `weebo-cde` |
-| `planning` | `base`    | `bmad`, `weebo-rfc`, `weebo-adr`, `judge` |
+| `base`     | —         | `wska`, `weebo-guideline`, `ponytail`, `ponytail-plugin`, `grill-me`, `grilling`, `weebo-dum-e`, `graphify`, `rtk`, `weebo-hud` |
+| `practice` | `base`    | `weebo-commit`, `weebo-mr`, `weebo-ci-watch`, `weebo-mr-review`, `weebo-code-grading`, `weebo-issue`, `weebo-comment-hater`, `weebo-adr` |
+| `review`   | `practice` | `judge`, `doc-review`, `diff-review`      |
+| `weebo`    | `practice` | `weebo-good-practice`, `weebo-testing`, `nr-check`, `weebo-taskfile-mise`, `weebo-security`, `weebo-deps`, `weebo-containerfile`, `weebo-api-contract`, `weebo-release`, `weebo-cde` |
+| `planning` | `practice` | `bmad`, `weebo-rfc`, `judge`              |
+| `fleet`    | `practice` | `weebo-health`, `weebo-mission`           |
 | `design`   | `base`    | `frontend-design`, `theme-factory`, `impeccable`, `batlehub-design` |
 | `frontend` | `design`  | `webapp-testing`                           |
-| `mcp`      | `base`    | `mcp-builder`, `mlab`                      |
 | `game-design` | `frontend` | `bmad-gds`, `blender-image-to-3d`, `3dviz-pro-max` |
-| `review`   | `base`    | `judge`, `doc-review`, `diff-review`       |
+| `mcp`      | `base`    | `mcp-builder`, `mlab`                      |
 | `docs`     | `base`    | `weebo-techdoc`                            |
 | `pstack`   | `base`    | `pstack`                                   |
-| `practice` | `base`    | `weebo-commit`, `weebo-mr`, `weebo-ci-watch`, `weebo-mr-review`, `weebo-code-grading`, `weebo-issue`, `weebo-comment-hater`, `weebo-adr` |
+
+Which to pick: [Choosing profiles](docs/content/docs/profiles.md).
 
 `game-design` carries BMGD (bmad's game dev studio module) as its own item,
 `bmad-gds`, because the bmad installer takes `--modules` as the whole install:
@@ -84,8 +87,10 @@ Its two 3D voices are deliberate, the way `design` carries three UI ones:
 catalog and kit templates — drop it from the profile if your project has no use
 for it.
 
-`base` carries the four things every project gets: the graph (`graphify`), the
-output filter (`rtk`), lazy-dev mode (`ponytail`) and the grilling interview.
+`base` carries what every project gets, whatever its language: the working
+rules (`weebo-guideline`), the graph (`graphify`), the output filter (`rtk`),
+lazy-dev mode (`ponytail`) and the grilling interview. The Rust + TS rules
+(`weebo-good-practice`, `weebo-testing`, `nr-check`) are in `weebo`.
 `grill-me` is a three-line shim whose body is "call the Skill tool with
 grilling", so the pair travels together. Ponytail's five companion skills are
 vendored but not in `base` — add the one you want to a profile.
