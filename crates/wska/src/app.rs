@@ -50,8 +50,7 @@ fn registry(
     extra: &[String],
     env: &dyn Fn(&str) -> Option<String>,
 ) -> Result<Registry, AppError> {
-    // Canonicalize once, up front: item paths and the ownership comparison
-    // base must share a prefix or nothing ever classifies as already-correct.
+    // ADR-0002: ownership is compared on canonical paths
     let primary = target::repo_root(repo_root)?;
     let mut roots = vec![primary.clone()];
     for url in extra {
@@ -219,9 +218,7 @@ fn apply_selection(
         }
         return Err(AppError::Refused(e.to_string()));
     }
-    // Advisory, never blocking: a skill whose tool is absent is still
-    // readable, and the tool may be installed later. Computed here rather
-    // than inside plan::build so the planner needs no PATH resolver.
+    // ADR-0003: missing tools and .gitignore failures warn, never block
     let path_var = env("PATH").unwrap_or_default();
     let has = |tool: &str| crate::doctor::resolves_in(&path_var, tool);
     let mut warnings = Vec::new();
@@ -242,8 +239,7 @@ fn apply_selection(
     applied.warnings = warnings;
     if !dry_run {
         selection.save(&target_dir)?;
-        // Advisory like the tool warnings: the links are in place already, and
-        // a .gitignore wska cannot update must not report the install failed.
+        // ADR-0003: missing tools and .gitignore failures warn, never block
         if scope == Scope::Project {
             let root = target::repo_root(cwd)?;
             let dir = target::project_dir(agent);
@@ -763,8 +759,7 @@ pub fn sync(
     check: bool,
 ) -> Result<Vec<crate::sync::Outcome>, AppError> {
     let vendor = config::load_vendor(&repo_root.join("vendor.toml"))?;
-    // A name that matches nothing would otherwise sync nothing and report
-    // Clean, so a typo reads as "everything is up to date".
+    // ADR-0005: an unknown name in configuration is an error
     for name in sources {
         if !vendor.sources.contains_key(name) && !vendor.external.contains_key(name) {
             return Err(crate::sync::SyncError::UnknownSource(name.clone()).into());

@@ -1,6 +1,6 @@
 use super::*;
 use crate::hud::metrics::{Disk, Mem, Metrics};
-use chrono::{TimeZone, Utc};
+use jiff::{civil::date, tz::TimeZone};
 use serde_json::json;
 
 fn texts(s: &[Segment]) -> Vec<String> {
@@ -185,10 +185,16 @@ fn options_hide_segments_and_reset() {
 
 #[test]
 fn reset_format_local_and_french() {
-    let d = Utc.with_ymd_and_hms(2026, 10, 24, 9, 5, 0).unwrap(); // a Saturday
+    let d = date(2026, 10, 24)
+        .at(9, 5, 0, 0)
+        .to_zoned_datetime(TimeZone::UTC)
+        .unwrap(); // a Saturday
     assert_eq!(format_at(&d, false), "09:05");
     assert_eq!(format_at(&d, true), "sam 09:05");
-    let s = Utc.with_ymd_and_hms(2026, 10, 25, 23, 0, 0).unwrap();
+    let s = date(2026, 10, 25)
+        .at(23, 0, 0, 0)
+        .to_zoned_datetime(TimeZone::UTC)
+        .unwrap();
     assert_eq!(format_at(&s, true), "dim 23:00");
 }
 

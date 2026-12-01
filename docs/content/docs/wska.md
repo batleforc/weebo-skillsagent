@@ -66,7 +66,8 @@ Items come in two flavours:
 
 **Profile** — a named set of items in `profiles.toml`, optionally including
 other profiles. `all` is reserved and expands to every item in the repo;
-declaring a profile named `all` is an error.
+declaring a profile named `all` is an error. [Choosing profiles](./profiles.md) says which to
+pick.
 
 **Scope** — which target to write into. `project` resolves to the `.claude/` of
 the git root containing the working directory (falling back to the working

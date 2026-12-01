@@ -20,7 +20,7 @@ fn create_tmp(tmp: &Path, perms: Option<&std::fs::Permissions>) -> std::io::Resu
         .open(tmp)
 }
 
-/// shortcut: no creation-time mode off unix; the permissions are copied after the write.
+/// shortcut: #9
 #[cfg(not(unix))]
 fn create_tmp(tmp: &Path, _perms: Option<&std::fs::Permissions>) -> std::io::Result<std::fs::File> {
     std::fs::OpenOptions::new()

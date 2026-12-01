@@ -2,31 +2,46 @@
 # here, so one profile serves both `--scope project` and `--scope user`.
 
 [profiles.base]
-# wska teaches agents to install skills through wska instead of by hand.
+# Every project, any language: how to install skills (wska), how to work
+# (weebo-guideline, ponytail), and the session tooling. Language rules live in
+# `weebo`. See docs/content/docs/profiles.md to pick profiles.
 # grilling travels with grill-me: the latter is a three-line shim whose body is
 # "call the Skill tool with grilling". ponytail-plugin keeps upstream's
 # session-start hook that arms ponytail mode; the vendored skill alone does not.
-# weebo-testing is the house test practice; every Weebo project has tests.
-# weebo-good-practice is the house coding rules; it calls ponytail and the
-# nr-check agents (skill-nr's eco-check, accessibilite-check), so they travel together.
-# weebo-guideline is the language-agnostic working rules (comments, root cause, gates)
-# that weebo-good-practice opens with.
 # weebo-hud is user-scope only: a project-scope install skips it (see vendor.toml).
 # weebo-dum-e hands brainless one-shot chores to a cheap haiku subagent.
-items = ["wska", "graphify", "rtk", "ponytail", "ponytail-plugin", "grill-me", "grilling", "weebo-testing", "weebo-good-practice", "weebo-guideline", "nr-check", "weebo-hud", "weebo-dum-e"]
+items = ["wska", "weebo-guideline", "ponytail", "ponytail-plugin", "grill-me", "grilling", "weebo-dum-e", "graphify", "rtk", "weebo-hud"]
+
+[profiles.practice]
+include = ["base"]
+# The day-to-day development practice, one skill per step: before a commit,
+# opening an MR, watching CI, reviewing, grading. weebo-issue proposes an issue
+# for each new RFC or recorded debt; weebo-comment-hater calls it for excuses.
+# weebo-adr is where comment-hater moves decision records.
+# Forge-neutral: GitHub, GitLab, Forgejo, Bitbucket.
+items = ["weebo-commit", "weebo-mr", "weebo-ci-watch", "weebo-mr-review", "weebo-code-grading", "weebo-issue", "weebo-comment-hater", "weebo-adr"]
+
+[profiles.review]
+include = ["practice"]
+# The mechanised reviewers weebo-mr-review calls: judge is the CLI, doc-review
+# the agent `judge doc-review` runs, diff-review the review pane mod.
+items = ["judge", "doc-review", "diff-review"]
 
 [profiles.weebo]
-include = ["base"]
-# The house practices, each modelled on batlehub (weebo-testing is in base).
+include = ["practice"]
+# The house Rust + TS stack, each practice modelled on batlehub.
+# weebo-good-practice calls ponytail and the nr-check agents (skill-nr's
+# eco-check, accessibilite-check), so they travel together.
 # weebo-helm stays out: add it with ITEM= when the project ships a chart.
-items = ["weebo-taskfile-mise", "weebo-security", "weebo-deps", "weebo-containerfile", "weebo-api-contract", "weebo-release", "weebo-cde"]
+items = ["weebo-good-practice", "weebo-testing", "nr-check", "weebo-taskfile-mise", "weebo-security", "weebo-deps", "weebo-containerfile", "weebo-api-contract", "weebo-release", "weebo-cde"]
 
 [profiles.planning]
-include = ["base"]
+include = ["practice"]
 # weebo-rfc is the house design-document form; bmad plans around it.
-# weebo-adr records the decisions once taken. judge brings rfc-ready, the
-# weebo-rfc review mechanised.
-items = ["bmad", "weebo-rfc", "weebo-adr", "judge"]
+# practice brings weebo-adr, which records the decisions once taken, and
+# weebo-issue, which tracks each RFC. judge brings rfc-ready, the weebo-rfc
+# review mechanised.
+items = ["bmad", "weebo-rfc", "judge"]
 
 [profiles.design]
 include = ["base"]
@@ -55,22 +70,6 @@ include = ["frontend"]
 # and Three.js work. Drop whichever one your project does not need.
 items = ["bmad-gds", "blender-image-to-3d", "3dviz-pro-max"]
 
-[profiles.review]
-include = ["base"]
-# judge is the CLI; doc-review the agent `judge doc-review` runs. rfc-ready
-# needs no agent, so planning carries judge alone. diff-review is the review
-# pane mod (/diff-review).
-items = ["judge", "doc-review", "diff-review"]
-
-[profiles.practice]
-include = ["base"]
-# The day-to-day development practice, one skill per step: before a commit,
-# opening an MR, watching CI, reviewing, grading. weebo-issue proposes an issue
-# for each new RFC or recorded debt; weebo-comment-hater calls it for excuses.
-# weebo-adr is where comment-hater moves decision records.
-# Forge-neutral: GitHub, GitLab, Forgejo, Bitbucket.
-items = ["weebo-commit", "weebo-mr", "weebo-ci-watch", "weebo-mr-review", "weebo-code-grading", "weebo-issue", "weebo-comment-hater", "weebo-adr"]
-
 [profiles.pstack]
 include = ["base"]
 # The potato stack: one plugin, ~60 skills under /pstack:<name>. Kept out of
@@ -82,6 +81,12 @@ include = ["base"]
 # weebo-techdoc writes docs/techdoc/ for the IDP; pair it with `review` if you
 # want doc-review to check changes are documented.
 items = ["weebo-techdoc"]
+
+[profiles.fleet]
+include = ["practice"]
+# Weebo-agent fleet maintenance (RFC 0001 of batleforc/weebo-update): writing
+# missions and acting on the health scorecard.
+items = ["weebo-health", "weebo-mission"]
 
 # Renamed items: old name = new name. The old name stays an item, a shim skill
 # whose body is "call the Skill tool with <new name>", so a slash command or a

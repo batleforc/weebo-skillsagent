@@ -24,8 +24,7 @@ class Judge(Protocol):
     def ask(self, state, questions: dict[str, ts.Question]) -> dict[str, ts.Answer]: ...
 
 
-# Rate limits, 5xx (529 included) and network failures are the SDK's to retry;
-# once it gives up, "could not judge" is the honest answer.
+# ADR-0006: judge never reports a failure it did not judge
 _TRANSIENT = (
     ts.TypeSafeRateLimitError,
     ts.TypeSafeInternalServerError,

@@ -89,7 +89,6 @@ mod tests {
         fs::create_dir_all(&outside).unwrap();
         symlink(&outside, target.join("skills/alien")).unwrap();
         fs::create_dir(target.join("skills/handmade")).unwrap();
-        // Points at a different item in this repo, not the expected one.
         symlink(repo.join("skills/other"), target.join("skills/mismatched")).unwrap();
 
         let mut items: BTreeMap<String, Item> =

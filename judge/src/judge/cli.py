@@ -67,7 +67,7 @@ def main(argv=None) -> int:
             rep = doc_review.run(root, args.base, args.whole, args.budget, backend)
         else:
             rep = filter_.run(filter_.parse_findings(_read_json(args.infile)), root, backend)
-        # Rendered inside the try: a bug in formatting is exit 2 too, never a verdict.
+        # ADR-0006: judge never reports a failure it did not judge
         out = (
             json.dumps(rep, indent=2, ensure_ascii=False) if args.format == "json" else to_text(rep)
         )

@@ -107,6 +107,10 @@ checksum = "sha256:680859dbb4d881a9c72d4d9a8f510825450849af8567deacd7302c0112441
 url = "https://github.com/go-task/task/releases/download/v3.54.0/task_linux_amd64.tar.gz"
 url_api = "https://api.github.com/repos/go-task/task/releases/assets/604090073"
 
+[[tools.tokei]]
+version = "15.0.0"
+backend = "cargo:tokei"
+
 [[tools.uv]]
 version = "0.13.10"
 backend = "aqua:astral-sh/uv"

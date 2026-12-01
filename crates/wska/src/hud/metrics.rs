@@ -224,7 +224,7 @@ fn read_cpu(state: &Path, now_ms: u128) -> Option<f64> {
 
 /// stdout of `cmd` (whatever its exit status), or None when it fails to start or outlives `limit`
 /// (then killed, with one non-blocking reap attempt; init collects it if that misses).
-/// shortcut: stdout is read after exit, so output past the pipe buffer (64 KiB) times out; fine for df.
+/// shortcut: #8
 fn run_with_deadline(mut cmd: Command, limit: Duration) -> Option<String> {
     let mut child = cmd
         .stdin(Stdio::null())

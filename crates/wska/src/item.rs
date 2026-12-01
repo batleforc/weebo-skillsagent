@@ -146,8 +146,7 @@ pub fn scan(repo_root: &Path, vendor: &Vendor) -> Result<BTreeMap<String, Item>,
         )?;
     }
 
-    // A [requires] key that names nothing would silently disable that item's
-    // health check, so a typo must fail loudly rather than report Ok.
+    // ADR-0005: an unknown name in configuration is an error
     for name in vendor.requires.keys() {
         if !out.contains_key(name) {
             return Err(ScanError::UnknownRequirement { name: name.clone() });
@@ -258,7 +257,6 @@ pub fn plugins(repo_root: &Path) -> Result<Vec<(String, String)>, ScanError> {
     Ok(found)
 }
 
-/// The repo's marketplace file, which serves its plugins to Claude Code.
 pub fn marketplace_path(repo_root: &Path) -> PathBuf {
     repo_root.join(".claude-plugin/marketplace.json")
 }
@@ -272,7 +270,6 @@ fn marketplace_name(repo_root: &Path) -> Result<String, ScanError> {
         .ok_or(ScanError::Marketplace { path })
 }
 
-/// Where an external skill's repo is cloned.
 pub fn external_dir(repo_root: &Path, name: &str) -> PathBuf {
     repo_root.join(".task/wska-cache/external").join(name)
 }

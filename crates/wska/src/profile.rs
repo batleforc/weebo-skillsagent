@@ -50,7 +50,7 @@ pub fn resolve(
         out.insert(name.clone());
     }
 
-    // A typo in [aliases] would silently break the old name, so check them all.
+    // ADR-0005: an unknown name in configuration is an error
     for (alias, target) in &profiles.aliases {
         if let Some(missing) = [alias, target]
             .into_iter()
@@ -158,7 +158,6 @@ mod tests {
         let all = items(&["a", "old", "new"]);
         let got = resolve(&p, &[], &["old".into()], &all).unwrap();
         assert_eq!(got, set(&["old", "new"]));
-        // The new name alone does not drag the old one in.
         let got = resolve(&p, &[], &["new".into()], &all).unwrap();
         assert_eq!(got, set(&["new"]));
 
@@ -244,13 +243,12 @@ mod tests {
         assert!(matches!(err, ProfileError::UnknownSingleItem(n) if n == "ghost"));
     }
 
-    // Review Focus 4
     #[test]
     fn rejects_a_user_defined_profile_named_all() {
         let p = profiles(&[("all", &[], &["a"])]);
         let err = resolve(&p, &["all".into()], &[], &items(&["a", "b"])).unwrap_err();
         match err {
-            ProfileError::ReservedName => {} // expected
+            ProfileError::ReservedName => {}
             other => panic!("expected ReservedName, got {other:?}"),
         }
     }
