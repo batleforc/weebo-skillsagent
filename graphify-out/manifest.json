@@ -18,9 +18,9 @@
     "semantic_hash": ""
   },
   "Cargo.toml": {
-    "mtime": 1796052302.613951,
-    "seen": 1796133058.1371722,
-    "ast_hash": "dafaed81839e741b3e91702687e294e0",
+    "mtime": 1796136375.822432,
+    "seen": 1796136516.364035,
+    "ast_hash": "92a4faf890e5f8b029f1ea25428a6dcc",
     "semantic_hash": ""
   },
   "_bmad/scripts/config_utils.py": {
@@ -54,9 +54,9 @@
     "semantic_hash": ""
   },
   "crates/wska/Cargo.toml": {
-    "mtime": 1796052302.613951,
-    "seen": 1796133058.1372094,
-    "ast_hash": "d7afac515cffab8e508b842e631c7671",
+    "mtime": 1796136352.001769,
+    "seen": 1796136516.364346,
+    "ast_hash": "d06cfebe1f49192d653d3eca03ac90cd",
     "semantic_hash": ""
   },
   "crates/wska/src/app.rs": {
@@ -5052,9 +5052,9 @@
     "semantic_hash": ""
   },
   "readme.md": {
-    "mtime": 1796130975.361446,
-    "seen": 1796133058.1401906,
-    "ast_hash": "e6da860c2476424a4f49cf8aab0d0827",
+    "mtime": 1796134730.4354477,
+    "seen": 1796136516.4188554,
+    "ast_hash": "73eef739e0d6dce47d5272a4921d29b2",
     "semantic_hash": ""
   },
   "skills/3dviz-pro-max/SKILL.md": {
@@ -6006,9 +6006,9 @@
     "semantic_hash": ""
   },
   "docs/content/docs/meta.json": {
-    "mtime": 1796052302.615951,
-    "seen": 1796133058.1373086,
-    "ast_hash": "11e240724a9ee45f64c1bf0815831be8",
+    "mtime": 1796134719.707485,
+    "seen": 1796136516.365347,
+    "ast_hash": "8ee3c841d8a2821003d25afa76c19ec7",
     "semantic_hash": ""
   },
   "docs/eslint.config.mjs": {
@@ -6024,9 +6024,9 @@
     "semantic_hash": ""
   },
   "docs/package.json": {
-    "mtime": 1792497423.889279,
-    "seen": 1796133058.1373181,
-    "ast_hash": "320e7ea017225fb42d901f887adc4979",
+    "mtime": 1796135223.9019637,
+    "seen": 1796136516.3654106,
+    "ast_hash": "390872bec28737a2011c7b89f1b6b83c",
     "semantic_hash": ""
   },
   "docs/postcss.config.mjs": {
@@ -6198,9 +6198,9 @@
     "semantic_hash": ""
   },
   "docs/content/docs/wska.md": {
-    "mtime": 1796130975.3474464,
-    "seen": 1796133058.139875,
-    "ast_hash": "261c08a2a64def43740dface0c6fd490",
+    "mtime": 1796134719.707785,
+    "seen": 1796136516.4116085,
+    "ast_hash": "786fe8d009587e9c4c3ebd0f10a1c6f1",
     "semantic_hash": ""
   },
   ".github/workflows/vendor-sync.yml": {
@@ -6318,15 +6318,15 @@
     "semantic_hash": ""
   },
   "crates/wska/src/hud/render.rs": {
-    "mtime": 1794220187.4596453,
-    "seen": 1796133058.1372614,
-    "ast_hash": "0f2ff6019b963ce6d4a0f47636da82ba",
+    "mtime": 1796136403.0182536,
+    "seen": 1796136516.3648546,
+    "ast_hash": "fbfebc2d0d206e09a7f28f542afa0603",
     "semantic_hash": ""
   },
   "crates/wska/src/hud/render/tests.rs": {
-    "mtime": 1794220187.4596453,
-    "seen": 1796133058.1372647,
-    "ast_hash": "2557c376e0ca1ef5f79972240afa179c",
+    "mtime": 1796136403.0185368,
+    "seen": 1796136516.3648562,
+    "ast_hash": "20e1a358ca66a310c91f9259ef3f3aa4",
     "semantic_hash": ""
   },
   "crates/wska/src/hud/install.rs": {
@@ -6702,9 +6702,9 @@
     "semantic_hash": ""
   },
   "skills/weebo/techdoc/tests/fixtures/sample/api/Cargo.toml": {
-    "mtime": 1796052302.7081714,
-    "seen": 1796133058.1397636,
-    "ast_hash": "49c2c1658438e2cdc3057532d594819c",
+    "mtime": 1796136352.02205,
+    "seen": 1796136516.4094498,
+    "ast_hash": "03225d463c46062311649a951a34bc7f",
     "semantic_hash": ""
   },
   "skills/weebo/techdoc/tests/fixtures/sample/api/src/main.rs": {
@@ -7854,9 +7854,9 @@
     "semantic_hash": ""
   },
   "docs/content/docs/catalog.md": {
-    "mtime": 1796130975.3474464,
-    "seen": 1796133058.1398463,
-    "ast_hash": "28f8080fb62dc9fc622154a2a64f9ec1",
+    "mtime": 1796134759.3738933,
+    "seen": 1796136516.411079,
+    "ast_hash": "667526fae6e68c84c85bea78d4375b0e",
     "semantic_hash": ""
   },
   "plugins/pstack/README.md": {
@@ -9690,9 +9690,9 @@
     "semantic_hash": ""
   },
   "skills/weebo/guideline/SKILL.md": {
-    "mtime": 1796052490.844357,
-    "seen": 1796133058.140525,
-    "ast_hash": "1bfb2b95a09fccf4f4adddf3da5b16f5",
+    "mtime": 1796134745.5191028,
+    "seen": 1796136516.4258919,
+    "ast_hash": "6656a11c87848175467cd9a87637cb4b",
     "semantic_hash": ""
   },
   "docs/adr/0006-judge-never-reports-a-failure-it-did-not-judge.md": {
@@ -9713,10 +9713,16 @@
     "ast_hash": "b870d311557cf114310a91fcae72a0aa",
     "semantic_hash": ""
   },
+  "docs/content/docs/profiles.md": {
+    "mtime": 1796134714.9775646,
+    "seen": 1796136516.4111967,
+    "ast_hash": "ca8370d73a905c966c2ecedadd19a53f",
+    "semantic_hash": ""
+  },
   "docs/package-lock.json": {
-    "mtime": 1792497547.2225285,
-    "seen": 1796133058.1406267,
-    "ast_hash": "eba396dbd44bb8166c719c5b27da3a43",
+    "mtime": 1796135282.7713637,
+    "seen": 1796136516.427902,
+    "ast_hash": "479c6f7f5b86cdb5591b3f17f222f7f9",
     "semantic_hash": ""
   }
 }

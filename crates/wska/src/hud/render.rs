@@ -1,7 +1,7 @@
 //! Segments and their powerline ANSI rendering (palette and glyphs of the old statusline.sh).
 
 use super::metrics::Metrics;
-use chrono::{DateTime, Datelike, Local, TimeZone, Timelike};
+use jiff::{tz::TimeZone, Timestamp, ZonedDateTime};
 use serde_json::Value;
 
 const OK: u8 = 34;
@@ -110,10 +110,10 @@ fn r0(x: f64) -> String {
     format!("{:.0}", (x + 0.5).floor())
 }
 
-pub fn format_at<Tz: TimeZone>(d: &DateTime<Tz>, with_day: bool) -> String {
+pub fn format_at(d: &ZonedDateTime, with_day: bool) -> String {
     let hm = format!("{:02}:{:02}", d.hour(), d.minute());
     let day = DAYS
-        .get(usize::try_from(d.weekday().num_days_from_sunday()).unwrap_or(0))
+        .get(usize::try_from(d.weekday().to_sunday_zero_offset()).unwrap_or(0))
         .copied()
         .unwrap_or("");
     if with_day {
@@ -129,13 +129,15 @@ fn epoch_secs(v: &Value) -> Option<i64> {
         return Some(i);
     }
     let f = v.as_f64()?.trunc();
-    // 1e15 s is far past chrono's range and well inside i64, so the cast below cannot truncate.
+    // 1e15 s is far past jiff's range and well inside i64, so the cast below cannot truncate.
     #[expect(clippy::cast_possible_truncation, reason = "range-checked just above")]
     (f.is_finite() && f.abs() < 1e15).then_some(f as i64)
 }
 
 fn format_reset(epoch: i64, with_day: bool) -> Option<String> {
-    let d = DateTime::from_timestamp(epoch, 0)?.with_timezone(&Local);
+    let d = Timestamp::from_second(epoch)
+        .ok()?
+        .to_zoned_datetime(TimeZone::system());
     Some(format_at(&d, with_day))
 }
 

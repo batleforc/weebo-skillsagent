@@ -1,0 +1,17 @@
+[[ignore]]
+fingerprint = "0135327acbafebb8aecf831ab71322e595c09441"
+rule = "VULN-SECRET"
+at = "plugins/ponytail-plugin/benchmarks/agentic/tasks.py:220"
+reason = "Test fixture: the HMAC key the benchmark signs a token with to check the candidate rejects tampering; not a credential. Vendored from upstream ponytail."
+
+[[ignore]]
+fingerprint = "6bd91f9589a59d736e0e98b18e7551d900e99119"
+rule = "VULN-REDOS"
+at = "plugins/ponytail-plugin/benchmarks/agentic/judge.py:93"
+reason = "Benchmark-only script; input is the Anthropic API reply to our own judge prompt, quadratic worst case on a few KB. Vendored from upstream ponytail, an edit would be lost on resync."
+
+[[ignore]]
+fingerprint = "56e354c80a04700537900b13fb686c0c9588876c"
+rule = "VULN-EVAL-API"
+at = "plugins/ponytail-plugin/hooks/ponytail-subagent.js:74"
+reason = "Constant code string 're.test(s)'; vm.runInNewContext is used only for its timeout, to bound a user-configured regex (the ReDoS guard itself). Vendored from upstream ponytail."
