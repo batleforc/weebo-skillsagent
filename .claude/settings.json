@@ -38,10 +38,8 @@
   "enabledPlugins": {
     "monofolio-design@weebo": true,
     "batlehub@weebo": true,
-    "ponytail@ponytail": true,
     "impeccable@impeccable": true,
-    "superpowers@claude-plugins-official": true,
-    "diff-review@codemate-mods": true
+    "superpowers@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
     "weebo": {
