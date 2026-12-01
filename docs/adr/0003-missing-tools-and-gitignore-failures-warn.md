@@ -1,10 +1,8 @@
 # ADR-0003: Missing tools and .gitignore failures warn, never block an install
 
-- Status: Accepted
 - Date: 2026-10-15
 - Deciders: Max Batleforc
-- Supersedes: —
-- Superseded by: —
+- Replaces: —
 - Related: commits bbeb7d4 (`feat(wska): add doctor to check whether each skill can work`), 0b3f6e1 (`feat(wska): keep linked items out of the project's git`)
 
 ## Context

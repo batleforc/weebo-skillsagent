@@ -1,10 +1,8 @@
 # ADR-0002: Link ownership is compared on canonical paths
 
-- Status: Accepted
 - Date: 2026-10-20
 - Deciders: Max Batleforc
-- Supersedes: —
-- Superseded by: —
+- Replaces: —
 - Related: commits 9ee97d5 (`feat(wska): resolve install targets for project and user scope`), 200012e (`feat: further improve handling of gemini`)
 
 ## Context

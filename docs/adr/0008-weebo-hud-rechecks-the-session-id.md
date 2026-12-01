@@ -1,10 +1,8 @@
 # ADR-0008: weebo-hud re-checks the session id on every save and render
 
-- Status: Accepted
 - Date: 2026-10-24
 - Deciders: Max Batleforc
-- Supersedes: —
-- Superseded by: —
+- Replaces: —
 - Related: commit b1c9137 (`feat(weebo-hud): wska status line and the weebo-hud resume pane`)
 
 ## Context

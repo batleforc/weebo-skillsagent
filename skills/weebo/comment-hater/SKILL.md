@@ -4,7 +4,9 @@ description: >
   Go through every code comment of a codebase or a section of it, sort each
   into tautology, stale, excuse, decision record or contract, then act: delete
   tautologies and stale comments, delete excuses and file an issue for the
-  hack behind them, move decision records into ADRs and leave a link. Sets up
+  hack behind them, reshape the code so it needs no "why" when it can, move
+  the decision records left into ADRs and leave a link, and catch ADR links
+  that drifted from the code. Sets up
   a ratchet lint so the comment count can only go down, and estimates how many
   lines deleting all comments would shed. Repeatable: each run takes a batch
   and lowers the ratchet. Use for /weebo-comment-hater, "delete the comments",
@@ -49,8 +51,9 @@ Read the code around each comment, not the comment alone.
 | --- | --- | --- |
 | **Tautology** | it says what the next line visibly does (`// increment i`, `/** Gets the name. */` on `getName`) | delete |
 | **Stale** | it names code, behaviour, a ticket or a person that is no longer there, or contradicts the code; commented-out code | delete |
+| **Drifted link** | an `ADR-NNNN` reference whose file is gone, or whose code no longer follows the ADR | new ADR, see step 3 |
 | **Excuse** | it admits the code is a hack and lets it stay: `TODO`, `FIXME`, `HACK`, `XXX`, "temporary", "for now", "should be", "not ideal", "workaround" | delete, and file an issue for the hack |
-| **Decision record** | it explains a non-obvious choice a reader would otherwise undo: why this algorithm, this order, this limit, this dependency | move to an ADR, replace with a link |
+| **Decision record** | it explains a non-obvious choice a reader would otherwise undo: why this algorithm, this order, this limit, this dependency | reshape the code if that says it; otherwise move to an ADR, replace with a link |
 | **Contract** | a tool or a consumer reads it | **keep** |
 
 Contracts, never deleted by this skill:
@@ -72,6 +75,10 @@ the item documented only if the published doc needs it.
 Unsure between tautology and decision record: ask what a reader loses without
 it. Nothing → tautology. A reason → decision record.
 
+The code is the reference for what the application does; a comment or an ADR
+only ever adds why. A comment that describes what the code does is a
+tautology even when it is long.
+
 ## 3. Act
 
 Work in batches a reviewer can read: one directory or module per MR, about
@@ -85,11 +92,25 @@ holds the ground between runs.
   issue exists. Where the project keeps a `shortcut:` debt ledger (ponytail),
   keep the marker and reduce it to the reference: `shortcut: #123`. If the
   user skips the issue, leave that comment in place and list it in the report.
-- **Decision record**: write the ADR with `weebo-adr` (without it:
+- **Decision record**: first ask whether the code can say it. A surprise in
+  our own code (an order that matters, a value that must not change, a call
+  that must come first) is usually fixed by a name, a type, an extraction or
+  a test that fails when it is undone: do that, and delete the comment. Only
+  what the code cannot express gets an ADR: a constraint from a dependency,
+  platform or protocol we do not control, a trade-off, a rejected
+  alternative. Write it with `weebo-adr` (without it:
   `docs/adr/NNNN-<kebab-title>.md` with Context, Decision, Alternatives,
   Consequences), dated from the commit the comment came from (`git blame`).
   Several comments about one decision make one ADR. Replace the comment with
-  a single line: `ADR-NNNN: <title>`.
+  a single line: `ADR-NNNN: <title>`. A reshape too large for this batch is
+  an excuse: file the issue, keep the comment until it lands.
+- **Drifted link**: never edit the ADR to match the code, and never bring
+  back the code to match without asking. Ask the user which one is right. If
+  the code is, write a new ADR that replaces the old one (`weebo-adr` §4: the
+  old approach becomes an alternative, the old file is deleted, every
+  reference moves to the new number). If the ADR is, the code is a bug: file
+  it with `weebo-issue`. A reference to a deleted ADR with nothing in force
+  behind it is stale: delete it.
 
 Then run the project's checks (`task lint`, `task test`): deleting a
 directive by mistake shows up here. Regenerate API docs if doc comments moved.
@@ -139,7 +160,8 @@ and so into the pre-commit hook and CI:
 ## 5. Report
 
 - Counts per category, and what was done with each.
-- Issues created (links), ADRs written (paths).
+- Issues created (links), ADRs written, replaced or deleted (paths), code
+  reshaped instead of documented.
 - Comments left in place and why (skipped issues, unsure cases).
 - The estimate from step 1: lines shed by this run, lines still to shed in
   the scope and in the whole repository.

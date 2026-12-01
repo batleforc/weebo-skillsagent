@@ -96,7 +96,7 @@ next person, or the next session, starts from it, not from your memory of this o
   dropped or deferred and why, move the RFC status (Accepted → Implemented), record new debt with
   its issue (`weebo-issue`), remove the `shortcut:` or `TODO` a change paid off.
 - **When the code departs from the plan, change the plan in the same change**: amend the RFC,
-  supersede the ADR (`weebo-adr`), rewrite the todo. A document that describes code that no longer
+  replace the ADR with a new one and delete the old (`weebo-adr`), rewrite the todo. A document that describes code that no longer
   exists is worse than none.
 - A finished item is checked or removed, not left open; an empty `todo.md` is deleted.
 - **Before saying done**, re-read the source: does it say what the code does now? Name what you

@@ -1,10 +1,8 @@
 # ADR-0006: judge never reports a failure it did not judge
 
-- Status: Accepted
 - Date: 2026-10-16
 - Deciders: Max Batleforc
-- Supersedes: —
-- Superseded by: —
+- Replaces: —
 - Related: commit d1c75d0 (`feat: judge CLI with rfc-ready and doc-review gates (agents B1)`); exit codes in `docs/content/docs/judge.md`
 
 ## Context

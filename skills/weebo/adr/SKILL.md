@@ -1,24 +1,31 @@
 ---
 name: weebo-adr
 description: >
-  Write, supersede or list Architecture Decision Records in `docs/adr/`: one
-  short numbered Markdown file per decision already taken (context, decision,
-  alternatives, consequences), never edited afterwards, only superseded, with
-  an index and a short `ADR-NNNN` reference from the code it governs. Use when
-  a non-obvious technical choice is made or found (a library, a pattern, a
-  limit, a trade-off), when a code comment explains "why" at length, when
-  asked for an ADR, "note cette décision", "pourquoi on a choisi X", to
-  supersede an earlier decision, or /weebo-adr. For a change still to be
-  argued, use weebo-rfc instead.
+  Write, replace or list Architecture Decision Records in `docs/adr/`: one
+  short numbered Markdown file per decision in force, giving only the "why"
+  (context, alternatives, consequences) since the code is the reference for
+  what the application does. A changed decision gets a new ADR that absorbs
+  the old one as an alternative, and the old file is deleted: no status, no
+  history in the tree. Short `ADR-NNNN` references link the code to it. Use
+  when a non-obvious technical choice is made or found (a library, a pattern,
+  a limit, a trade-off), when a code comment explains "why" at length, when
+  code departs from an ADR it cites, when asked for an ADR, "note cette
+  décision", "pourquoi on a choisi X", or /weebo-adr. For a change still to
+  be argued, use weebo-rfc instead.
 user-invocable: true
-argument-hint: "[new <title> | supersede <NNNN> <title> | list]"
+argument-hint: "[new <title> | replace <NNNN> <title> | list]"
 ---
 
 # Architecture Decision Records
 
-An ADR records **one decision that has been taken**, and why, so nobody undoes
+An ADR records **one decision that is in force**, and why, so nobody undoes
 it by accident or argues it again without the context. It is short: a page a
 newcomer reads in two minutes.
+
+The code is the reference for **what** the application does; the ADR only
+adds the **why**. `docs/adr/` holds the decisions in force and nothing else:
+two sources of truth, and an agent no longer knows which one to trust. A
+decision that changed is not kept beside its replacement; git keeps it.
 
 ## 1. ADR, RFC, or nothing
 
@@ -29,7 +36,10 @@ newcomer reads in two minutes.
 | The choice is obvious from the code, local to one function, or cheap to reverse | nothing |
 
 The test: would a competent newcomer be tempted to change this, and be wrong?
-Then it needs an ADR.
+Then it needs an ADR, unless a better name, a type or an extraction makes the
+code say it on its own: do that instead, and keep ADRs for what the code
+cannot express (a constraint from outside, a trade-off, a rejected
+alternative).
 
 ## 2. Where and how they are named
 
@@ -38,7 +48,9 @@ Then it needs an ADR.
 - File: `NNNN-<kebab-case-title>.md`, four digits, next free number, never
   reused. The title names the decision, not the problem:
   `0007-store-sessions-in-postgres.md`, not `0007-session-storage.md`.
-- `docs/adr/README.md` is the index: one row per ADR (number, title, status,
+- Numbers are never reused, even once their file is deleted: an old
+  `ADR-NNNN` in git history or an MR must not point to a different decision.
+- `docs/adr/README.md` is the index: one row per ADR in force (number, title,
   date). Update it in the same change.
 
 ## 3. The file
@@ -46,11 +58,9 @@ Then it needs an ADR.
 ```markdown
 # ADR-NNNN: <the decision, as a sentence>
 
-- Status: Accepted
 - Date: YYYY-MM-DD
 - Deciders: <who decided>
-- Supersedes: — | ADR-MMMM
-- Superseded by: —
+- Replaces: — | ADR-MMMM (deleted, see git history)
 - Related: <RFC, issue or MR links>
 
 ## Context
@@ -60,12 +70,14 @@ Facts a reader can check, not the solution.>
 
 ## Decision
 
-<What we do, in the present tense, precise enough to tell whether code
-follows it.>
+<The rule, in one to three present-tense sentences, precise enough to tell
+whether code follows it. Do not describe the implementation: the code does.>
 
 ## Alternatives considered
 
 - **<alternative>**: <why not, in one or two sentences>
+- **<the replaced decision, if any>**: <what it was, why it held then, why it
+  no longer does>
 
 ## Consequences
 
@@ -85,18 +97,23 @@ Rules for the content:
   and write "reason not recorded" for what nobody knows.
 - No secrets, hostnames or customer names: ADRs are read as widely as the code.
 
-## 4. Status, and never rewriting history
+## 4. No status: replace, then delete
 
-Statuses: `Proposed` (rare: prefer an RFC), `Accepted`, `Deprecated`,
-`Superseded by ADR-NNNN`.
+An ADR in `docs/adr/` is in force; there is no status line. `Proposed` is an
+RFC (`weebo-rfc`); a decision dropped with nothing in its place is deleted
+along with the code references to it.
 
-An accepted ADR is not edited, except to fix a typo or to change its status.
-When the decision changes:
+An ADR is not edited, except to fix a typo or a stale path. When the code
+departs from a decision it cites, or the decision changes:
 
-1. write a new ADR with `Supersedes: ADR-MMMM`, whose Context says what
-   changed since;
-2. set the old one to `Superseded by ADR-NNNN` (status line and index only);
-3. update the code references.
+1. write a new ADR with `Replaces: ADR-MMMM`; its Context says what changed,
+   and the old approach goes into **Alternatives considered** with why it
+   held then and why it no longer does;
+2. delete the old file (`git rm`) and its index row;
+3. point every code reference at the new number.
+
+All three in the same change: an index, a file and the code that disagree
+are the two sources of truth this rule exists to prevent.
 
 ## 5. Link the code to it
 
@@ -108,7 +125,9 @@ reference and nothing else:
 ```
 
 The reference is the only "why" comment that stays; the reasoning lives in
-the ADR (`weebo-comment-hater` moves long ones there).
+the ADR (`weebo-comment-hater` moves long ones there). A reference whose
+file is gone, or whose code no longer follows the ADR, is drift: fix it with
+§4, never by editing the ADR to match.
 
 ## 6. After writing
 
@@ -120,5 +139,7 @@ the ADR (`weebo-comment-hater` moves long ones there).
   `docs(adr): record ADR-NNNN <title>` (`weebo-commit`). An ADR whose
   decision is the user's carries no co-author trailer.
 
-`list`: print the index, flag any file missing from it, any number used
-twice, and any `Superseded by` that points nowhere.
+`list`: print the index, and flag any file missing from it, any row with no
+file, any number used twice, and any `ADR-NNNN` reference in the code whose
+file does not exist (`grep -rnoE 'ADR-[0-9]{4}'`, excluding `docs/adr/` and
+generated code).

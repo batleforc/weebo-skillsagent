@@ -347,7 +347,7 @@ Toolkit for interacting with and testing local web applications using Playwright
 
 `skills/weebo/adr`
 
-Write, supersede or list Architecture Decision Records in `docs/adr/`: one short numbered Markdown file per decision already taken (context, decision, alternatives, consequences), never edited afterwards, only superseded, with an index and a short `ADR-NNNN` reference from the code it governs. Use when a non-obvious technical choice is made or found (a library, a pattern, a limit, a trade-off), when a code comment explains "why" at length, when asked for an ADR, "note cette décision", "pourquoi on a choisi X", to supersede an earlier decision, or /weebo-adr. For a change still to be argued, use weebo-rfc instead.
+Write, replace or list Architecture Decision Records in `docs/adr/`: one short numbered Markdown file per decision in force, giving only the "why" (context, alternatives, consequences) since the code is the reference for what the application does. A changed decision gets a new ADR that absorbs the old one as an alternative, and the old file is deleted: no status, no history in the tree. Short `ADR-NNNN` references link the code to it. Use when a non-obvious technical choice is made or found (a library, a pattern, a limit, a trade-off), when a code comment explains "why" at length, when code departs from an ADR it cites, when asked for an ADR, "note cette décision", "pourquoi on a choisi X", or /weebo-adr. For a change still to be argued, use weebo-rfc instead.
 
 ### weebo-api-contract
 
@@ -377,7 +377,7 @@ Grade a change (MR, branch, commit range) or a directory from A to E on six weig
 
 `skills/weebo/comment-hater`
 
-Go through every code comment of a codebase or a section of it, sort each into tautology, stale, excuse, decision record or contract, then act: delete tautologies and stale comments, delete excuses and file an issue for the hack behind them, move decision records into ADRs and leave a link. Sets up a ratchet lint so the comment count can only go down, and estimates how many lines deleting all comments would shed. Repeatable: each run takes a batch and lowers the ratchet. Use for /weebo-comment-hater, "delete the comments", "nettoie les commentaires", "comment-hater", "ban comments in \<dir>".
+Go through every code comment of a codebase or a section of it, sort each into tautology, stale, excuse, decision record or contract, then act: delete tautologies and stale comments, delete excuses and file an issue for the hack behind them, reshape the code so it needs no "why" when it can, move the decision records left into ADRs and leave a link, and catch ADR links that drifted from the code. Sets up a ratchet lint so the comment count can only go down, and estimates how many lines deleting all comments would shed. Repeatable: each run takes a batch and lowers the ratchet. Use for /weebo-comment-hater, "delete the comments", "nettoie les commentaires", "comment-hater", "ban comments in \<dir>".
 
 ### weebo-commit
 

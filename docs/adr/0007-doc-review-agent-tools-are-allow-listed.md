@@ -1,10 +1,8 @@
 # ADR-0007: The doc-review agent runs with an allow-list of tools and everything else denied
 
-- Status: Accepted
 - Date: 2026-10-16
 - Deciders: Max Batleforc
-- Supersedes: —
-- Superseded by: —
+- Replaces: —
 - Related: commit d1c75d0 (`feat: judge CLI with rfc-ready and doc-review gates (agents B1)`)
 
 ## Context

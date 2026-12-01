@@ -1,10 +1,8 @@
 # ADR-0001: wska re-checks a link's ownership at apply time, not only at plan time
 
-- Status: Accepted
 - Date: 2026-10-15
 - Deciders: Max Batleforc
-- Supersedes: —
-- Superseded by: —
+- Replaces: —
 - Related: commit dcf1798 (`fix(wska): gate installers behind a flag and re-check ownership on unlink`)
 
 ## Context

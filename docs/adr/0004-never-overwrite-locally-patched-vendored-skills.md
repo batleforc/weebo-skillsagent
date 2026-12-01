@@ -1,10 +1,8 @@
 # ADR-0004: A locally patched vendored skill is never overwritten by sync
 
-- Status: Accepted
 - Date: 2026-10-15
 - Deciders: Max Batleforc
-- Supersedes: —
-- Superseded by: —
+- Replaces: —
 - Related: commits be1f719 (`feat(wska): sync vendored sources with patch detection`), 1debce0 (`fix(wska): don't advance commit on patch, copy-then-rename on fast-forward`)
 
 ## Context

@@ -1,10 +1,8 @@
 # ADR-0005: An unknown name in configuration is an error
 
-- Status: Accepted
 - Date: 2026-10-16
 - Deciders: Max Batleforc
-- Supersedes: —
-- Superseded by: —
+- Replaces: —
 - Related: commits 2b5d4a0 (`feat: add new skills`), a4dfb9a (`feat: Mise en place de nouveau skills et redir de skills`)
 
 ## Context
