@@ -9,6 +9,7 @@ includes:
   techdoc: ./.tasks/techdoc.yaml
   docs: ./.tasks/docs.yaml
   mods: ./.tasks/mods.yaml
+  lint: ./.tasks/lint.yaml
 
 tasks:
   init:
@@ -34,6 +35,7 @@ tasks:
       - uvx ruff format --check judge
       - uvx ruff check skills/weebo/techdoc
       - uvx ruff format --check skills/weebo/techdoc
+      - task: lint:comments
 
   release:
     desc: "Bump the version from conventional commits and tag it (usage: task release; pushes the bump commit and its v* tag, which publishes the binaries)"
