@@ -125,7 +125,6 @@ mod tests {
         assert_eq!(hash_dir(a.path()).unwrap(), hash_dir(b.path()).unwrap());
     }
 
-    // Review Focus 5
     #[test]
     fn symlink_is_hashed_as_target_text_and_never_followed() {
         let d = tempfile::tempdir().unwrap();

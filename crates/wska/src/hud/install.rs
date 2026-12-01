@@ -94,7 +94,6 @@ pub fn install(named: &Path) -> Result<String, AppError> {
     Ok(msg)
 }
 
-/// CLI entry: `settings` or the default path, then install or uninstall.
 pub fn run(install_it: bool, settings: Option<PathBuf>) -> Result<String, AppError> {
     let path = match settings {
         Some(p) => p,

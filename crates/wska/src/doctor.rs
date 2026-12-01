@@ -106,7 +106,7 @@ pub fn unsatisfied(requirements: &[String], has: &dyn Fn(&str) -> bool) -> Vec<S
 /// PATH is a parameter rather than read from the environment so that tests do
 /// not have to mutate process state.
 pub fn resolves_in(path_var: &str, tool: &str) -> bool {
-    // Windows finds `npx` as `npx.cmd`; shortcut: fixed list instead of PATHEXT, fine for dev tools.
+    // Windows finds `npx` as `npx.cmd`; shortcut: #6
     let exts: &[&str] = if cfg!(windows) {
         &["", ".exe", ".cmd", ".bat"]
     } else {

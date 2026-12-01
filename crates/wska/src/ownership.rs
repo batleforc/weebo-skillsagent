@@ -160,7 +160,6 @@ mod tests {
         assert!(matches!(got, Entry::OwnedCorrect));
     }
 
-    // Review Focus 1
     #[test]
     fn owned_correct_for_a_relative_link_resolved_against_the_link_parent() {
         let f = fixture();

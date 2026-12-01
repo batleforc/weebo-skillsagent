@@ -177,9 +177,7 @@ pub fn sync_source(
                         }
                         return Err(e);
                     }
-                    // shortcut: remove+rename is not atomic, so a crash between them still loses
-                    // the skill; upgrade to a single atomic rename (swap via renameat2) if sync
-                    // ever runs somewhere `skills/` is not recoverable from git.
+                    // shortcut: #4
                     std::fs::remove_dir_all(&local).map_err(|source| SyncError::Io {
                         op: "replacing",
                         path: local.clone(),
@@ -199,8 +197,7 @@ pub fn sync_source(
                 });
             }
         } else {
-            // Patched locally: keep the recorded hash so the next sync still
-            // sees the patch, and never overwrite.
+            // ADR-0004: a locally patched vendored skill is never overwritten
             if let Some(r) = recorded {
                 fresh.insert(skill.clone(), r.clone());
             }
@@ -210,8 +207,7 @@ pub fn sync_source(
     }
 
     if !check_only {
-        // A patched skill means the tree is not actually at new_commit for
-        // this source, so don't advance commit — leave it as recorded.
+        // ADR-0004: a locally patched vendored skill is never overwritten
         let commit = if any_patched {
             None
         } else {
@@ -347,7 +343,7 @@ fn copy_into(from: &Path, to: &Path, root: &Path) -> Result<(), SyncError> {
 
 /// Clone an external skill's repo into `cache/<name>` unless it is already
 /// there; `refresh` re-clones. Returns whether a clone happened.
-// shortcut: no commit/hash tracking, so `--check` cannot see drift; add it when an external needs pinning.
+// shortcut: #5
 pub fn fetch_external(
     name: &str,
     ext: &External,
@@ -432,13 +428,11 @@ fn git_stdout(cwd: &Path, args: &[&str]) -> Result<String, SyncError> {
     Ok(String::from_utf8_lossy(&out.stdout).trim().to_string())
 }
 
-/// What a `--check` run concluded.
 #[derive(Debug)]
 pub enum CheckVerdict {
     Clean,
     /// Unpatched skills whose upstream has moved on.
     Drift(Vec<String>),
-    /// Sources with no licence recorded.
     LicenceMissing(Vec<String>),
 }
 
@@ -581,11 +575,10 @@ mod tests {
             "brainstorming".into(),
             crate::hash::hash_dir(&local).unwrap(),
         );
-        // upstream moves on
         fs::write(up.join("skills/brainstorming/SKILL.md"), "v2").unwrap();
         git(&up, &["commit", "-aqm", "v2"]);
 
-        // R4: sync_source(check_only = false) ends by calling write_back,
+        // sync_source(check_only = false) ends by calling write_back,
         // which reads repo_root/vendor.toml. Create it so that path runs.
         fs::write(
             repo.join("vendor.toml"),
@@ -622,13 +615,11 @@ licence = "MIT"
             "brainstorming".into(),
             crate::hash::hash_dir(&local).unwrap(),
         );
-        // the author patches locally
         fs::write(local.join("SKILL.md"), "v1 + my edit").unwrap();
-        // and upstream moves on
         fs::write(up.join("skills/brainstorming/SKILL.md"), "v2").unwrap();
         git(&up, &["commit", "-aqm", "v2"]);
 
-        // R4: same reason as above — write_back reads repo_root/vendor.toml.
+        // Same reason as above: write_back reads repo_root/vendor.toml.
         fs::write(
             repo.join("vendor.toml"),
             r#"[sources.sp]
@@ -653,8 +644,6 @@ licence = "MIT"
         );
     }
 
-    /// R18: a patched skill means the tree isn't really at upstream's new
-    /// commit, so `commit` in vendor.toml must not advance to it either.
     #[test]
     fn patched_skill_does_not_advance_the_recorded_commit() {
         let d = tempfile::tempdir().unwrap();
@@ -669,9 +658,7 @@ licence = "MIT"
         let old_hash = crate::hash::hash_dir(&local).unwrap();
         src.hashes.insert("brainstorming".into(), old_hash.clone());
         src.commit = Some("oldsha".into());
-        // the author patches locally
         fs::write(local.join("SKILL.md"), "v1 + my edit").unwrap();
-        // and upstream moves on
         fs::write(up.join("skills/brainstorming/SKILL.md"), "v2").unwrap();
         git(&up, &["commit", "-aqm", "v2"]);
         let new_commit = String::from_utf8(

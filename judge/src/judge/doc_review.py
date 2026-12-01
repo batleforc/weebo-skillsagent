@@ -8,9 +8,7 @@ from importlib import resources
 from judge import filter as filter_
 from judge.backend import JudgeError
 
-# Pre-approved so the agent can read history. --permission-mode dontAsk denies
-# everything else, whatever defaultMode the user's settings carry: the agent
-# reads diffs a PR author controls, so prose alone must not limit its Bash.
+# ADR-0007: the doc-review agent's tools are allow-listed, everything else denied
 TOOLS = "Read,Grep,Glob,Bash"
 ALLOWED_TOOLS = "Read Grep Glob Bash(git diff:*) Bash(git log:*) Bash(git ls-files:*)"
 

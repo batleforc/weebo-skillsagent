@@ -55,7 +55,7 @@ class Rfc:
 
 
 def _fence_mask(lines):
-    # shortcut: a ```` fence holding a ``` line toggles early; upgrade if RFCs nest fences.
+    # shortcut: #10
     mask, inside = [], False
     for line in lines:
         if _FENCE.match(line):
@@ -118,7 +118,6 @@ def missing_headings(rfc: Rfc) -> list[str]:
 
 
 def open_questions(rfc: Rfc) -> list[tuple[int, str]]:
-    # Found by its heading, wherever the decisions section ended up numbered.
     out, level = [], None
     for i, line in enumerate(_uncommented(rfc)):
         h = _HEADING.match(line)
@@ -169,7 +168,7 @@ def symbol_exists(root: Path, tok: str) -> bool:
     if _PATHLIKE.search(tok) and "::" not in tok and (root / tok.lstrip("/")).exists():
         return True
     # Markdown is excluded: the RFC naming a symbol is not evidence it exists.
-    # shortcut: `a::b` is grepped verbatim, so `use a::{b}` reads as missing; trust only, never gates.
+    # shortcut: #11
     needle = tok.removesuffix("()")
     cmd = ["git", "grep", "-F", "-q", "-e", needle, "--", ".", ":(exclude)*.md"]
     return subprocess.run(cmd, check=False, cwd=root, capture_output=True).returncode == 0

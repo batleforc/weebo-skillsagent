@@ -89,7 +89,6 @@ impl Form {
     }
 }
 
-/// Run the terminal form and write one MCP server configuration.
 pub fn setup(
     agent: Agent,
     scope: Scope,

@@ -26,9 +26,7 @@ const fromSubagent = (e: unknown) => !!(e as { agentId?: string }).agentId
 const STATUSES = ['pending', 'in_progress', 'completed'] as const
 const asStatus = (v: unknown): Todo['status'] | undefined => STATUSES.find((s) => s === v)
 
-// Per-load state, owned by `register`. `synced` names the session the atom's notes belong to:
-// /clear and an in-REPL /resume change the id without a session.start, so every save re-checks
-// it; `ready` makes parallel saves share one reload.
+// ADR-0008: `synced` is the session the atom's notes belong to; `ready` makes parallel saves share one reload
 type Ctx = { auto: { done: boolean }; synced?: { sid: string; ready: Promise<void> } }
 
 const sync = async ($: EngineInterface, ctx: Ctx) => {
@@ -209,8 +207,7 @@ export const register: Register = (on, options) => {
 
   on('ui.render', { component: 'Pane', requestId: PANE.id }, async ($, e) => {
     const { Box, Text } = $.ui.resolve(e)
-    // Reading the atom subscribes the pane; after a session switch nothing has re-synced it yet,
-    // so draw the current session's stored notes instead (render never writes state).
+    // Reading the atom subscribes the pane. ADR-0008: on a session mismatch, draw the stored notes
     const fromAtom = await read($, notesAtom)
     const id = await $.session.id().catch(() => undefined)
     const n =

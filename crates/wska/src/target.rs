@@ -61,7 +61,6 @@ pub fn resolve(
     canonical_or_as_is(&raw)
 }
 
-/// The agent's directory at a project's root.
 pub fn project_dir(agent: Agent) -> &'static str {
     match agent {
         Agent::Claude => ".claude",
@@ -485,7 +484,6 @@ mod tests {
         assert_eq!(at(Scope::Project, Agent::Antigravity), base.join(".agents"));
     }
 
-    // Review Focus 2
     #[test]
     fn a_symlinked_target_directory_is_canonicalized() {
         let d = tempfile::tempdir().unwrap();

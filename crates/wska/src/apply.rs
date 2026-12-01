@@ -55,9 +55,7 @@ pub fn apply(plan: &Plan, dry_run: bool) -> Result<Applied, ApplyError> {
             Action::Unlink { at, owned } => {
                 println!("unlink {}", at.display());
                 if !dry_run {
-                    // Re-check ownership here, not just at plan time: the
-                    // path may have been replaced by something we do not
-                    // own in the window between planning and applying.
+                    // ADR-0001: ownership is re-checked at apply time
                     let owned = matches!(
                         classify(at, owned, None).map_err(|source| ApplyError::Io {
                             op: "inspecting",
@@ -177,7 +175,6 @@ mod tests {
         assert!(!to.parent().unwrap().exists());
     }
 
-    // Review Focus 3
     #[test]
     fn replaces_an_existing_link_so_a_rerun_converges() {
         let d = tempfile::tempdir().unwrap();
@@ -217,8 +214,6 @@ mod tests {
         assert!(from.exists(), "the item itself must survive");
     }
 
-    // Review Focus 3 / Finding 3: ownership is re-checked right before
-    // removal, not trusted from plan time.
     #[test]
     fn unlink_leaves_a_path_that_turned_foreign_since_planning() {
         let d = tempfile::tempdir().unwrap();
