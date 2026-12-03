@@ -18,6 +18,7 @@ reviewer asks. A "no" needs its reason: "no new surface, the handler reuses
 | adds a background job, cache, queue or new storage | §10.2, §10.3 |
 | changes a default | §4.1, §7, §13 |
 | changes the UI, TUI, CLI output or any user-facing text | §4.5 mocks, §11 accessibility and i18n |
+| is used, operated or integrated with by a person or a machine | §2.P personas and journeys |
 
 Everything not in that table still gets its one sentence.
 
@@ -25,8 +26,9 @@ Everything not in that table still gets its one sentence.
 
 - What are the assets: credentials, artifacts, configuration, availability,
   audit history, users' personal data?
-- Who are the actors: anonymous client, authenticated user, admin, upstream
-  registry, another tenant, an operator with shell access, the CI?
+- Who are the actors: start from the personas of §2.P, then add the hostile
+  ones — anonymous client, another tenant, a compromised upstream, an operator
+  with shell access, a stolen CI token?
 - Where are the trust boundaries, and which does this change add, move or
   widen? Draw them in §7.1.
 - Walk STRIDE per boundary: spoofing, tampering, repudiation, information

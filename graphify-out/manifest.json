@@ -6222,8 +6222,8 @@
     "semantic_hash": ""
   },
   ".claude-plugin/marketplace.json": {
-    "mtime": 1796074935.0861273,
-    "seen": 1796142221.6850984,
+    "mtime": 1796142677.9864686,
+    "seen": 1796257429.453794,
     "ast_hash": "91bb4f3b39dc0cc3db0cfc5033bba5c1",
     "semantic_hash": ""
   },
@@ -7854,8 +7854,8 @@
     "semantic_hash": ""
   },
   "docs/content/docs/catalog.md": {
-    "mtime": 1796142211.6471403,
-    "seen": 1796142221.6864932,
+    "mtime": 1796142678.1264699,
+    "seen": 1796257429.5012565,
     "ast_hash": "a1faeaceea28fb4d4f4c08b3b3bdc3cc",
     "semantic_hash": ""
   },
@@ -9606,21 +9606,21 @@
     "semantic_hash": ""
   },
   "skills/weebo/rfc/SKILL.md": {
-    "mtime": 1796073830.1067104,
-    "seen": 1796142221.6869907,
-    "ast_hash": "0012e61d56d7be91614f17ab6bf11fdc",
+    "mtime": 1796257772.744619,
+    "seen": 1796257779.0131438,
+    "ast_hash": "230f955e512fa4a1ec3fc04440dff70a",
     "semantic_hash": ""
   },
   "skills/weebo/rfc/concerns.md": {
-    "mtime": 1796073830.1079502,
-    "seen": 1796142221.6869924,
-    "ast_hash": "3443627cd76fbfa602718ce18a01066b",
+    "mtime": 1796257398.359091,
+    "seen": 1796257429.516744,
+    "ast_hash": "a8c564a3800e30fccd8632f656dac379",
     "semantic_hash": ""
   },
   "skills/weebo/rfc/template.md": {
-    "mtime": 1796073830.1079502,
-    "seen": 1796142221.686994,
-    "ast_hash": "0741b6ae4fa438808c7a6a5da0d6ef54",
+    "mtime": 1796257398.3582444,
+    "seen": 1796257429.516746,
+    "ast_hash": "5ea5797a1069b6f52b4069201e6ea5df",
     "semantic_hash": ""
   },
   ".tasks/lint.yaml": {
@@ -9723,6 +9723,12 @@
     "mtime": 1796141683.1608875,
     "seen": 1796142221.6851099,
     "ast_hash": "394c3b1f4ada2b1b5a29aa6502628b41",
+    "semantic_hash": ""
+  },
+  "skills/weebo/rfc/personas.md": {
+    "mtime": 1796257769.2741442,
+    "seen": 1796257779.013183,
+    "ast_hash": "ab711f0c794cbf46c5a2c81939e6b629",
     "semantic_hash": ""
   },
   "docs/package-lock.json": {

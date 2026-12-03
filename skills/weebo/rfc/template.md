@@ -13,6 +13,9 @@ included. What is left must read as a document, not a filled-in form.
   it hold. A section or subsection that does not apply keeps its heading and
   one sentence on why: never a bare "N/A", never deleted. Only §18 waits for
   the implementation to ship.
+- §2.P (personas and journeys) is required whenever a person or a machine
+  uses, operates or integrates with what changes; it names personas from the
+  repo's catalogue (docs/personas.md) and adds any new one there.
 - The MANDATORY blocks: §6.P (proof), §7 (security), §8 (supply chain), §9
   (data and privacy), §10 (operability) and §11 (other concerns). "None
   applies" is a valid answer inside them when it says why; a missing block is
@@ -93,6 +96,42 @@ that hurts today. "It would be cleaner" is not a motivation.
 1. **<Problem>.** <Why it hurts today, with the specific code path or workflow.>
 2. …
 
+### 2.P Personas and journeys
+
+<!--
+REQUIRED when someone uses, operates or integrates with what the change
+touches: a developer, an operator, a CI runner, an admin, another service. When
+nobody's journey changes (an internal refactor), one sentence: "No persona
+affected: <why>."
+
+Personas come from the repo's catalogue (docs/personas.md, or wherever the
+docs keep it): name them, do not redescribe them. A persona the catalogue lacks
+is added to it in the same change, and the row says "new". Include the
+machine actors (CI, mirror, another service) and the hostile one when the
+change opens a surface: §7.1 draws its actors from this table.
+
+One row per persona, then one journey per persona: the steps it takes from
+its starting point to the outcome, marking the step this RFC adds, changes or
+refuses. §4.5 mocks the screens on these journeys; §6.P proves at least one
+journey per persona, the refusal included.
+-->
+
+| Persona | Context | Uses it for | How (client, surface) | Frequency |
+| --- | --- | --- | --- | --- |
+| <Developer — catalogue> | <laptop, behind the corporate proxy> | <pull crates> | <`cargo` 1.83 via `config.toml`> | <many times a day> |
+| <CI runner — catalogue> | <ephemeral pipeline, no human> | <pull and push artifacts> | <token in a secret, `cargo publish`> | <every build> |
+
+**<Persona> — <goal>**
+
+```mermaid
+flowchart LR
+    A["starting point"] --> B["existing step"] --> C["step this RFC adds"]:::new --> D["outcome"]
+    classDef new stroke-width:3px
+```
+
+<One sentence: which step is new, changed or refused, and why this persona
+cares.>
+
 ---
 
 ## 3. Goals / non-goals
@@ -154,7 +193,8 @@ utoipa — name the handler; on the front the client is regenerated with HeyApi.
 
 <!-- REQUIRED when the change alters anything a person sees: web UI, TUI, CLI
 output, prompts, error or help text. When it does not, one sentence: "No
-visible surface: <why>." One mock per screen or command, each in the
+visible surface: <why>." One mock per screen or command met on a §2.P
+journey, naming the persona who sees it, each in the
 states that matter: nominal, empty, error (the real message text), and the
 refusal from §6.P. Text surfaces (CLI, TUI) are drawn as the exact output in a
 `text` fence. A web UI is a wireframe in a `text` fence, or an HTML mock built
@@ -233,8 +273,9 @@ section — never deleted silently. Checklists: concerns.md §1–§3.
 
 ### 7.1 Threat model
 
-<!-- Assets worth protecting, actors, and every trust boundary the change adds
-or moves. Name which inputs are attacker-controlled. -->
+<!-- Assets worth protecting, actors (the personas of §2.P, plus the hostile
+ones), and every trust boundary the change adds or moves. Name which inputs
+are attacker-controlled. -->
 
 ```mermaid
 flowchart LR

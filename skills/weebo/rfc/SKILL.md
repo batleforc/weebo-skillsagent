@@ -20,6 +20,8 @@ one, pointed at rather than repeated, because a third copy would drift:
   Read it in full before `new`.
 - `concerns.md` — the questions behind the mandatory blocks (§7 to §11), and
   the table saying which ones need full treatment for which kind of change.
+- `personas.md` — an example persona catalogue, written for BatleHub, to copy
+  to `docs/personas.md` when the repo has none (see §2.P).
 
 If the repo has its own template (`docs/internal/0000-rfc-template.md`) and
 `task rfc:*` tasks, as batlehub/batlehub does, use those for the mechanics and
@@ -40,6 +42,8 @@ claims wrong within the hour.
 - Probe the real thing (`curl -sI`, a `HEAD` on the real files) for sizes,
   types, status codes, redirects. Numbers come from probes, not estimates.
 - Read the nearest sibling RFC and reuse its vocabulary.
+- Read the repo's persona catalogue (`docs/personas.md` or wherever the docs
+  keep it) and pick who the change touches; §2.P is written from it.
 - Grep for every type, function and file the RFC names. Inventing symbols the
   codebase does not have makes it hard to review and harder to build.
 - **Map the attack surface before designing**: list the inputs that become
@@ -170,6 +174,34 @@ risk with who accepted it. §14 then carries **one negative test per row**: the
 bypass attempted, refused. New parsers get a fuzz target; how each test layer is
 written and run is the `weebo-testing` skill.
 
+### §2.P, personas and journeys
+
+Who uses, operates or integrates with what changes, in what context, how, and
+along which path. An RFC adding a registry to BatleHub lists the developer
+pulling through `cargo`, the CI runner publishing with a token, the operator
+declaring the upstream in Helm and the admin granting access, each with the
+journey from their starting point to the outcome. Without it a reviewer argues
+about a mechanism with no idea who walks through it.
+
+- **Eligible** whenever a person or a machine (CI, mirror, another service)
+  uses, operates or integrates with what changes. Not a mandatory block: when
+  nobody's journey changes, as in an internal refactor, §2.P is one sentence
+  saying so and why.
+- **Personas come from the repo's catalogue**, named, not redescribed. A
+  persona the catalogue lacks is added to it in the same change, and its row
+  says "new". With no catalogue yet, the RFC creates `docs/personas.md` from
+  `personas.md` beside this file, keeping only the personas the repo has.
+- **The table** gives each persona its context (where it works, with what
+  constraints), what it uses the change for, how (the client, version and
+  surface), and how often.
+- **One journey per persona**, drawn as a mermaid `flowchart LR` from the
+  starting point to the outcome, the step the RFC adds, changes or refuses
+  marked. A sentence under it says why that persona cares.
+- **The rest of the RFC follows the journeys**: §4.5 mocks the screens met on
+  them, naming the persona; §6.P proves at least one journey per persona,
+  refusal included; §7.1 takes its actors from the table and adds the hostile
+  ones.
+
 ## Diagrams
 
 Two to four mermaid diagrams in §5 beside the before/after and the trust
@@ -207,6 +239,7 @@ saying so and why.
 | Any header edit | the RFC index / sidebar (generated where the repo generates it) |
 | It covers a roadmap entry | the entry gains `(RFC NNNN, path, status)` and moves with it |
 | It corrects a claim elsewhere | that page, in the same change |
+| It names a persona the catalogue lacks | `docs/personas.md`, in the same change |
 | It adds a repo convention | `CLAUDE.md` (one paragraph) and the contributing docs |
 | It adds a dependency | `task audit` stays green; licence policy updated |
 | It adds an API | the generated spec (utoipa) and the generated client (HeyApi) |
@@ -222,10 +255,12 @@ Read it as the reviewer would, and report in this order:
    their argument.
 4. A visible surface changed without a §4.5 mock, or mocks missing the error
    and empty states.
-5. Questions still open.
-6. Claims presented as verified with no §17 entry, and entries pinned to a
+5. A change someone uses or operates without §2.P, a persona missing from the
+   catalogue, or a persona whose journey no §6.P observation walks.
+6. Questions still open.
+7. Claims presented as verified with no §17 entry, and entries pinned to a
    branch, a "latest" or no date.
-7. Everything else from §3 that is weak.
+8. Everything else from §3 that is weak.
 
 ## `revise` — questions and status
 
@@ -247,8 +282,9 @@ Read it as the reviewer would, and report in this order:
 ## `land` — when the implementation ships
 
 - Append `## 18. Revision against the tree (YYYY-MM-DD)`: what shipped and every
-  point where it differs from the text, each with its reason. Do not rewrite the
-  earlier sections; the delta is the record.
+  point where it differs from the text, each with its reason; a §2.P journey
+  that shipped differently is one of those points. Do not rewrite the earlier
+  sections; the delta is the record.
 - Say what the proof observed, not what the RFC predicted. Sources it relied
   on (the commits that shipped, the client version actually run) join §17.
 - For each §7 threat row: the test that now proves it, or the row that turned
@@ -272,7 +308,7 @@ comes back confirmed.
 
 | # | Lens | Reads first | Asks |
 | --- | --- | --- | --- |
-| 1 | User experience | §1, §4 (mocks in §4.5), §11, §13 | Can the user or operator guess the config, read the errors, find the warnings, migrate without help? Is the uninteresting case stated? Does every visible change have a mock, in every state, that matches the text? Keyboard, contrast, every locale for UI? |
+| 1 | User experience | §1, §2.P, §4 (mocks in §4.5), §11, §13 | Is a persona missing, or a journey that skips a step it really takes? Can the user or operator guess the config, read the errors, find the warnings, migrate without help? Is the uninteresting case stated? Does every visible change have a mock, in every state, that matches the text? Keyboard, contrast, every locale for UI? |
 | 2 | Security | §5, §7, §8, §9 | Try to break it: an input missing from the attack-surface map, a STRIDE row without enforcement or negative test, a default on the open side, a control that fails open, a secret or personal datum in a log, label or error. |
 | 3 | Resilience | §10.2, §10.3, §6 | Each new dependency down, slow or lying: what happens, which direction it fails, timeouts, retries without storms, idempotency, restart mid-operation, HA, backup and restore of the new state. |
 | 4 | Code quality | §5, §6, §14, §16 | Every named symbol exists (grep it); the design fits the codebase's layers and idioms; the invariant is real; no needless abstraction or dependency; the test plan proves the claims; each phase leaves the tree green. |
