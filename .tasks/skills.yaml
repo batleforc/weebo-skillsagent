@@ -80,6 +80,7 @@ tasks:
       - '{{.WSKA}} sync --check'
 
   test:
-    desc: "Run the wska test suite"
+    desc: "Run the wska test suite and the ccgs installer test"
     cmds:
       - cargo test -p wska
+      - sh templates/ccgs/test.sh

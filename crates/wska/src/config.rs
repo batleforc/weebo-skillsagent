@@ -64,7 +64,7 @@ pub struct Source {
     pub subpath: String,
     #[serde(default)]
     pub provides: Provides,
-    /// Directories copied verbatim from an upstream that is not laid out as
+    /// Directories or single files copied verbatim from an upstream that is not laid out as
     /// skills: local path (from the repo root) -> upstream path (from the
     /// clone root). Each is hashed and fast-forwarded like a provided skill,
     /// keyed by its local path.

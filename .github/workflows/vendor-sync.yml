@@ -38,7 +38,7 @@ jobs:
           {
             echo 'Automated `task skills:sync` run.'
             echo
-            echo 'Upstream content lands here unreviewed: read the diff under `skills/` and `agents/` before merging.'
+            echo 'Upstream content lands here unreviewed: read the diff under `skills/`, `agents/`, `plugins/` and `templates/` before merging.'
             echo
             echo '```'
             cat .task/sync.log
@@ -53,6 +53,8 @@ jobs:
             vendor.toml
             skills/**
             agents/**
+            plugins/**
+            templates/**
           commit-message: "chore(deps): sync vendored skills from upstream"
           title: "chore(deps): sync vendored skills from upstream"
           body-path: .task/pr-body.md

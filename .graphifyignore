@@ -1,0 +1,3 @@
+# Vendored game dev content: it doubled the graph with nodes nobody queries here.
+templates/ccgs/upstream/
+plugins/gamedev/skills/

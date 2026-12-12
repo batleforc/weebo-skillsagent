@@ -15,6 +15,7 @@ base ── practice ─┬─ review     mechanised reviewers
                   ├─ planning   RFCs, bmad
                   └─ fleet      weebo-agent fleet maintenance
 base ─┬─ design ── frontend ── game-design
+      ├─ game-dev
       ├─ docs
       ├─ mcp
       └─ pstack
@@ -31,6 +32,7 @@ base ─┬─ design ── frontend ── game-design
 | `design` | frontend-design, theme-factory, impeccable, batlehub-design | you design a UI; trim the three voices to the one you trust |
 | `frontend` | design + webapp-testing | you build and check a web UI |
 | `game-design` | frontend + bmad-gds, blender-image-to-3d, 3dviz-pro-max | a browser game; do not add `planning` on top, bmad-gds already runs bmad |
+| `game-dev` | gamedev plugin, ccgs studio template | a game in Godot, Unity, Unreal, Bevy, Phaser…; do not add `game-design` or `planning`, bmad and ccgs compete. Engine knowledge only: `--item gamedev` |
 | `docs` | weebo-techdoc | the project needs a `docs/techdoc/` for the IDP |
 | `mcp` | mcp-builder, mlab | you build or test an MCP server |
 | `pstack` | the pstack plugin (~60 skills) | you adopt the whole pstack way of working; it is not a helper |
@@ -45,7 +47,8 @@ base ─┬─ design ── frontend ── game-design
    - designing before building: `planning`;
    - review gates in CI or hooks: `review`;
    - a UI: `frontend` (or `design` for mock-ups only);
-   - a game: `game-design`;
+   - a browser game planned with bmad: `game-design`;
+   - a game in a real engine, run as a studio: `game-dev`;
    - IDP documentation: `docs`;
    - an MCP server: `mcp`;
    - fleet missions: `fleet`.
@@ -66,6 +69,7 @@ Includes are followed and duplicates merged, so `weebo` + `review` installs
 | A Python tool or a Go service | `practice` |
 | A repo of RFCs and design docs | `planning` |
 | A browser game | `game-design`, plus `practice` if it is in git |
+| A Godot, Unity, Unreal or Bevy game | `game-dev`, plus `practice` if it is in git |
 | Your user scope (`--scope user`) | `base`: the tools you want in every session, wherever you are |
 
 ## Project scope or user scope

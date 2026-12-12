@@ -1,0 +1,10 @@
+{
+  "name": "gamedev",
+  "description": "79 game-development skills across 12 engines (Godot, Unity, Unreal, Bevy, Phaser, three.js, Roblox and more) behind one router that reads only the ones a task needs.",
+  "author": {
+    "name": "gamedev-skills",
+    "url": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills"
+  },
+  "license": "Apache-2.0",
+  "skills": ["./router"]
+}

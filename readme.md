@@ -70,6 +70,7 @@ one profile serves both `--scope project` and `--scope user`.
 | `design`   | `base`    | `frontend-design`, `theme-factory`, `impeccable`, `batlehub-design` |
 | `frontend` | `design`  | `webapp-testing`                           |
 | `game-design` | `frontend` | `bmad-gds`, `blender-image-to-3d`, `3dviz-pro-max` |
+| `game-dev` | `base`    | `gamedev`, `ccgs`                          |
 | `mcp`      | `base`    | `mcp-builder`, `mlab`                      |
 | `docs`     | `base`    | `weebo-techdoc`                            |
 | `pstack`   | `base`    | `pstack`                                   |
@@ -86,6 +87,14 @@ Its two 3D voices are deliberate, the way `design` carries three UI ones:
 `3dviz-pro-max` is broader scene and Three.js work. The latter is 12 MB of
 catalog and kit templates — drop it from the profile if your project has no use
 for it.
+
+`game-dev` is for a game in a real engine. `gamedev` is a plugin whose single
+listed skill, `gamedev:router`, reads the right ones among 79 engine and
+discipline skills. `ccgs` (Claude Code Game Studios) copies a whole studio
+template into the project: 78 skills, 49 agents, hooks, `project.yaml`, design
+and production folders. It is heavy and opinionated; for engine knowledge alone,
+add `--item gamedev` instead of the profile. Do not combine `game-dev` with
+`game-design` or `planning`: `ccgs` and bmad are competing processes.
 
 `base` carries what every project gets, whatever its language: the working
 rules (`weebo-guideline`), the graph (`graphify`), the output filter (`rtk`),
@@ -137,7 +146,8 @@ not live inside the vendored subtree are kept in `LICENSES/`.
 ```
 skills/              vendored and authored skills, one directory each
 skills/weebo/        the weebo-* skills, grouped: weebo/<x> is the item weebo-<x>
-plugins/             vendored Claude Code plugins (pstack, diff-review, ponytail), one directory each: items installed from this clone
+plugins/             vendored Claude Code plugins (pstack, diff-review, ponytail, gamedev), one directory each: items installed from this clone
+templates/ccgs/      vendored project template (upstream/) and the installer that copies it into a target
 agents/              Claude agents, one directory each (agents/<name>/<name>.md)
 judge/               the judge CLI: headless review gates (Python, uv)
 crates/wska/         the CLI

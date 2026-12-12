@@ -162,9 +162,11 @@ pub fn sync_source(
                 out.push(Outcome::Unchanged { skill });
             } else {
                 if !check_only {
-                    let tmp = local.with_file_name(format!(".wska-tmp-{skill}"));
+                    let mut tmp_name = std::ffi::OsString::from(".wska-tmp-");
+                    tmp_name.push(local.file_name().unwrap_or_default());
+                    let tmp = local.with_file_name(tmp_name);
                     if tmp.exists() {
-                        std::fs::remove_dir_all(&tmp).map_err(|source| SyncError::Io {
+                        remove_path(&tmp).map_err(|source| SyncError::Io {
                             op: "clearing",
                             path: tmp.clone(),
                             source,
@@ -172,13 +174,13 @@ pub fn sync_source(
                     }
                     if let Err(e) = copy_dir(&remote, &tmp) {
                         // The copy error is the one to report; a leftover tmp is cleared next run.
-                        if let Err(cleanup) = std::fs::remove_dir_all(&tmp) {
+                        if let Err(cleanup) = remove_path(&tmp) {
                             eprintln!("warning: could not remove {}: {cleanup}", tmp.display());
                         }
                         return Err(e);
                     }
                     // shortcut: #4
-                    std::fs::remove_dir_all(&local).map_err(|source| SyncError::Io {
+                    remove_path(&local).map_err(|source| SyncError::Io {
                         op: "replacing",
                         path: local.clone(),
                         source,
@@ -254,8 +256,32 @@ pub fn write_back(
     })
 }
 
+fn remove_path(path: &Path) -> std::io::Result<()> {
+    if path.is_dir() {
+        std::fs::remove_dir_all(path)
+    } else {
+        std::fs::remove_file(path)
+    }
+}
+
 fn copy_dir(from: &Path, to: &Path) -> Result<(), SyncError> {
-    copy_into(from, to, to)
+    if !std::fs::symlink_metadata(from).is_ok_and(|m| m.is_file()) {
+        return copy_into(from, to, to);
+    }
+    if let Some(parent) = to.parent() {
+        std::fs::create_dir_all(parent).map_err(|source| SyncError::Io {
+            op: "creating",
+            path: parent.to_path_buf(),
+            source,
+        })?;
+    }
+    std::fs::copy(from, to)
+        .map(|_| ())
+        .map_err(|source| SyncError::Io {
+            op: "copying to",
+            path: to.to_path_buf(),
+            source,
+        })
 }
 
 /// Whether a symlink placed at `link` pointing at `target` stays under `root`.
@@ -732,6 +758,57 @@ commit = "oldsha"
         );
         let body = fs::read_to_string(repo.join("vendor.toml")).unwrap();
         assert!(body.contains("\"skills/me/nr\" = \"sha256:"), "{body}");
+    }
+
+    #[test]
+    fn copies_a_single_file_then_fast_forwards_it_leaving_no_temporary() {
+        let d = tempfile::tempdir().unwrap();
+        let up = d.path().join("up");
+        fs::create_dir_all(&up).unwrap();
+        fs::write(up.join("project.yaml"), "v1").unwrap();
+        git(&up, &["init", "-q", "-b", "main"]);
+        git(&up, &["add", "-A"]);
+        git(&up, &["commit", "-qm", "x"]);
+        let repo = d.path().join("repo");
+        fs::create_dir_all(&repo).unwrap();
+        fs::write(
+            repo.join("vendor.toml"),
+            "[sources.t]\nupstream = \"unused\"\nref = \"main\"\nlicence = \"MIT\"\n",
+        )
+        .unwrap();
+        let mut src = source(&up);
+        src.subpath = String::new();
+        src.provides = Provides::Named(Vec::new());
+        src.copies
+            .insert("templates/t/project.yaml".into(), "project.yaml".into());
+        let cache = d.path().join("cache");
+        let local = repo.join("templates/t/project.yaml");
+
+        sync_source("t", &src, &repo, &cache, false).unwrap();
+        assert_eq!(fs::read_to_string(&local).unwrap(), "v1");
+
+        src.hashes.insert(
+            "templates/t/project.yaml".into(),
+            crate::hash::hash_dir(&local).unwrap(),
+        );
+        fs::write(up.join("project.yaml"), "v2").unwrap();
+        git(&up, &["commit", "-aqm", "v2"]);
+        sync_source("t", &src, &repo, &cache, false).unwrap();
+        assert_eq!(fs::read_to_string(&local).unwrap(), "v2");
+        let left: Vec<_> = fs::read_dir(repo.join("templates/t"))
+            .unwrap()
+            .map(|e| e.unwrap().file_name())
+            .collect();
+        assert_eq!(left, ["project.yaml"]);
+    }
+
+    #[test]
+    fn a_copied_file_that_is_a_symlink_upstream_is_refused() {
+        let d = tempfile::tempdir().unwrap();
+        fs::write(d.path().join("secret"), "s").unwrap();
+        std::os::unix::fs::symlink(d.path().join("secret"), d.path().join("link")).unwrap();
+        assert!(copy_dir(&d.path().join("link"), &d.path().join("out")).is_err());
+        assert!(!d.path().join("out").is_file());
     }
 
     #[test]

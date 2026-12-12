@@ -10,7 +10,12 @@ use std::path::{Path, PathBuf};
 /// vendored skills ship scripts that only work while they stay executable.
 pub fn hash_dir(root: &Path) -> io::Result<String> {
     let mut entries: Vec<(Vec<u8>, u8, Vec<u8>)> = Vec::new();
-    collect(root, Path::new(""), &mut entries)?;
+    let md = std::fs::symlink_metadata(root)?;
+    if md.is_file() {
+        entries.push(file_entry(root, Path::new(""), &md)?);
+    } else {
+        collect(root, Path::new(""), &mut entries)?;
+    }
     entries.sort_by(|a, b| a.0.cmp(&b.0));
 
     let mut h = Sha256::new();
@@ -42,23 +47,30 @@ fn collect(dir: &Path, rel_dir: &Path, out: &mut Vec<(Vec<u8>, u8, Vec<u8>)>) ->
         } else if md.is_dir() {
             collect(&entry.path(), &rel, out)?;
         } else {
-            #[cfg(unix)]
-            let exec = {
-                use std::os::unix::fs::PermissionsExt;
-                md.permissions().mode() & 0o111 != 0
-            };
-            // Windows has no exec bit; both sides of a comparison hash on the same OS.
-            #[cfg(windows)]
-            let exec = false;
-            let kind = if exec { b'x' } else { b'f' };
-            out.push((
-                rel.as_os_str().as_encoded_bytes().to_vec(),
-                kind,
-                std::fs::read(entry.path())?,
-            ));
+            out.push(file_entry(&entry.path(), &rel, &md)?);
         }
     }
     Ok(())
+}
+
+fn file_entry(
+    path: &Path,
+    rel: &Path,
+    md: &std::fs::Metadata,
+) -> io::Result<(Vec<u8>, u8, Vec<u8>)> {
+    #[cfg(unix)]
+    let exec = {
+        use std::os::unix::fs::PermissionsExt;
+        md.permissions().mode() & 0o111 != 0
+    };
+    // Windows has no exec bit; both sides of a comparison hash on the same OS.
+    #[cfg(windows)]
+    let exec = false;
+    Ok((
+        rel.as_os_str().as_encoded_bytes().to_vec(),
+        if exec { b'x' } else { b'f' },
+        std::fs::read(path)?,
+    ))
 }
 
 #[cfg(test)]

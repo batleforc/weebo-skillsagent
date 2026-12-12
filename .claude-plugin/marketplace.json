@@ -13,6 +13,10 @@
       "source": "./plugins/diff-review"
     },
     {
+      "name": "gamedev",
+      "source": "./plugins/gamedev"
+    },
+    {
       "name": "ponytail",
       "source": "./plugins/ponytail-plugin"
     },

@@ -85,10 +85,15 @@ impl fmt::Display for Catalog<'_> {
                 Item::Installer { command, .. } => {
                     writeln!(f, "Installed by a command:\n\n```sh\n{command}\n```")?;
                     // A vendored plugin: the skills it ships, from its tree.
-                    let skills = self.plugin_dir(name).join("skills");
-                    if let Ok(read) = std::fs::read_dir(&skills) {
-                        let mut dirs: Vec<_> = read.flatten().map(|e| e.path()).collect();
-                        dirs.sort();
+                    let plugin = self.plugin_dir(name);
+                    let mut dirs: Vec<_> = [plugin.join("skills"), plugin]
+                        .iter()
+                        .filter_map(|d| std::fs::read_dir(d).ok())
+                        .flat_map(|read| read.flatten().map(|e| e.path()))
+                        .filter(|d| d.join("SKILL.md").is_file())
+                        .collect();
+                    dirs.sort();
+                    if !dirs.is_empty() {
                         writeln!(f, "\nSkills in `plugins/{name}`:\n")?;
                         for dir in dirs {
                             if let Some(text) = description(&dir.join("SKILL.md")) {

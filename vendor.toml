@@ -136,6 +136,35 @@ licence  = "MIT"
 commit = "50cb891"
 hashes = { "plugins/diff-review" = "sha256:60855d31cefa99db811fc7ba1bfb28bdb732679e65421908b43f65c71965a320" }
 
+# The gamedev plugin: 79 engine, discipline, genre and workflow skills behind
+# one router. Upstream has no plugin.json (its marketplace entry plays that
+# role), so plugins/gamedev/.claude-plugin/plugin.json is ours: it exposes the
+# router alone, which reads the other SKILL.md files by path. Exposing all 80
+# would spend the session's skill-listing budget on descriptions of engines the
+# project does not use. NOTICE must travel with the copy (Apache-2.0).
+[sources.gamedev-skills]
+upstream = "https://github.com/gamedev-skills/awesome-gamedev-agent-skills"
+ref      = "main"
+copies   = { "plugins/gamedev/router" = "router", "plugins/gamedev/skills" = "skills", "plugins/gamedev/LICENSE" = "LICENSE", "plugins/gamedev/NOTICE" = "NOTICE" }
+licence  = "Apache-2.0"
+commit = "38c4a02"
+hashes = { "plugins/gamedev/LICENSE" = "sha256:1ae6f72411c9573dfa75a10d61b21ebff0c7b14378b23231236c378826c07a0e", "plugins/gamedev/NOTICE" = "sha256:ac8e83f8baee6c1b38b8ada6db7657ceebce598128efd93e45053a0bbaece168", "plugins/gamedev/router" = "sha256:7e38c24b0a8edfabd522f1ec4a82092ba3cc6d1932c48137b3e98a524c0e6f73", "plugins/gamedev/skills" = "sha256:ab45ce8a160d77fdd14c3025ebbe90553940d5f26ad1a3afff99afca3b816acd" }
+
+# Claude Code Game Studios (ccgs): a project template, not a skill pack. Its 78
+# skills, 49 agents and hooks call .claude/scripts, .claude/docs and
+# project.yaml by project path, so neither links nor a plugin can carry them:
+# [installers.ccgs] copies it into the target. `.claude` is stored as `claude`,
+# or Claude Code would load the template's skills while working in this repo.
+# studio-tests/ (upstream's QA of its own skills) is left out: only /skill-test
+# and /skill-improve read it. Never edit upstream/, sync would see it as patched.
+[sources.ccgs]
+upstream = "https://github.com/Donchitos/Claude-Code-Game-Studios"
+ref      = "main"
+copies   = { "templates/ccgs/upstream/claude" = ".claude", "templates/ccgs/upstream/docs" = "docs", "templates/ccgs/upstream/design" = "design", "templates/ccgs/upstream/production" = "production", "templates/ccgs/upstream/src" = "src", "templates/ccgs/upstream/CLAUDE.template.md" = "CLAUDE.md", "templates/ccgs/upstream/project.yaml" = "project.yaml", "templates/ccgs/upstream/worktreeinclude" = ".worktreeinclude", "templates/ccgs/upstream/LICENSE" = "LICENSE" }
+licence  = "MIT"
+commit = "abc0de7"
+hashes = { "templates/ccgs/upstream/CLAUDE.template.md" = "sha256:ca47cdbb07792ceda3ee052123295dc937a5981a5e05bebb64cb01fa94bf37ca", "templates/ccgs/upstream/LICENSE" = "sha256:9949f6ba8fde1f393c96674c0241994ac189d2edcf0f11a3bd92f1ca8449134d", "templates/ccgs/upstream/claude" = "sha256:6bf7d5e8d0090e366a8a75ef8f63ff4f829cee2dd1e46f03c759da578776b817", "templates/ccgs/upstream/design" = "sha256:caee95888bf6771db8838f6a48177aed3df8fb2766878520a37e0b1876feca79", "templates/ccgs/upstream/docs" = "sha256:b8d10532d65887eb1c58cd68afe87d2f2a6f88617a95b18db2a9d7e31e7102ac", "templates/ccgs/upstream/production" = "sha256:35bf7e7d42772b3a97f3e76d9019242613f9015db9b49d1bbb5ff792c285da28", "templates/ccgs/upstream/project.yaml" = "sha256:8413fd9303ffeb471f334d9411b711e849ac8a2c0305bbc5aac5b721a1f8e22b", "templates/ccgs/upstream/src" = "sha256:aac15579fd87957fd8e89411c4378f9cbafd532370d1fb4bd721eba182c18113", "templates/ccgs/upstream/worktreeinclude" = "sha256:0fb60eb3196041777a290fff95ebf8a75de156a06eed582c317159c73d1e6db4" }
+
 # skills/batlehub-design is a hand-made snapshot, not a [sources] entry:
 # upstream (https://github.com/batlehub/batlehub, Apache-2.0, commit 2336695)
 # keeps its design system as loose files rather than a skill directory, so sync
@@ -191,6 +220,9 @@ mlab            = ["claude"]
 diff-review     = ["claude", "git", "gh"]
 weebo-hud       = ["claude", "wska", "df"]
 pstack          = ["claude"]
+gamedev         = ["claude", "python3"]
+# Without python3 every project.yaml setting silently falls back to its default.
+ccgs            = ["bash", "git", "jq", "python3"]
 judge           = ["uv"]
 weebo-techdoc   = ["python3", "git"]
 # cargo-fuzz and k6 serve conditional layers, but are listed so a red row
@@ -312,6 +344,14 @@ offline = true
 command = "wska hud --help >/dev/null 2>&1 || { echo \"weebo-hud: the wska on PATH has no 'hud' subcommand; upgrade it (mise upgrade) or release wska first\" >&2; exit 1; }; wska hud install && { claude plugin marketplace add \"$WSKA_REPO\" --scope user; claude plugin install weebo-hud@weebo --scope user; }"
 update  = "claude plugin marketplace update weebo; claude plugin update weebo-hud@weebo --scope user"
 scope   = "user"
+offline = true
+
+# The vendored ccgs template, copied into the target; see templates/ccgs/install.sh
+# for what is merged, kept or replaced. `--update` refreshes the framework files.
+[installers.ccgs]
+command = 'sh "$WSKA_REPO/templates/ccgs/install.sh"'
+update  = 'sh "$WSKA_REPO/templates/ccgs/install.sh" --update'
+scope   = "project"
 offline = true
 
 # mlab.sh's remote MCP server (https://github.com/mlab-sh/mcp, MIT listing,

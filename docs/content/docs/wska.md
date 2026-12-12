@@ -501,6 +501,25 @@ The writer preserves other servers and updates only the selected name:
 Antigravity currently reports an explicit unsupported-provider error because
 its MCP configuration location is not stable enough to edit safely.
 
+### The `ccgs` installer
+
+`ccgs` copies `templates/ccgs/upstream/` into the project in the current
+directory (`templates/ccgs/install.sh`; needs `jq`):
+
+| Target | `install` | `update` |
+| --- | --- | --- |
+| `.claude/{agents,docs,engines,genres,hooks,rules,scripts,skills}` | adds missing files | replaces them; stops first if one has uncommitted edits |
+| `.claude/docs/technical-preferences.md` | added if missing | kept |
+| `.claude/settings.json` | merged: your values win, upstream's hooks are added | same, upstream's hooks are replaced |
+| `docs/`, `design/`, `production/`, `src/`, `project.yaml` | adds missing files | same |
+| `CLAUDE.md`, `.gitignore` | one block appended if absent | same |
+
+Upstream's `statusLine` is not installed, it would hide weebo-hud. Its
+`permissions.defaultMode: default` is, unless the project sets its own. Once a
+day a session-start hook asks the GitHub API for upstream's latest release;
+`/project-settings --local updates.check=false` turns that off. `/skill-test` and
+`/skill-improve` need upstream's `studio-tests/`, which is not vendored.
+
 ### `completions`
 
 ```bash
@@ -705,9 +724,10 @@ hashes   = { mcp-builder = "sha256:…" }   # written back by sync
 
 An upstream that is not laid out as skills (rules, agents, references) uses
 `copies` instead of, or beside, `subpath`/`provides`: each entry maps a local
-directory (from this repo's root) to an upstream one (from the clone's root),
-and is hashed, fast-forwarded and reported as patched exactly like a skill,
-keyed by its local path. Both paths must be relative with no `..`.
+directory or single file (from this repo's root) to an upstream one (from the
+clone's root), and is hashed, fast-forwarded and reported as patched exactly
+like a skill, keyed by its local path. Both paths must be relative with no
+`..`. An upstream path that is itself a symlink is refused.
 
 ```toml
 [sources.skill-nr]

@@ -78,9 +78,9 @@
     "semantic_hash": ""
   },
   "crates/wska/src/config.rs": {
-    "mtime": 1796073830.0967104,
-    "seen": 1796142221.6851494,
-    "ast_hash": "90515b128f9b172ce46ff0ce925fa0ca",
+    "mtime": 1797094109.0069711,
+    "seen": 1797094433.4740276,
+    "ast_hash": "5a2048b6c1d56979f2d106d2a187e812",
     "semantic_hash": ""
   },
   "crates/wska/src/doctor.rs": {
@@ -90,9 +90,9 @@
     "semantic_hash": ""
   },
   "crates/wska/src/hash.rs": {
-    "mtime": 1796141683.1618874,
-    "seen": 1796142221.685153,
-    "ast_hash": "0923502d82f4b52b1220faa1dc048817",
+    "mtime": 1797094109.0068886,
+    "seen": 1797094433.4741275,
+    "ast_hash": "e4ec92d9c7cdff3de8f53526897e3beb",
     "semantic_hash": ""
   },
   "crates/wska/src/item.rs": {
@@ -144,9 +144,9 @@
     "semantic_hash": ""
   },
   "crates/wska/src/sync.rs": {
-    "mtime": 1796141683.1628873,
-    "seen": 1796142221.6851735,
-    "ast_hash": "a8bf8db028e4982735f24515748e2c39",
+    "mtime": 1797094135.8725147,
+    "seen": 1797094433.4749658,
+    "ast_hash": "bc3aca1f01b7afe8f3308a69fc1981d2",
     "semantic_hash": ""
   },
   "crates/wska/src/target.rs": {
@@ -4908,9 +4908,9 @@
     "semantic_hash": ""
   },
   ".tasks/skills.yaml": {
-    "mtime": 1795988413.1353455,
-    "seen": 1796142221.685127,
-    "ast_hash": "8f924b0b129493e4c33b116699eb209b",
+    "mtime": 1797094290.4952505,
+    "seen": 1797094433.47324,
+    "ast_hash": "4696fc919cdb306599409c5a3fb032ca",
     "semantic_hash": ""
   },
   ".tasks/techdoc.yaml": {
@@ -5052,9 +5052,9 @@
     "semantic_hash": ""
   },
   "readme.md": {
-    "mtime": 1796141683.1868875,
-    "seen": 1796142221.6867268,
-    "ast_hash": "73eef739e0d6dce47d5272a4921d29b2",
+    "mtime": 1797094290.495429,
+    "seen": 1797094433.543524,
+    "ast_hash": "2c618e999a6ad682eff43ff5d1a82e71",
     "semantic_hash": ""
   },
   "skills/3dviz-pro-max/SKILL.md": {
@@ -6198,15 +6198,15 @@
     "semantic_hash": ""
   },
   "docs/content/docs/wska.md": {
-    "mtime": 1796141683.1632774,
-    "seen": 1796142221.6865118,
-    "ast_hash": "786fe8d009587e9c4c3ebd0f10a1c6f1",
+    "mtime": 1797094290.4959044,
+    "seen": 1797094433.5322864,
+    "ast_hash": "736c57f5e8d2b40e4da616e1b691dd5b",
     "semantic_hash": ""
   },
   ".github/workflows/vendor-sync.yml": {
-    "mtime": 1792839053.9067018,
-    "seen": 1796142221.6851156,
-    "ast_hash": "f6ea59aee159c3af6c1cd36ec2b55225",
+    "mtime": 1797094290.4951034,
+    "seen": 1797094433.472901,
+    "ast_hash": "cad6ca3bcf2381c26fb2300da713e2fe",
     "semantic_hash": ""
   },
   "docs/AGENTS.md": {
@@ -6222,9 +6222,9 @@
     "semantic_hash": ""
   },
   ".claude-plugin/marketplace.json": {
-    "mtime": 1797090223.2338762,
-    "seen": 1797090263.2893624,
-    "ast_hash": "91bb4f3b39dc0cc3db0cfc5033bba5c1",
+    "mtime": 1797094466.432399,
+    "seen": 1797094505.2959726,
+    "ast_hash": "97e7d07f8c296c20576dd99c29e6c96d",
     "semantic_hash": ""
   },
   "mods/weebo-hud/.claude-plugin/plugin.json": {
@@ -7188,9 +7188,9 @@
     "semantic_hash": ""
   },
   "crates/wska/src/catalog.rs": {
-    "mtime": 1796141683.1618874,
-    "seen": 1796142221.685147,
-    "ast_hash": "3efa18591b7d0a4b0939a1f6ec73b869",
+    "mtime": 1797094464.3095522,
+    "seen": 1797094505.2973497,
+    "ast_hash": "402f49068fe07964c99864df93de9ea9",
     "semantic_hash": ""
   },
   "plugins/pstack/.claude-plugin/plugin.json": {
@@ -7854,9 +7854,9 @@
     "semantic_hash": ""
   },
   "docs/content/docs/catalog.md": {
-    "mtime": 1797090223.391877,
-    "seen": 1797090263.3464892,
-    "ast_hash": "34cbbcc3cf489c2286e671bdd7af3a9d",
+    "mtime": 1797094466.5653992,
+    "seen": 1797094505.348876,
+    "ast_hash": "42103f8077ee4457466655eb31ef0994",
     "semantic_hash": ""
   },
   "plugins/pstack/README.md": {
@@ -9714,9 +9714,9 @@
     "semantic_hash": ""
   },
   "docs/content/docs/profiles.md": {
-    "mtime": 1796141683.1632774,
-    "seen": 1796142221.6864984,
-    "ast_hash": "ca8370d73a905c966c2ecedadd19a53f",
+    "mtime": 1797094290.4955742,
+    "seen": 1797094433.5317109,
+    "ast_hash": "b84854fd252e30851727ae411bfd4541",
     "semantic_hash": ""
   },
   ".github/workflows/ci.yml": {
@@ -9783,6 +9783,54 @@
     "mtime": 1795988413.200342,
     "seen": 1797090263.3531566,
     "ast_hash": "244504823ccdd66e0fb2d46e2c531df7",
+    "semantic_hash": ""
+  },
+  "plugins/gamedev/.claude-plugin/plugin.json": {
+    "mtime": 1797094135.8787296,
+    "seen": 1797094433.4812946,
+    "ast_hash": "36b624b461143458b32013c7477c4682",
+    "semantic_hash": ""
+  },
+  "plugins/gamedev/router/agents/openai.yaml": {
+    "mtime": 1797094138.2899215,
+    "seen": 1797094433.4812968,
+    "ast_hash": "34dd934c32e401c48bd7a6b090d8c510",
+    "semantic_hash": ""
+  },
+  "templates/ccgs/install.sh": {
+    "mtime": 1797094162.4337833,
+    "seen": 1797094433.5299063,
+    "ast_hash": "61df34a831cd74ad3e7f9cbdff4e2714",
+    "semantic_hash": ""
+  },
+  "templates/ccgs/test.sh": {
+    "mtime": 1797094264.64699,
+    "seen": 1797094433.529909,
+    "ast_hash": "791760824a1d3c2bc38db63ac68b81b7",
+    "semantic_hash": ""
+  },
+  "plugins/gamedev/router/SKILL.md": {
+    "mtime": 1797094138.2897801,
+    "seen": 1797094433.5324576,
+    "ast_hash": "9ba758255701983f45f6da301dbca08c",
+    "semantic_hash": ""
+  },
+  "plugins/gamedev/router/references/custom-engines.md": {
+    "mtime": 1797094138.2900121,
+    "seen": 1797094433.53246,
+    "ast_hash": "15509c60f028fd029448d133e06eb1e3",
+    "semantic_hash": ""
+  },
+  "plugins/gamedev/router/references/engine-detection.md": {
+    "mtime": 1797094138.2900465,
+    "seen": 1797094433.532462,
+    "ast_hash": "28cc51c26008148fdfe63f93f1cad46e",
+    "semantic_hash": ""
+  },
+  "plugins/gamedev/router/references/routing-table.md": {
+    "mtime": 1797094138.2900865,
+    "seen": 1797094433.532464,
+    "ast_hash": "22a9b93dbbe89c992ea9b50e3f420dbb",
     "semantic_hash": ""
   },
   "docs/package-lock.json": {
