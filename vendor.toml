@@ -32,7 +32,7 @@ provides = ["impeccable"]
 # and adding it there by hand would make the local hash diverge from the
 # recorded upstream hash, marking the skill as patched forever.
 licence  = "Apache-2.0"
-commit = "d5d8b75"
+commit = "3fb766b"
 hashes = { impeccable = "sha256:b610528f8389edc8ebba76d71a49ec8231bf25cfcca3b270f189513547582f8d" }
 
 [sources.blender-game-skills]
@@ -78,8 +78,8 @@ provides = ["ponytail", "ponytail-audit", "ponytail-debt", "ponytail-gain", "pon
 # directories Claude Code reads are taken, benchmarks/ for ponytail-gain.
 copies   = { "plugins/ponytail-plugin/.claude-plugin" = ".claude-plugin", "plugins/ponytail-plugin/hooks" = "hooks", "plugins/ponytail-plugin/skills" = "skills", "plugins/ponytail-plugin/benchmarks" = "benchmarks" }
 licence  = "MIT"
-commit = "4b36f09"
-hashes = { "plugins/ponytail-plugin/.claude-plugin" = "sha256:02e56756feed9da3bd1abd163e612e72488e87e3fe11b0b446fe050dda719fe4", "plugins/ponytail-plugin/benchmarks" = "sha256:4f93cb08fc529f562c240485fff7daee142aab6359db86e6bb4a260f48fe20f1", "plugins/ponytail-plugin/hooks" = "sha256:f6425fe2343c7be5223fc8e780f0f9f4d89984f0e4e0338e2327462a59b2c96c", "plugins/ponytail-plugin/skills" = "sha256:0b18b03f71217c3f9716e81c2e704c0d956f51132bfb6a5bfb5283375a45a91d", ponytail = "sha256:c0bd4968ae5f789f6e208df40a57ea3d0abbb66c642677d4d02fb9a62f0ea9ad", ponytail-audit = "sha256:990428458f4dce2bfc6f2fba0124522795b71d0410958154db22a8b6884495ae", ponytail-debt = "sha256:69fd443d41a89d105f4796bba4bad7e04200d4000cc024b8f952dd38c32f885e", ponytail-gain = "sha256:b128a0b9329504626839bcf082f367ebc26518ac9c5afba1dc79df146ca0ba9b", ponytail-help = "sha256:292d7389fbce5c3d80575392185ef29b6673a3e4fdb8ff1c65fc1bfa10a5687f", ponytail-review = "sha256:b78531610bf23d9100b670f8df5ceb46192a30799c12472e90bb75e9f0a8b7c6" }
+commit = "5cc6136"
+hashes = { "plugins/ponytail-plugin/.claude-plugin" = "sha256:02e56756feed9da3bd1abd163e612e72488e87e3fe11b0b446fe050dda719fe4", "plugins/ponytail-plugin/benchmarks" = "sha256:a726d7b30199fa2e71fe1c5e293e7ddf597f73708738d3e992711ba06be07951", "plugins/ponytail-plugin/hooks" = "sha256:f12f115380a25b6754a535d191534ca532f467d03c90601b4cf6d26b79c1335c", "plugins/ponytail-plugin/skills" = "sha256:0b18b03f71217c3f9716e81c2e704c0d956f51132bfb6a5bfb5283375a45a91d", ponytail = "sha256:c0bd4968ae5f789f6e208df40a57ea3d0abbb66c642677d4d02fb9a62f0ea9ad", ponytail-audit = "sha256:990428458f4dce2bfc6f2fba0124522795b71d0410958154db22a8b6884495ae", ponytail-debt = "sha256:69fd443d41a89d105f4796bba4bad7e04200d4000cc024b8f952dd38c32f885e", ponytail-gain = "sha256:b128a0b9329504626839bcf082f367ebc26518ac9c5afba1dc79df146ca0ba9b", ponytail-help = "sha256:292d7389fbce5c3d80575392185ef29b6673a3e4fdb8ff1c65fc1bfa10a5687f", ponytail-review = "sha256:b78531610bf23d9100b670f8df5ceb46192a30799c12472e90bb75e9f0a8b7c6" }
 
 [sources.mattpocock-skills]
 upstream = "https://github.com/mattpocock/skills"
@@ -92,7 +92,7 @@ subpath  = "skills/productivity"
 provides = ["grill-me", "grilling"]
 # Full text in LICENSES/mattpocock-skills.txt, same root-LICENSE reason.
 licence  = "MIT"
-commit = "8497ce4"
+commit = "dc4eb4d"
 hashes = { grill-me = "sha256:a2253d86abb930490613ecd40db7166d53451c0ae03271f4acce36fdf47c5ef3", grilling = "sha256:1cc99e1399c16ba229951c118c4424867cee989963d0054674349829bcbdb0ea" }
 
 [sources.skill-nr]
@@ -122,7 +122,7 @@ upstream = "https://github.com/cursor/plugins"
 ref      = "main"
 copies   = { "plugins/pstack" = "harness/pstack/claude-code" }
 licence  = "MIT"
-commit = "c6a1d76"
+commit = "0a7e681"
 hashes = { "plugins/pstack" = "sha256:e24b6037fceb107c7fd3de3ab1a195b976cd48f9280be78464327d6ad5344c07" }
 
 # Claude Code mods (plugins) by Nicolas Demay. diff-review is the /diff-review
@@ -147,7 +147,7 @@ upstream = "https://github.com/gamedev-skills/awesome-gamedev-agent-skills"
 ref      = "main"
 copies   = { "plugins/gamedev/router" = "router", "plugins/gamedev/skills" = "skills", "plugins/gamedev/LICENSE" = "LICENSE", "plugins/gamedev/NOTICE" = "NOTICE" }
 licence  = "Apache-2.0"
-commit = "38c4a02"
+commit = "88cd631"
 hashes = { "plugins/gamedev/LICENSE" = "sha256:1ae6f72411c9573dfa75a10d61b21ebff0c7b14378b23231236c378826c07a0e", "plugins/gamedev/NOTICE" = "sha256:ac8e83f8baee6c1b38b8ada6db7657ceebce598128efd93e45053a0bbaece168", "plugins/gamedev/router" = "sha256:7e38c24b0a8edfabd522f1ec4a82092ba3cc6d1932c48137b3e98a524c0e6f73", "plugins/gamedev/skills" = "sha256:ab45ce8a160d77fdd14c3025ebbe90553940d5f26ad1a3afff99afca3b816acd" }
 
 # Claude Code Game Studios (ccgs): a project template, not a skill pack. Its 78
