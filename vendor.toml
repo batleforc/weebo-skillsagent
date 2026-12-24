@@ -262,12 +262,14 @@ doc-review      = ["claude", "judge"]
 # `update` is what `wska update` runs instead of `command`; absent, it re-runs
 # `command`. bmad's plain install is interactive, so its update is the
 # unattended `--action update` the other agents already use.
+# Pinned to v6: v7 renamed the module codes (bmm -> method, no gds) and
+# refuses to update a v6 _bmad/ without a manual migration.
 [installers.bmad]
-command = "npx bmad-method install"
-update  = "npx bmad-method install --yes --action update"
+command = "npx bmad-method@6 install"
+update  = "npx bmad-method@6 install --yes --action update"
 scope   = "project"
-gemini      = { scope = "project", command = '''ides=$(sed -n '/^ides:/,/^[^ ]/s/^  - //p' _bmad/_config/manifest.yaml 2>/dev/null | grep -vx gemini | paste -sd, -); npx bmad-method install --yes --action update --tools "${ides:+$ides,}gemini"''' }
-antigravity = { scope = "project", command = '''ides=$(sed -n '/^ides:/,/^[^ ]/s/^  - //p' _bmad/_config/manifest.yaml 2>/dev/null | grep -vx antigravity | paste -sd, -); npx bmad-method install --yes --action update --tools "${ides:+$ides,}antigravity"''' }
+gemini      = { scope = "project", command = '''ides=$(sed -n '/^ides:/,/^[^ ]/s/^  - //p' _bmad/_config/manifest.yaml 2>/dev/null | grep -vx gemini | paste -sd, -); npx bmad-method@6 install --yes --action update --tools "${ides:+$ides,}gemini"''' }
+antigravity = { scope = "project", command = '''ides=$(sed -n '/^ides:/,/^[^ ]/s/^  - //p' _bmad/_config/manifest.yaml 2>/dev/null | grep -vx antigravity | paste -sd, -); npx bmad-method@6 install --yes --action update --tools "${ides:+$ides,}antigravity"''' }
 
 [installers.graphify]
 # Also ignores graphify-out/cache/, which `graphify update` rebuilds locally;
@@ -284,11 +286,11 @@ antigravity = { scope = "project", command = 'graphify install --project --platf
 # names both. Don't install `bmad` and `bmad-gds` together -- same installer,
 # run twice.
 [installers.bmad-gds]
-command = "npx bmad-method install --modules bmm,gds"
-update  = "npx bmad-method install --yes --action update --modules bmm,gds"
+command = "npx bmad-method@6 install --modules bmm,gds"
+update  = "npx bmad-method@6 install --yes --action update --modules bmm,gds"
 scope   = "project"
-gemini      = { scope = "project", command = '''ides=$(sed -n '/^ides:/,/^[^ ]/s/^  - //p' _bmad/_config/manifest.yaml 2>/dev/null | grep -vx gemini | paste -sd, -); npx bmad-method install --yes --action update --modules bmm,gds --tools "${ides:+$ides,}gemini"''' }
-antigravity = { scope = "project", command = '''ides=$(sed -n '/^ides:/,/^[^ ]/s/^  - //p' _bmad/_config/manifest.yaml 2>/dev/null | grep -vx antigravity | paste -sd, -); npx bmad-method install --yes --action update --modules bmm,gds --tools "${ides:+$ides,}antigravity"''' }
+gemini      = { scope = "project", command = '''ides=$(sed -n '/^ides:/,/^[^ ]/s/^  - //p' _bmad/_config/manifest.yaml 2>/dev/null | grep -vx gemini | paste -sd, -); npx bmad-method@6 install --yes --action update --modules bmm,gds --tools "${ides:+$ides,}gemini"''' }
+antigravity = { scope = "project", command = '''ides=$(sed -n '/^ides:/,/^[^ ]/s/^  - //p' _bmad/_config/manifest.yaml 2>/dev/null | grep -vx antigravity | paste -sd, -); npx bmad-method@6 install --yes --action update --modules bmm,gds --tools "${ides:+$ides,}antigravity"''' }
 
 # `rtk init` writes RTK.md into the target and patches .claude/settings.json
 # with rtk's hooks. --auto-patch is what keeps it unattended: without it the

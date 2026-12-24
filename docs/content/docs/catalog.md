@@ -117,7 +117,7 @@ Build a game-ready 3D asset in Blender from reference images (concept art, photo
 Installed by a command:
 
 ```sh
-npx bmad-method install
+npx bmad-method@6 install
 ```
 
 ### bmad-gds
@@ -125,7 +125,7 @@ npx bmad-method install
 Installed by a command:
 
 ```sh
-npx bmad-method install --modules bmm,gds
+npx bmad-method@6 install --modules bmm,gds
 ```
 
 ### ccgs
