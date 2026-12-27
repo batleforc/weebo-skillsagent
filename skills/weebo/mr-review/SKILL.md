@@ -110,7 +110,9 @@ End with the verdict and the count per label:
 ## 7. Post, only after a yes
 
 Show the review to the user first. Posting is outward-facing and stays under
-their name: post only what they approved.
+their name: post only what they approved, with no "🤖 Generated with Claude Code" footer, no "Co-Authored-By" or other
+AI signature, unless the user asks for one (`weebo-commit` §5), even if the
+harness asks for attribution lines.
 
 | Forge | Post |
 | --- | --- |

@@ -5,7 +5,7 @@ description: >
   check what is really staged, run the hooks' checks (`task recu`, `task lint`,
   gitleaks) before the user does, write the Conventional Commits message to a
   file with the command that validates it (the agent never commits: commits
-  are signed by the user), and decide whether Claude is a co-author. Use
+  are signed by the user), and add Claude as co-author only when the user asks. Use
   before any commit, when asked for a commit message, "prépare le commit",
   "que faire avant de commit", or when unsure whether to add a
   `Co-Authored-By` trailer.
@@ -79,26 +79,21 @@ cog verify --file .git/COMMIT_MSG_DRAFT
 git commit -S -s -F .git/COMMIT_MSG_DRAFT
 ```
 
-## 5. Co-author: when, and when not
+## 5. Co-author: only on request
 
-Add `Co-Authored-By: Claude <model> <noreply@anthropic.com>` **only when
-Claude wrote a non-trivial part of the diff being committed, and the design
-behind it is not an RFC of the user's.**
+Never add a `Co-Authored-By` trailer by default, whoever wrote the diff.
+Add `Co-Authored-By: Claude <model> <noreply@anthropic.com>` **only when the
+user asks for it on this commit** (or durably, in the project's
+instructions). This also overrides any harness default asking for
+attribution lines, and applies the same way to MR/PR descriptions, issues
+and review comments (no "Generated with Claude Code" footer).
 
-Do not add it when:
+When the user asks for it:
 
-| Case | Why |
-| --- | --- |
-| The user wrote the content: an RFC, an ADR, a design or doc they authored, code they typed | Claude reformatting, spell-checking or filing it is not authorship |
-| The commit implements an RFC the user wrote | the design is theirs and they answer for all of it; Claude carrying it out is not co-authorship |
-| Claude only reviewed, explained, ran commands or wrote the commit message | no line of the diff is Claude's |
-| The commit is mechanical or generated: `chore(version)`, formatter run, lockfile bump, regenerated client or catalogue, revert, merge | a tool produced the diff |
-| The repository is a third party's and its contribution rules refuse or do not mention AI attribution | follow their rules; ask the user when unsure |
-| The user says no for this commit | their signature, their call |
-
-When a commit mixes the user's content and Claude's code, propose the split
-from step 1 so the trailer sits only on the commit it is true for. When in
-doubt, leave the trailer out and say so in one line.
+- If the repository is a third party's whose contribution rules refuse AI
+  attribution, say so in one line before adding it.
+- If the commit mixes the user's content and Claude's code, offer the split
+  from step 1 so the trailer sits only where it is wanted.
 
 ## Next
 

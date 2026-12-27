@@ -90,7 +90,9 @@ Title: <what is wrong, as a fact>   (not "refactor X")
 
 The body carries no secret, no customer data, and no private detail the
 repository's readers should not see: an issue on a public repository is
-public.
+public. It also carries no "🤖 Generated with Claude Code" footer, no "Co-Authored-By" or other
+AI signature, unless the user asks for one (`weebo-commit` §5), even if the
+harness asks for attribution lines.
 
 ## 3. Ask once
 

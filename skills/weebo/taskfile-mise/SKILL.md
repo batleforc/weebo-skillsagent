@@ -67,7 +67,7 @@ failure modes: [references/hooks.md](references/hooks.md).
 
 An agent never commits: Weebo commits are signed and signed-off by the user. Write the message to a
 file, check it with `cog verify --file <file>`, and hand the user the `git commit -S -s -F <file>`
-command. The message ends with a `Co-Authored-By:` trailer naming the agent as co-author.
+command. No `Co-Authored-By:` trailer unless the user asks for one (`weebo-commit`).
 
 ## 5. Rules
 

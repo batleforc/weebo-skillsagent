@@ -408,7 +408,7 @@ Go through every code comment of a codebase or a section of it, sort each into t
 
 `skills/weebo/commit`
 
-What to do before a commit in a Weebo project: one logical change per commit, check what is really staged, run the hooks' checks (`task recu`, `task lint`, gitleaks) before the user does, write the Conventional Commits message to a file with the command that validates it (the agent never commits: commits are signed by the user), and decide whether Claude is a co-author. Use before any commit, when asked for a commit message, "prépare le commit", "que faire avant de commit", or when unsure whether to add a `Co-Authored-By` trailer.
+What to do before a commit in a Weebo project: one logical change per commit, check what is really staged, run the hooks' checks (`task recu`, `task lint`, gitleaks) before the user does, write the Conventional Commits message to a file with the command that validates it (the agent never commits: commits are signed by the user), and add Claude as co-author only when the user asks. Use before any commit, when asked for a commit message, "prépare le commit", "que faire avant de commit", or when unsure whether to add a `Co-Authored-By` trailer.
 
 ### weebo-containerfile
 

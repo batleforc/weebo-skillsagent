@@ -77,8 +77,10 @@ and do not list files: the forge shows them.
 Open as draft. Mark it ready when CI is green (`weebo-ci-watch`) and the
 self-review found nothing. Do not request reviewers on a red pipeline.
 
-The co-author rule of `weebo-commit` applies to the MR too: no "generated
-with" footer on an MR whose content the user wrote.
+The co-author rule of `weebo-commit` applies to the MR description too:
+no "🤖 Generated with Claude Code" footer, no "Co-Authored-By" or other
+AI signature, unless the user asks for one (`weebo-commit` §5), even if the
+harness asks for attribution lines.
 
 ## Next
 

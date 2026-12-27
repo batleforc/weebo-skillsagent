@@ -136,8 +136,8 @@ file is gone, or whose code no longer follows the ADR, is drift: fix it with
 - If work remains to apply the decision everywhere, propose the issue with
   `weebo-issue`.
 - Commit it with the change that implements it, or alone as
-  `docs(adr): record ADR-NNNN <title>` (`weebo-commit`). An ADR whose
-  decision is the user's carries no co-author trailer.
+  `docs(adr): record ADR-NNNN <title>` (`weebo-commit`). No co-author
+  trailer unless the user asks for one.
 
 `list`: print the index, and flag any file missing from it, any row with no
 file, any number used twice, and any `ADR-NNNN` reference in the code whose
