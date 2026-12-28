@@ -1,11 +1,11 @@
 ---
 name: camera-systems
 description: >
-  Builds and tunes game cameras, engine-neutral with Godot and Cinemachine 3 mappings: 2D follow
-  with deadzone and look-ahead, third-person orbit, first-person look and split-screen. Use when
-  the camera lags, jitters while following, shows past the level edge, clips through walls or
-  changes with frame rate. Not for shake (`game-feel`) or physics timestep jitter
-  (`physics-tuning`).
+  Builds game camera rigs with engine-neutral math, Godot and Cinemachine 3 examples.
+  Use for 2D follow, deadzones, look-ahead, orbit, first-person look, split-screen,
+  jitter, bounds, clipping, or applying a shake offset on top of Camera2D follow.
+  Not for shake timing, intensity and hit-stop (`game-feel`) or physics timestep
+  jitter (`physics-tuning`).
 ---
 
 # Camera systems
@@ -42,10 +42,10 @@ look-sensitivity input curves (`input-systems`).
    interpolated transform when physics interpolation is on.
 8. **Verify with a runnable check, then by eye.** Step the follow code headless with a target
    moving at 300 px/s for 2 s at `dt = 1/30` and at `dt = 1/144`, and compare how far the camera
-   trails the target. With `rate = 8` exponential smoothing the lag is about 33 px and 37 px; a
+   trails the target. With `rate = 8` exponential smoothing the lag is about 33 px and 36 px; a
    fixed `lerp(..., 0.1)` gives about 90 px and 19 px, a sign the follow is frame-rate
-   dependent. Then ask the user to run into corners, walls and level edges at low and high frame
-   rates and report any jitter, peeking or snapping.
+   dependent. Follow the same path past corners, walls and level edges at two render
+   rates. Compare the player’s screen position and the first frame of any snap or reveal.
 
 ## Patterns
 
@@ -86,8 +86,10 @@ func _camera_target(dt: float) -> Vector2:
     # Only move the focus by the overflow beyond the deadzone (per axis).
     _focus.x += clampf(absf(to.x) - dz.x, 0, INF) * signf(to.x)
     _focus.y += clampf(absf(to.y) - dz.y, 0, INF) * signf(to.y)
-    var lead := target.velocity.normalized() * look_ahead_dist    # aim ahead of travel
-    return _focus + lead
+    # Aim ahead of travel, eased: unsmoothed, the lead jumps 2 * look_ahead_dist on a turn.
+    var goal := target.velocity.normalized() * look_ahead_dist
+    _lead = _lead.lerp(goal, 1.0 - exp(-lead_rate * dt))          # lead_rate ~ 8..15
+    return _focus + _lead
 ```
 
 ### 4. 3D third-person orbit with collision push-in

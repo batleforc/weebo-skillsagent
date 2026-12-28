@@ -43,9 +43,8 @@ this skill; AI and generation algorithms go to `game-ai` / `procedural-gen`.
 5. **Verify.** Run `cargo check`, then `cargo test` with a headless `App` test (pattern
    below) for each rule you changed, then `cargo run` and read the first panic: Bevy
    reports conflicting system parameters when a schedule first runs, with an error code
-   and a link. Report which of these you ran; a clean `cargo check` proves only that it
-   compiles. When the change is visual, ask the user to run the game and report what they
-   see.
+   and a link. For visual changes, inspect the running game or a capture from the target
+   build. Report what you verified. Compilation alone cannot check a rendered scene.
 
 ## Patterns
 
@@ -175,6 +174,8 @@ and `.single(world)`. States need `bevy::state::app::StatesPlugin` next to `Mini
   `SystemSet`s, 0.20 weak ordering and schedule shuffling, `States` with `DespawnOnExit`,
   change detection and summary ticks, the `Commands` lifecycle and `despawn_all`, exclusive
   `&mut World` systems, and message/observer syntax.
+- Read `references/recording-footage.md` when the user wants a video, GIF or trailer clip of the
+  game: a recorder that steps Bevy's clock one video frame at a time so motion stays even.
 
 ## Related skills
 
